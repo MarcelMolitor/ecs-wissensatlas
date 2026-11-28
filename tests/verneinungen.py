@@ -145,6 +145,15 @@ NACHGESEHEN = {
         # EIN Stempel im Text deckt beide Abfragen, deshalb hier auch ein
         # Eintrag: Die Regel vergleicht Fundstellen mit Eintraegen, und
         # zwei Eintraege auf einen Stempel waeren eine Buchung zu viel.
+        'S-777469 (CB2-Aktivator, Neurodermitis) in PubMed, Suche nach dem '
+        'Stoffnamen: 9 Arbeiten. Davon EINE am Menschen - 25180977, Xenobiotica '
+        '2015, Phase 1 an gesunden Freiwilligen, Aufnahme und Abbau mit '
+        'radioaktiv markiertem Wirkstoff, Autoren bei Shionogi. Der Rest: '
+        'Mausarbeiten (28214870, 25721168, 22444677), Tier- und '
+        'Zellstoffwechsel (23763649, 26677906, 24738041) und zwei fremde '
+        'Rezeptorarbeiten, die den Stoff nur als Vergleichsliganden nennen '
+        '(41205725, 37047385). Zur WIRKUNG bei Neurodermitis also weiter nichts '
+        'am Menschen - aber "keine einzige Arbeit am Menschen" war falsch',
         'ME/CFS, zwei Abfragen unter einem Stempel. PubMed ("chronic fatigue '
         'syndrome endocannabinoid"): 5 Treffer, zwei davon wirklich auf ME/CFS '
         'zusammen mit diesem System verschlagwortet (24977967 Mangel-These, '
@@ -332,6 +341,18 @@ VERSAGT = [
     # Schlussfolgerung stimmte trotzdem.
     ('Bis zum 28.11.2026 stand hier als Begründung', 'ME/CFS', 400, 2400,
      ['ergibt keinen einzigen Treffer', 'ist keine einzige Studie eingetragen']),
+    # 28.11.2026: Hier stand, in der Fachliteratur finde sich zu S-777469
+    # "keine einzige Arbeit am Menschen". Laut PubMed gibt es eine (25180977,
+    # Phase 1 an gesunden Freiwilligen, Aufnahme und Abbau). Sie sagt nichts
+    # ueber die Wirkung bei Neurodermitis - der Zustand "geprueft und nie
+    # berichtet" bleibt also richtig, die Reichweite des Satzes war falsch.
+    # Zwei Aussagen, die auseinandergehalten werden muessen: "am Menschen nie
+    # auf Wirkung geprueft" und "am Menschen nichts veroeffentlicht".
+    # Der verbotene Satz traegt "findet sich" - die OFFENLEGUNG der Korrektur
+    # zitiert ihn mit "finde sich" und schlaegt deshalb nicht an.
+    ('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 500,
+     ['findet sich zu diesem Stoff keine einzige Arbeit am Menschen',
+      'Veröffentlicht ist die Mausstudie der Herstellerfirma']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -421,6 +442,17 @@ kern('[[31054246]]', 'PPAR-α', 1200, 1200, [
     ('sondern aus menschlichen Zellen',
      'dass der Weg in menschlichen Zellen gezeigt ist, nicht in Mäusen')],
      flach=True)
+
+# Und die S-777469-Stelle muss den Unterschied tragen, um den es geht: Es gibt
+# eine Arbeit am Menschen, und sie misst nicht die Wirkung. Faellt dieser Teil
+# weg, liest die Zeile wie "am Menschen geprueft" - der umgekehrte Fehler.
+kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
+    ('Phase-1', 'dass es eine Phase-1-Arbeit ist'),
+    ('gesunden Freiwilligen', 'dass sie an Gesunden lief, nicht an Kranken'),
+    ('Herstellerfirma', 'der Interessenkonflikt der Autoren'),
+    ('nicht was der Stoff mit der Krankheit macht',
+     'die Trennung von Verarbeitung und Wirkung'),
+    ('abgefragt am 28.11.2026', 'das Datum der Literaturabfrage')], flach=True)
 
 kern('[[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
