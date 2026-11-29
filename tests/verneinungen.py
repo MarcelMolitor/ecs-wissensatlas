@@ -379,6 +379,37 @@ VERSAGT = [
      700, 700,
      ['drei dieser Prüfungen stehen in derselben Liste',
       'zusammen 986 Menschen']),
+    # 29.11.2026, und das ist die dritte Sorte in dieser Tabelle: keine
+    # Verneinung und keine Zaehlung, sondern ein ERSCHLOSSENER
+    # ZWISCHENSCHRITT. Die Pepcan-Karte trug die Ueberschrift "Und er wird
+    # gelagert und ausgeschuettet wie ein Hormon" und fuehrte das Peptid als
+    # Ausnahme von der Regel, dass dieses System keinen Vorrat anlegt.
+    # Gemessen waren nur die Anfaerbung im Nebennierenmark [[25839900]] und
+    # der Abfall im Blut nach dem Entfernen der Nebennieren [[28842619]] -
+    # beide stehen weiter. Dass das Peptid DESHALB in den Speicherblaeschen
+    # liegt, hatte niemand gemessen. 41713623 (Biochem Pharmacol 2026,
+    # Rinder-Nebennieren, dieselbe Arbeitsgruppe) hat die Blaeschen
+    # herausgeloest: Fett-Endocannabinoide darin, Peptide nicht, und im
+    # ganzen Organ ueberwiegend in der Rinde statt im Mark. Ein erschlossener
+    # Schritt veraltet genauso wie eine Verneinung - nur merkt man es noch
+    # spaeter, weil er nach Befund klingt.
+    # ANKER ist die Offenlegung, nicht [[41713623]]: die Nummer steht auch im
+    # Nebennierenfeld der Koerperkarte, das Fenster laege dann irgendwo.
+    # Das Fenster endet bei 1800 vor dem Anker, damit die Kartenunterzeile
+    # ("er steht quer zu drei Saetzen dieser Seite", 3971 davor) nicht
+    # mitgefangen wird - sie ist der Zeiger, nicht die Behauptung.
+    ('Bis zum 29.11.2026 stand über diesem Abschnitt', 'Pepcan / Nebenniere',
+     1800, 1200,
+     ['wird gelagert und ausgeschüttet wie ein Hormon',
+      'in einem Drüsengewebe vorgehalten',
+      'quer zu drei Sätzen dieser Seite.</b> Erstens']),
+    # Dasselbe im Geschwisterfeld: Die Koerperkarte sagte im Nebennierenfeld,
+    # die hoechste Menge stecke in den Zellen des Nebennierenmarks. Die
+    # Geschwisterregel gilt auch hier - eine Korrektur, die nur die Karte
+    # trifft und das Organfeld stehen laesst, ist keine.
+    ('Bis zum 29.11.2026 stand hier, sie stecke', 'Nebennierenfeld Körperkarte',
+     400, 300,
+     ['Zellen des Nebennierenmarks steckt die mit Abstand']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
