@@ -145,6 +145,15 @@ NACHGESEHEN = {
         # EIN Stempel im Text deckt beide Abfragen, deshalb hier auch ein
         # Eintrag: Die Regel vergleicht Fundstellen mit Eintraegen, und
         # zwei Eintraege auf einen Stempel waeren eine Buchung zu viel.
+        'S-777469 (CB2-Aktivator, Neurodermitis) in PubMed, Suche nach dem '
+        'Stoffnamen: 9 Arbeiten. Davon EINE am Menschen - 25180977, Xenobiotica '
+        '2015, Phase 1 an gesunden Freiwilligen, Aufnahme und Abbau mit '
+        'radioaktiv markiertem Wirkstoff, Autoren bei Shionogi. Der Rest: '
+        'Mausarbeiten (28214870, 25721168, 22444677), Tier- und '
+        'Zellstoffwechsel (23763649, 26677906, 24738041) und zwei fremde '
+        'Rezeptorarbeiten, die den Stoff nur als Vergleichsliganden nennen '
+        '(41205725, 37047385). Zur WIRKUNG bei Neurodermitis also weiter nichts '
+        'am Menschen - aber "keine einzige Arbeit am Menschen" war falsch',
         'ME/CFS, zwei Abfragen unter einem Stempel. PubMed ("chronic fatigue '
         'syndrome endocannabinoid"): 5 Treffer, zwei davon wirklich auf ME/CFS '
         'zusammen mit diesem System verschlagwortet (24977967 Mangel-These, '
@@ -200,6 +209,20 @@ NACHGESEHEN = {
         'genannten Grund. Dazu NCT05065541, PET an 32 Gesunden zur '
         'Enzymverfuegbarkeit im Gehirn, abgeschlossen 01/2024, '
         'has_results false, keine Arbeit in PubMed',
+    ],
+    '29.11.2026': [
+        'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
+        'Register nachgezaehlt: NCT03398837 (systemische Sklerose, Phase 3, '
+        '365 eingeschlossen, 74 Orte, Hauptzielwert verfehlt), NCT03813160 '
+        '(Dermatomyositis, Phase 3, 176, 54 Orte, nicht bestaetigt), '
+        'NCT03451045 (Mukoviszidose, Phase 2, 447, 105 Orte, keine '
+        'Verringerung) und NCT03093402 (systemischer Lupus, Phase 2, NIAID, '
+        '109 eingeschlossen, 16 Zentren, abgeschlossen 07/2021, '
+        'Hauptzielwert verfehlt). Summe der Eingeschlossenen: 1097. Der '
+        'Uebersichtssatz nannte nur drei davon und als Summe 986 - die drei '
+        'genannten ergeben 988. PubMed zur Lupus-Studie: weiter kein '
+        'Aufsatz (lenabasum lupus: 4 Treffer, davon zwei Uebersichten von '
+        'Burstein, eine Zellarbeit, keine Ergebnisarbeit)',
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -332,6 +355,61 @@ VERSAGT = [
     # Schlussfolgerung stimmte trotzdem.
     ('Bis zum 28.11.2026 stand hier als Begründung', 'ME/CFS', 400, 2400,
      ['ergibt keinen einzigen Treffer', 'ist keine einzige Studie eingetragen']),
+    # 28.11.2026: Hier stand, in der Fachliteratur finde sich zu S-777469
+    # "keine einzige Arbeit am Menschen". Laut PubMed gibt es eine (25180977,
+    # Phase 1 an gesunden Freiwilligen, Aufnahme und Abbau). Sie sagt nichts
+    # ueber die Wirkung bei Neurodermitis - der Zustand "geprueft und nie
+    # berichtet" bleibt also richtig, die Reichweite des Satzes war falsch.
+    # Zwei Aussagen, die auseinandergehalten werden muessen: "am Menschen nie
+    # auf Wirkung geprueft" und "am Menschen nichts veroeffentlicht".
+    # Der verbotene Satz traegt "findet sich" - die OFFENLEGUNG der Korrektur
+    # zitiert ihn mit "finde sich" und schlaegt deshalb nicht an.
+    ('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 500,
+     ['findet sich zu diesem Stoff keine einzige Arbeit am Menschen',
+      'Veröffentlicht ist die Mausstudie der Herstellerfirma']),
+    # 29.11.2026, und diesmal keine Verneinung ueber die Welt, sondern eine
+    # ZAEHLUNG ueber die eigene Liste: CB2_USE.entz sagte, drei Pruefungen
+    # desselben Wirkprinzips stuenden in derselben Liste, "zusammen 986
+    # Menschen". In derselben Liste stehen vier - der systemische Lupus
+    # (NCT03093402, Phase 2, NIAID) kam am 22.11.2026 dazu und ist ebenfalls
+    # am Hauptzielwert gescheitert. Und die drei genannten Zahlen ergeben 988.
+    # Uebersichtssaetze werden spaeter geschrieben als die Daten, die sie
+    # zusammenfassen, und veralten deshalb genauso wie Verneinungen.
+    ('Bis zum 29.11.2026 stand hier „drei dieser Prüfungen“', 'CB2-Bilanz',
+     700, 700,
+     ['drei dieser Prüfungen stehen in derselben Liste',
+      'zusammen 986 Menschen']),
+    # 29.11.2026, und das ist die dritte Sorte in dieser Tabelle: keine
+    # Verneinung und keine Zaehlung, sondern ein ERSCHLOSSENER
+    # ZWISCHENSCHRITT. Die Pepcan-Karte trug die Ueberschrift "Und er wird
+    # gelagert und ausgeschuettet wie ein Hormon" und fuehrte das Peptid als
+    # Ausnahme von der Regel, dass dieses System keinen Vorrat anlegt.
+    # Gemessen waren nur die Anfaerbung im Nebennierenmark [[25839900]] und
+    # der Abfall im Blut nach dem Entfernen der Nebennieren [[28842619]] -
+    # beide stehen weiter. Dass das Peptid DESHALB in den Speicherblaeschen
+    # liegt, hatte niemand gemessen. 41713623 (Biochem Pharmacol 2026,
+    # Rinder-Nebennieren, dieselbe Arbeitsgruppe) hat die Blaeschen
+    # herausgeloest: Fett-Endocannabinoide darin, Peptide nicht, und im
+    # ganzen Organ ueberwiegend in der Rinde statt im Mark. Ein erschlossener
+    # Schritt veraltet genauso wie eine Verneinung - nur merkt man es noch
+    # spaeter, weil er nach Befund klingt.
+    # ANKER ist die Offenlegung, nicht [[41713623]]: die Nummer steht auch im
+    # Nebennierenfeld der Koerperkarte, das Fenster laege dann irgendwo.
+    # Das Fenster endet bei 1800 vor dem Anker, damit die Kartenunterzeile
+    # ("er steht quer zu drei Saetzen dieser Seite", 3971 davor) nicht
+    # mitgefangen wird - sie ist der Zeiger, nicht die Behauptung.
+    ('Bis zum 29.11.2026 stand über diesem Abschnitt', 'Pepcan / Nebenniere',
+     1800, 1200,
+     ['wird gelagert und ausgeschüttet wie ein Hormon',
+      'in einem Drüsengewebe vorgehalten',
+      'quer zu drei Sätzen dieser Seite.</b> Erstens']),
+    # Dasselbe im Geschwisterfeld: Die Koerperkarte sagte im Nebennierenfeld,
+    # die hoechste Menge stecke in den Zellen des Nebennierenmarks. Die
+    # Geschwisterregel gilt auch hier - eine Korrektur, die nur die Karte
+    # trifft und das Organfeld stehen laesst, ist keine.
+    ('Bis zum 29.11.2026 stand hier, sie stecke', 'Nebennierenfeld Körperkarte',
+     400, 300,
+     ['Zellen des Nebennierenmarks steckt die mit Abstand']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -421,6 +499,65 @@ kern('[[31054246]]', 'PPAR-α', 1200, 1200, [
     ('sondern aus menschlichen Zellen',
      'dass der Weg in menschlichen Zellen gezeigt ist, nicht in Mäusen')],
      flach=True)
+
+# Und die S-777469-Stelle muss den Unterschied tragen, um den es geht: Es gibt
+# eine Arbeit am Menschen, und sie misst nicht die Wirkung. Faellt dieser Teil
+# weg, liest die Zeile wie "am Menschen geprueft" - der umgekehrte Fehler.
+kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
+    ('Phase-1', 'dass es eine Phase-1-Arbeit ist'),
+    ('gesunden Freiwilligen', 'dass sie an Gesunden lief, nicht an Kranken'),
+    ('Herstellerfirma', 'der Interessenkonflikt der Autoren'),
+    ('nicht was der Stoff mit der Krankheit macht',
+     'die Trennung von Verarbeitung und Wirkung'),
+    ('abgefragt am 28.11.2026', 'das Datum der Literaturabfrage')], flach=True)
+
+# Und der CB2-Uebersichtssatz muss seine vier Pruefungen MIT Zahlen nennen,
+# damit die Summe nachrechenbar bleibt - sonst ist die naechste falsche Summe
+# wieder nur von Hand zu finden.
+kern('Bis zum 29.11.2026 stand hier „drei dieser Prüfungen“', 'CB2-Bilanz',
+     900, 900, [
+    ('systemischer Lupus (109)', 'die vierte Prüfung mit ihrer Teilnehmerzahl'),
+    ('zusammen 1097', 'die nachgerechnete Summe'),
+    ('ergeben 988', 'der richtige Wert der alten, falschen Summe'),
+    ('Hauptzielwert gescheitert', 'dass auch die vierte Prüfung gescheitert ist'),
+    ('abgefragt am 29.11.2026', 'das Datum der Registerabfrage')])
+
+# --- 4b) Die Summe wird NACHGERECHNET, nicht gesucht ---------------------
+# Eine gesuchte Zahl ist nur so gut wie der Tag, an dem jemand sie gesucht
+# hat. Darum werden die Teilnehmerzahlen aus dem Satz gelesen und gegen die
+# genannte Summe gehalten - und gegen die Eintraege, aus denen sie stammen.
+_bilanz = cb2_eintrag('entz')
+if not _bilanz:
+    pr.append('CB2-Bilanz: das Einsatzgebiet "entz" gibt es nicht mehr')
+else:
+    for wort in ['vier dieser Prüfungen', 'systemische Sklerose',
+                 'Dermatomyositis', 'Mukoviszidose', 'systemischer Lupus']:
+        if wort not in _bilanz:
+            pr.append('CB2-Bilanz: "%s" fehlt im Übersichtssatz' % wort)
+    _z = [int(x) for x in re.findall(r'\((\d{2,4})\)', _bilanz)]
+    _m = re.search(r'zusammen (\d{3,5}) im Register', _bilanz)
+    if not _m:
+        pr.append('CB2-Bilanz: die nachrechenbare Summe ist nicht mehr genannt')
+    elif len(_z) != 4:
+        pr.append('CB2-Bilanz: %d Teilnehmerzahlen in Klammern, erwartet 4 – '
+                  'dann laesst sich die Summe nicht nachrechnen' % len(_z))
+    elif sum(_z) != int(_m.group(1)):
+        pr.append('CB2-Bilanz: genannte Summe %s, aber %s ergeben %d'
+                  % (_m.group(1), ' + '.join(str(x) for x in _z), sum(_z)))
+    # Und jede Zahl muss in dem Eintrag stehen, aus dem sie stammt. Aendert
+    # jemand dort eine Teilnehmerzahl, ist die Summe oben still falsch.
+    for _key, _zahl in [('sklerose', 365), ('dermato', 176), ('mukov', 447)]:
+        _e = cb2_eintrag(_key)
+        if _e is None:
+            pr.append('CB2-Bilanz: das Einsatzgebiet "%s" gibt es nicht mehr'
+                      % _key)
+        elif str(_zahl) not in _e:
+            pr.append('CB2-Bilanz: %s nennt nicht mehr %d Teilnehmende – dann '
+                      'stimmt die Summe im Übersichtssatz nicht mehr'
+                      % (_key, _zahl))
+        elif str(_zahl) not in _bilanz:
+            pr.append('CB2-Bilanz: die %d aus %s fehlen im Übersichtssatz'
+                      % (_zahl, _key))
 
 kern('[[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
