@@ -29,6 +29,7 @@ geschaut hat.
 """
 import io
 import os
+import io
 import re
 import sys
 
@@ -223,6 +224,17 @@ NACHGESEHEN = {
         'genannten ergeben 988. PubMed zur Lupus-Studie: weiter kein '
         'Aufsatz (lenabasum lupus: 4 Treffer, davon zwei Uebersichten von '
         'Burstein, eine Zellarbeit, keine Ergebnisarbeit)',
+        # EINE Registerabfrage, an vier Stellen zitiert - deshalb als Tupel
+        # mit Anzahl 4 gebucht und nicht als vier Eintraege.
+        ('CB1-Blocker im Register (Intervention rimonabant OR taranabant OR '
+         'surinabant OR otenabant OR ibipinabant): 62 Studien. Daraus die sechs '
+         'Krankheiten, die der Liste fehlten - Rauchstopp (ueber 8500 Menschen in '
+         'sechs Studien), Typ-2-Diabetes (mindestens neun Studien, viele mit '
+         'Abbruchdatum Anfang 2009), Alkohol (260, gescheitert), und die drei '
+         'spanischen Wiederbelebungen ohne jedes Ergebnis: Querschnittlaehmung '
+         '(NCT05398913 abgeschlossen mit 8, NCT07843108 laufend mit 8, NCT05622994 '
+         'mit 80 unbekannt), Schlaganfall (NCT07941479 und NCT07913763, je 80, '
+         'Beginn 30.11.2026) und Post-COVID (NCT07930637, 80, Beginn 06.11.2026)', 4),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -237,6 +249,20 @@ def _soll(liste):
 # Gross-/Kleinschreibung: Ein Stempel am Satzanfang ("(Abgefragt am
 # 28.11.2026.)") ist derselbe Stempel wie einer mitten im Satz. Ohne
 # IGNORECASE zaehlte diese Regel ihn nicht und meldete "0 im Text".
+# --- Doppelte Datumsschluessel: lautlos toedlich ---------------------------
+# Am 29.11.2026 habe ich einen Schluessel '29.11.2026' angelegt, den ein
+# Stundenlauf eine Stunde vorher schon angelegt hatte. Python behaelt beim
+# Parsen eines Woerterbuchs den LETZTEN Eintrag und verwirft den frueheren
+# ohne ein Wort. Vier verbuchte Fundstellen waren damit weg, und die Regel
+# meldete einen Fehler, den es nicht gab - waehrend sie den echten Fehler
+# (den verlorenen Nachweis) nicht sehen konnte.
+_quelle = io.open(__file__, encoding='utf-8').read()
+for _tag in set(re.findall(r"\n    '(\d{1,2}\.\d{1,2}\.20\d\d)': \[", _quelle)):
+    _n = len(re.findall(r"\n    '%s': \[" % re.escape(_tag), _quelle))
+    if _n > 1:
+        pr.append('NACHGESEHEN hat den Schlüssel %s %dx – Python behält nur '
+                  'den letzten, alle früheren Nachweise sind verloren' % (_tag, _n))
+
 gefunden = sorted(set(re.findall(r'abgefragt am (\d{1,2}\.\d{1,2}\.20\d\d)',
                                  I, re.I)))
 for tag in gefunden:
