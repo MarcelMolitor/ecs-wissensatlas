@@ -277,6 +277,26 @@ NACHGESEHEN = {
          'auf NOT_YET_RECRUITING, eingetragener Beginn 06.11.2026. Bei beiden '
          'has_results = false. Keine der beiden ist gescheitert, keine hat ein '
          'Ergebnis - das Kreuz im Trichter war also an beiden Stellen falsch', 2),
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 10:30 MEZ: Die
+        # Literaturabfrage zum zweiten CB1-Blocker der Alzheimer-Studie.
+        # EINE Abfrage, an zwei Stellen zitiert (Quellenkarte b-quellen und
+        # Labor, CB1_RUN block|alz) - deshalb als Tupel mit 2 gebucht.
+        ('AVE1625 alias Surinabant in PubMed ("surinabant OR AVE1625"): 21 '
+         'Treffer, darunter ZWEI randomisierte Arbeiten AM MENSCHEN - '
+         '22219220 (Tonstad & Aubin, J Psychopharmacol 2012, 810 Rauchende, '
+         'drei Dosisstufen gegen Placebo, Abstinenz unter Placebo numerisch '
+         'am besten; stand seit dem 06.11.2026 in der Quellenliste DIESER '
+         'Seite) und 23278647 (Klumpers u. a., Br J Clin Pharmacol 2013, 30 '
+         'gesunde Maenner, doppelblind mit Seitenwechsel, drei Mengen '
+         'Surinabant gegen Placebo und danach inhaliertes THC: die beiden '
+         'hoeheren Mengen hoben alle THC-Wirkungen zu 68 bis 91 Prozent auf, '
+         'die niedrigste nicht). Die Identitaet des Stoffes ueber '
+         'ClinicalTrials.gov geprueft: NCT00380302 nennt als Intervention '
+         'AVE1625, Sponsor Sanofi, 162 Teilnehmende, Phase 1/2, '
+         'abgeschlossen 07/2007, has_results = false. Zur ALZHEIMER-Studie '
+         'selbst ist also weiter nichts erschienen - aber "nur Arbeiten an '
+         'Tieren und an Zellen" war falsch, und zwar gegen die eigene '
+         'Quellenliste', 2),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -612,6 +632,35 @@ VERSAGT = [
      'MAGL-Bilanz / laufende Studie', 700, 700,
      ['bei neun von zehn Gebieten dieses Wirkprinzips gefehlt',
       'neun von zehn Gebieten dieses Wirkprinzips']),
+    # 29.11.2026, und das ist die achte Sorte in dieser Tabelle: eine
+    # Verneinung ueber einen Stoff, DESSEN NAMEN DIE STELLE NICHT NANNTE.
+    # Zwei Stellen sagten zur vierten unberichteten Rimonabant-Studie
+    # (Alzheimer, NCT00380302), in der Fachliteratur finde man zu dem dort
+    # gepruefen zweiten CB1-Blocker nur Arbeiten an Tieren und an Zellen.
+    # Der Stoff ist AVE1625, spaeter Surinabant (ueber ClinicalTrials.gov
+    # geprueft: NCT00380302, Intervention AVE1625, Sanofi). Am Menschen ist
+    # er zweimal randomisiert gepruefT und veroeffentlicht: 22219220 (810
+    # Rauchende) und 23278647 (30 Gesunde, Gegenspieler von THC). Die ERSTE
+    # stand seit dem 06.11.2026 in der Quellenliste dieser Seite und wird im
+    # Mythen-Check Rauchstopp ausfuehrlich besprochen - die Seite
+    # widersprach sich also ueber ihre eigenen Daten.
+    # DAS LEHRREICHE: Moeglich war der Fehler, weil die Stelle nur 'ein
+    # zweiter CB1-Blocker derselben Firma' sagte. Eine Verneinung ueber
+    # einen unbenannten Stoff kann niemand nachschlagen - auch der Autor
+    # nicht. Deshalb verlangt die Kernpruefung unten den NAMEN.
+    # ANKER ist jeweils die Offenlegung; sie zitiert den verbotenen Satz im
+    # Konjunktiv ('finde man'), deshalb schlaegt die Regel nicht gegen sich
+    # selbst an - derselbe Trick wie bei S-777469.
+    ('Bis zum 29.11.2026 stand hier, in PubMed finde man',
+     'AVE1625 / Quellenkarte', 400, 400,
+     ['In PubMed findet man zu diesem Wirkstoff nur Arbeiten',
+      'findet man zu diesem Wirkstoff nur Arbeiten an Tieren']),
+    # Geschwisterstelle im Wirkstoff-Labor. Eine Korrektur, die nur die
+    # Quellenkarte trifft und die Laborzelle stehen laesst, ist keine.
+    ('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
+     'AVE1625 / CB1_RUN block|alz', 400, 400,
+     ['Zu diesem Wirkstoff findet man in der Fachliteratur nur Arbeiten',
+      'findet man in der Fachliteratur nur Arbeiten an Tieren']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -716,6 +765,44 @@ kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
 # Und der CB2-Uebersichtssatz muss seine vier Pruefungen MIT Zahlen nennen,
 # damit die Summe nachrechenbar bleibt - sonst ist die naechste falsche Summe
 # wieder nur von Hand zu finden.
+# Und die AVE1625-Stelle muss drei Dinge behalten: den NAMEN des Stoffes
+# (ohne ihn war die Verneinung nicht nachschlagbar - das war die eigentliche
+# Ursache), beide Arbeiten am Menschen, und die Trennung, auf der diese Seite
+# besteht: still geblieben ist die Studie, nicht der Wirkstoff. Faellt der
+# letzte Teil weg, liest die Zeile wie 'der Stoff ist ausgewertet' - der
+# umgekehrte Fehler.
+kern('Bis zum 29.11.2026 stand hier, in PubMed finde man',
+     'AVE1625 / Quellenkarte', 500, 1500, [
+    ('Surinabant', 'der Name des Stoffes, der an beiden Stellen fehlte'),
+    ('AVE1625', 'die Registerbezeichnung, unter der er dort gefuehrt wird'),
+    ('[[22219220]]', 'die Rauchstopp-Studie, die diese Seite selbst schon führte'),
+    ('[[23278647]]', 'die zweite randomisierte Arbeit am Menschen'),
+    ('nicht der Wirkstoff',
+     'die Trennung: still geblieben ist die Studie, nicht der Stoff'),
+    ('abgefragt am 29.11.2026', 'das Datum der Literaturabfrage')],
+    flach=True)
+
+# Dasselbe fuer die Laborzelle - mit dem Zusatz, dass sie ihren Zustand
+# behalten muss: cb1Still liest 'kein Ergebnis' aus der Kurzmarke, und die
+# Alzheimer-Studie ist weiter unberichtet. Wuerde die Korrektur die Zelle
+# auf 'gescheitert' oder 'berichtet' schieben, waere aus einem richtigen
+# Satz ein falscher Zustand geworden.
+# Das Fenster reicht nur 400 Zeichen zurueck, und zwar notgedrungen: Die
+# NACHBARZELLE block|essen traegt dieselbe Kurzmarke 'abgeschlossen, kein
+# Ergebnis' und steht 690 Zeichen vor dem Anker. Mit einem weiteren Fenster
+# war die Zustandspruefung stumm - in der Sabotage habe ich die Kurzmarke
+# dieser Zelle entfernt, und der Test lief gruen weiter, weil er die des
+# Nachbarn fand. Eine Pruefung, die der Nachbar erfuellt, prueft nichts.
+kern('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
+     'AVE1625 / CB1_RUN block|alz', 400, 900, [
+    ('AVE1625, später Surinabant genannt', 'der Name des Stoffes'),
+    ('[[22219220]]', 'die Rauchstopp-Studie'),
+    ('[[23278647]]', 'die zweite Arbeit am Menschen'),
+    ('nicht der Stoff', 'die Trennung von Studie und Wirkstoff'),
+    ("abgeschlossen, kein Ergebnis'",
+     'die Kurzmarke, aus der cb1Still den stillen Zustand liest')],
+    flach=True)
+
 kern('Bis zum 29.11.2026 stand hier „drei dieser Prüfungen“', 'CB2-Bilanz',
      900, 900, [
     ('systemischer Lupus (109)', 'die vierte Prüfung mit ihrer Teilnehmerzahl'),
