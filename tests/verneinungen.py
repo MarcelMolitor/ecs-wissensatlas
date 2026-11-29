@@ -583,6 +583,35 @@ VERSAGT = [
      ['Die Arbeit hat das nicht geprüft',
       'ob das reicht, weiß niemand',
       'die Menge nicht. Wer ein Flavonoid-Präparat']),
+    # 29.11.2026, und es ist die vierte Sorte in dieser Tabelle: keine
+    # Verneinung, keine Zaehlung ueber die Welt und kein erschlossener
+    # Schritt, sondern ein ZUSTAND, der in den falschen Topf gerechnet wurde.
+    # MAGL_DAMIT.msfortschritt sagte, am Berichten habe es "bei neun von zehn
+    # Gebieten dieses Wirkprinzips gefehlt". MAGL_USE hat zehn Gebiete, und
+    # die Zahl stimmt bei keiner Lesart:
+    #   - Berichtet ist genau EINES, das Tourette-Syndrom (34847610 und
+    #     34117788, Ergebnis zugunsten von Placebo). Es gehoert in den
+    #     Zustand "geprueft und gescheitert", nicht zu den Versaeumnissen -
+    #     das sagt der Kopfkommentar von MAGL_USE selbst.
+    #   - Das zehnte ist die laufende Studie SELBST (NCT07282574, begonnen
+    #     03/2026, Abschluss geplant 05/2028). Was noch laeuft, hat das
+    #     Berichten nicht versaeumt - und der Satz sagt zwei Teilsaetze
+    #     vorher "hier ist noch nichts schiefgegangen". Er widersprach sich
+    #     also innerhalb eines Satzes.
+    # Richtig sind ACHT der neun anderen Gebiete: nervenschmerz, msschmerz,
+    # spastik, ptbs, fibro, epilepsie, dyspepsie, hyperalgesie.
+    # Dieselbe Fehlerart wie bei der CB2-Bilanz oben - ein Uebersichtssatz
+    # zaehlt seine eigene Liste - nur verrechnet dieser zusaetzlich zwei der
+    # vier Zustaende, auf deren Unterschied diese Seite besteht.
+    # ANKER IST DIE OFFENLEGUNG, nicht [[34117788]]: die Nummer steht
+    # sechsmal auf der Seite, das Fenster laege dann irgendwo.
+    # KEIN FEHLALARM: die verbotenen Saetze tragen "dieses Wirkprinzips",
+    # die Offenlegung zitiert nur das Bruchstueck "neun von zehn Gebieten"
+    # und danach einen Gedankenstrich. Derselbe Trick wie bei S-777469.
+    ('Bis zum 29.11.2026 stand hier „neun von zehn Gebieten“',
+     'MAGL-Bilanz / laufende Studie', 700, 700,
+     ['bei neun von zehn Gebieten dieses Wirkprinzips gefehlt',
+      'neun von zehn Gebieten dieses Wirkprinzips']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
