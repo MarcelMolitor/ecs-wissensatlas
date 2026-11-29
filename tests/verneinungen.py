@@ -505,6 +505,29 @@ VERSAGT = [
      'CBN-Schlaf / Belegbasis', 400, 700,
      ['Am Menschen bisher eine kleine Schlaflabor-Studie',
       'bisher eine kleine Schlaflabor-Studie mit je einer Nacht']),
+    # 29.11.2026, und das ist die sechste Sorte: eine EINLEITUNG, die ihrem
+    # eigenen Abschnitt widerspricht. Ueber der Cushing-Karte stand, den
+    # umgekehrten Fall habe "niemand entworfen" - waehrend dieselbe Karte
+    # zwei Abschnitte weiter unten die Studie beschreibt, die genau ihn
+    # entworfen hat: NCT02889224 (VISECA, Uniklinik Bordeaux, 40 Menschen in
+    # vier Gruppen, Cushing-Gruppe vor und nach heilender Operation,
+    # abgeschlossen 09/2013, has_results = false, keine Arbeit in PubMed).
+    # Der Satz machte aus "geprueft und nie berichtet" ein "nie geprueft" -
+    # also genau die Verwechslung, wegen der diese Karte sich das
+    # Belegzeichen verweigert und das im selben Atemzug erklaert. Die
+    # Registerabfrage dazu steht unter dem 27.11.2026 verbucht; der Fehler
+    # war keine veraltete Abfrage, sondern ein Satz, der nie zu den Daten
+    # unter ihm gepasst hat.
+    # ANKER ist die Offenlegung. Das Fenster reicht 900 Zeichen zurueck und
+    # deckt damit den Kartenanfang mit, in dem der verbotene Satz stand (583
+    # Zeichen vor dem Anker). Die Offenlegung zitiert ihn umgestellt - "habe
+    # niemand den umgekehrten Fall entworfen" -, deshalb schlaegt die Regel
+    # nicht gegen sich selbst an.
+    ('Bis zum 29.11.2026 stand über dieser Karte', 'Cushing-Einleitung',
+     900, 400,
+     ['niemand hat ihn entworfen',
+      'niemand habe ihn entworfen',
+      'nie entworfen']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
