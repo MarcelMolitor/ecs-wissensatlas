@@ -560,6 +560,29 @@ VERSAGT = [
     ('Bis zum 29.11.2026 stand über dieser Zelle', 'CB1-Trichter: Zustandswort',
      1300, 1700,
      ['angemeldet, beginnt gerade']),
+    # 29.11.2026, und das ist die siebte Sorte: eine Verneinung ueber den
+    # STAND DES WISSENS, die sich auf eine einzelne Arbeit stuetzt. Die
+    # Flavonoid-Karte sagte, Kaempferol hemme FAAH im Reagenzglas bei
+    # 5 Mikromol, "die Arbeit hat das nicht geprueft" - gemeint war die
+    # FAAH-Arbeit selbst [[18552875]], und das stimmt - und schloss daraus
+    # "ob das reicht, weiss niemand". Der Schluss von "diese Arbeit hat es
+    # nicht gemessen" auf "niemand weiss es" ist derselbe Fehlertyp wie jede
+    # andere Verneinung dieser Tabelle, nur eine Ebene hoeher: nicht die Welt
+    # falsch dargestellt, sondern die eigene Belegbasis fuer die Welt genommen.
+    # Gemessen ist der Kaempferol-Spiegel im Blut am Menschen mindestens
+    # zweimal: 15164116 (Eur J Clin Nutr 2004, acht Erwachsene, Endivie,
+    # 0,1 Mikromol nach knapp sechs Stunden, vorherrschend als Glucuronid) und
+    # 11264903 (Free Radic Res 2001, achtzehn Freiwillige, acht Tassen Tee am
+    # Tag ueber drei Tage, 30 bis 45 Nanomol). Das ist 50- bis 170-mal weniger
+    # als die Hemmung braucht - die Verneinung fiel also nicht zugunsten des
+    # Stoffes, sondern gegen ihn, und genau deshalb war sie leicht zu
+    # uebersehen: Sie klang nach Vorsicht.
+    # ANKER ist die neue Zitatstelle [[15164116]], nicht die bloße Nummer -
+    # die steht auch in der Quellenliste, 491 000 Zeichen vor der Karte.
+    ('[[15164116]]', 'Flavonoide / Kaempferol-Menge', 1200, 1700,
+     ['Die Arbeit hat das nicht geprüft',
+      'ob das reicht, weiß niemand',
+      'die Menge nicht. Wer ein Flavonoid-Präparat']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
