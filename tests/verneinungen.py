@@ -297,6 +297,28 @@ NACHGESEHEN = {
          'selbst ist also weiter nichts erschienen - aber "nur Arbeiten an '
          'Tieren und an Zellen" war falsch, und zwar gegen die eigene '
          'Quellenliste', 2),
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 11:30 MEZ: die
+        # Literaturabfrage zum MAGL-Hemmer des Wirkstoff-Labors. EIN Stempel
+        # im Text, deshalb ein Eintrag.
+        'Lu AG06466 alias ABX-1431 in PubMed ("ABX-1431 OR Lu AG06466"): 16 '
+        'Treffer, darunter ZWEI randomisierte Arbeiten AM MENSCHEN - 34847610 '
+        '(Mueller-Vahl u. a., Pharmacopsychiatry 2022, Phase 1b, 20 Erwachsene '
+        'mit Tourette-Syndrom, Ueberkreuzversuch, Einzeldosis gegen Placebo: '
+        'zwei von drei Tic-Skalen, darunter der Total Tic Score der YGTSS, und '
+        'der Vorgefuehls-Drang signifikant gesenkt; Stoff "generally '
+        'well-tolerated") und 34117788 (dieselbe Gruppe, Mov Disord 2021, 49 '
+        'Erwachsene, zwoelf Wochen, acht Zentren: Unterschied in Woche 8 von '
+        '3,0 Punkten zugunsten von Placebo, p = 0,043, kein Hinweis auf eine '
+        'tic-unterdrueckende Wirkung; Stoff "generally safe"). Alles Weitere '
+        'ist vorklinisch oder fremd: die beiden Entdeckungsarbeiten (30067909, '
+        '30354159), Tier- und Zellarbeiten (37253145, 39400809, 36550099, '
+        '34822817, 40494414), Chemie, Rechenmodelle und Uebersichten '
+        '(36283077, 32322464, 35072346, 38413493, 42693315, 37561169) und eine '
+        'Tourette-Uebersicht (34708399). Die Laborzeile sagte "eine einzige '
+        'Pruefung am Menschen, und die fiel zugunsten von Placebo aus" - es '
+        'sind zwei, die kleinere fiel positiv aus, und BEIDE standen schon in '
+        'MAGL_USE.tourette. Der Satz widersprach also nicht der Literatur, '
+        'sondern der eigenen Liste zwei Absaetze weiter unten',
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -661,6 +683,37 @@ VERSAGT = [
      'AVE1625 / CB1_RUN block|alz', 400, 400,
      ['Zu diesem Wirkstoff findet man in der Fachliteratur nur Arbeiten',
       'findet man in der Fachliteratur nur Arbeiten an Tieren']),
+    # 29.11.2026, und das ist die neunte Sorte in dieser Tabelle: eine
+    # Verneinung, die nicht null und nicht eins zu wenig behauptete, sondern
+    # die POSITIVE der beiden Arbeiten unterschlug. Die MAGL-Zeile des
+    # Wirkstoff-Labors (renderVerdict, Zweig LAB.ziel === 'magl') sagte,
+    # veroeffentlicht sei von Lu AG06466 / ABX-1431 "eine einzige Pruefung am
+    # Menschen, und die fiel zugunsten von Placebo aus", und nannte dazu nur
+    # 34117788. Laut PubMed ("ABX-1431 OR Lu AG06466": 16 Treffer) sind es
+    # ZWEI am Menschen, und die erste fiel positiv aus: 34847610
+    # (Pharmacopsychiatry 2022, Phase 1b, 20 Erwachsene mit Tourette-Syndrom,
+    # Ueberkreuzversuch, Einzeldosis gegen Placebo - zwei von drei Tic-Skalen
+    # und der Vorgefuehls-Drang signifikant gesenkt). Beide standen die ganze
+    # Zeit in MAGL_USE.tourette, also in DERSELBEN Liste - und bei der
+    # Einstellung "nur MAGL" sogar im selben Kasten, zwei Absaetze weiter
+    # unten. Das ist die Fehlerart der CB2-Bilanz und der FAAH-Bilanz: ein
+    # Uebersichtssatz zaehlt seine eigene Liste - nur verrechnet dieser nicht
+    # die Zahl, sondern die RICHTUNG, weil die unterschlagene Arbeit die
+    # einzige positive war.
+    # Mitgefallen ist der Nachsatz "Ob er verträglich ist, weiß niemand":
+    # Beide Berichte nennen den Stoff vertraeglich. Unberichtet ist die
+    # Studie, deren HAUPTZIELWERT die Vertraeglichkeit war
+    # (MAGL_USE.nervenschmerz) - das ist eine engere Aussage.
+    # ANKER IST DIE OFFENLEGUNG, nicht [[34847610]]: die Zitatstelle kommt
+    # auf der Seite fuenfmal vor, das Fenster laege dann irgendwo.
+    # KEIN FEHLALARM: die verbotenen Saetze tragen "ist von ihm" und
+    # "Ob er", die Offenlegung zitiert sie umgestellt ("veroeffentlicht sei
+    # eine einzige Pruefung") - derselbe Trick wie bei S-777469 und AVE1625.
+    ('Bis zum 29.11.2026 stand hier, veröffentlicht sei eine einzige Prüfung',
+     'MAGL-Laborzeile / zwei Arbeiten', 1100, 400,
+     ['Veröffentlicht ist von ihm eine einzige Prüfung am Menschen',
+      'eine einzige Prüfung am Menschen, und die fiel zugunsten',
+      'Ob er verträglich ist, weiß niemand']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -771,6 +824,21 @@ kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
 # besteht: still geblieben ist die Studie, nicht der Wirkstoff. Faellt der
 # letzte Teil weg, liest die Zeile wie 'der Stoff ist ausgewertet' - der
 # umgekehrte Fehler.
+# Und die MAGL-Laborzeile muss beide Arbeiten behalten UND einordnen. Faellt
+# die positive weg, ist die alte Verneinung zurueck; faellt die negative weg,
+# liest die Zeile wie ein Wirksamkeitsbeleg - der umgekehrte Fehler. Dazu die
+# Trennung, auf der diese Seite besteht: vertraeglich war der Stoff in beiden
+# Berichten, unberichtet ist die Studie, die genau das zum Hauptzielwert hatte.
+kern('Bis zum 29.11.2026 stand hier, veröffentlicht sei eine einzige Prüfung',
+     'MAGL-Laborzeile / zwei Arbeiten', 1300, 400, [
+    ('zwei Prüfungen am Menschen', 'dass es zwei Arbeiten sind'),
+    ('[[34847610]]', 'die positive Einzeldosis-Arbeit, die unterschlagen war'),
+    ('[[34117788]]', 'die negative Zwölf-Wochen-Arbeit'),
+    ('tic-unterdrückende Wirkung', 'dass die groessere keine Wirkung fand'),
+    ('Hauptzielwert die Verträglichkeit selbst war',
+     'dass unberichtet nur die Vertraeglichkeits-Studie ist'),
+    ('abgefragt am 29.11.2026', 'das Datum der Literaturabfrage')], flach=True)
+
 kern('Bis zum 29.11.2026 stand hier, in PubMed finde man',
      'AVE1625 / Quellenkarte', 500, 1500, [
     ('Surinabant', 'der Name des Stoffes, der an beiden Stellen fehlte'),
