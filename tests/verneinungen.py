@@ -235,6 +235,21 @@ NACHGESEHEN = {
          '(NCT05398913 abgeschlossen mit 8, NCT07843108 laufend mit 8, NCT05622994 '
          'mit 80 unbekannt), Schlaganfall (NCT07941479 und NCT07913763, je 80, '
          'Beginn 30.11.2026) und Post-COVID (NCT07930637, 80, Beginn 06.11.2026)', 4),
+        'Antioxidans-Anspruch von CBD, und zwar der VERGLEICH mit Vitamin C '
+        'und E: PubMed "cannabidiol AND (ascorbic acid OR tocopherol) AND '
+        'antioxidant AND humans[MeSH Terms]" - 9 Treffer, und keiner misst die '
+        'drei Stoffe am MENSCHEN gegeneinander: Hautzellen in Kultur '
+        '(39647320), Neuroblastom-, Darmkrebs- und Parkinson-Zellmodelle '
+        '(36835247, 32752303, 22236282), Brustkrebs in Zelle und Maus '
+        '(20859676), Haltbarkeit von Hanfsamenoel (32601363), Stabilitaet in '
+        'Blutproben (28570781), zwei COVID-Uebersichten (34332377, 35773886). '
+        'Die Verneinung bleibt also stehen - aber nur fuer den Vergleich. Und '
+        'die Gegenprobe zur alten Fassung: 39025264 (nanoverkapselte '
+        'CBD-Creme, randomisiert, oxidativer DNA-Schaden an der Haut) wird von '
+        'der Abfrage, die auf der Seite steht ("cannabidiol AND oxidative '
+        'stress AND Randomized Controlled Trial[Publication Type]", 2 Treffer) '
+        'gar nicht gefunden - sie ist unter DNA Damage verschlagwortet, nicht '
+        'unter Oxidative Stress. Die Abfrage war nicht falsch, nur zu eng',
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -436,6 +451,24 @@ VERSAGT = [
     ('Bis zum 29.11.2026 stand hier, sie stecke', 'Nebennierenfeld Körperkarte',
      400, 300,
      ['Zellen des Nebennierenmarks steckt die mit Abstand']),
+    # 29.11.2026, und das ist die vierte Sorte: eine Korrektur, die ihre
+    # eigene UEBERSCHRIFTZEILE nicht mitgenommen hat. Am 27.11.2026 fiel die
+    # Verneinung "keine einzige Studie" zum Antioxidans-Anspruch (39025264,
+    # Zeile oben in dieser Tabelle). Der Kartentext wurde richtiggestellt -
+    # die Unterzeile derselben Karte und das Kurzurteil im Mythen-Check
+    # sagten zwei Tage weiter "am Menschen nie geprueft". Zwei Zeilen, weil
+    # es zwei Stellen sind: Eine Korrektur, die nur eine davon trifft, ist
+    # keine. ANKER ist jeweils die NEUE Formulierung - verschwindet sie, meldet
+    # die Regel den fehlenden Beleg, und das ist hier das richtige Signal.
+    ('am Menschen ist er genau einmal geprüft worden, auf der Haut',
+     'Antioxidans-Überschriftzeile', 300, 300,
+     ['und ist am Menschen nie geprüft worden',
+      'vorbei – und ist am Menschen nie']),
+    ('Im Zellversuch gemessen, am Menschen nur auf der Haut',
+     'Antioxidans-Mythencheck', 150, 1900,
+     ['Im Zellversuch gemessen, am Menschen nie geprüft',
+      'Zweitens hat am Menschen niemand nachgemessen',
+      'am Menschen nie geprüft']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
