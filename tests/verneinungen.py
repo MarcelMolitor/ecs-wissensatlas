@@ -263,6 +263,20 @@ NACHGESEHEN = {
         'geprueft und ohne gezeigten Nutzen. Zur HAUT bleibt es dabei: '
         '"cannabinol epidermolysis bullosa" ergibt null Treffer, NCT04908215 '
         'ist weiter unberichtet',
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 07:30 MEZ: Die beiden
+        # spanischen Studien selbst nachgesehen, weil ihr Zustandswort im
+        # Trichter geaendert wurde. Zwei neue Stempel, deshalb Anzahl 2.
+        ('Die beiden spanischen Rimonabant-Pruefungen, deren Zustand im '
+         'CB1-Trichter von "beginnt gerade" auf "laeuft an" geaendert wurde, '
+         'einzeln nachgesehen: NCT07913763 (RIMOSTROKE-1, chronischer '
+         'Schlaganfall, Phase 2, 80 geplant, Sinfatin S.L., sechs Zentren in '
+         'Spanien, Hauptzielwert Sechs-Minuten-Gehtest) steht auf '
+         'NOT_YET_RECRUITING, eingetragener Beginn 30.11.2026. NCT07930637 '
+         '(RIMOCOVID-1, Denkleistung bei Post-COVID, Phase 2, 80 geplant, vier '
+         'Zentren, Hauptzielwert Symbol Digit Modalities Test) steht ebenfalls '
+         'auf NOT_YET_RECRUITING, eingetragener Beginn 06.11.2026. Bei beiden '
+         'has_results = false. Keine der beiden ist gescheitert, keine hat ein '
+         'Ergebnis - das Kreuz im Trichter war also an beiden Stellen falsch', 2),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -528,6 +542,24 @@ VERSAGT = [
      ['niemand hat ihn entworfen',
       'niemand habe ihn entworfen',
       'nie entworfen']),
+    # 29.11.2026, und das ist die fuenfte Sorte in dieser Tabelle: keine
+    # Verneinung ueber die Welt, keine Zaehlung und kein erschlossener
+    # Zwischenschritt, sondern ein ZUSTANDSWORT, das es nicht gibt. Die
+    # Zellen block|schlaganfall und block|postcovid trugen
+    # 'angemeldet, beginnt gerade'. Der Trichter kennt vier Zustaende, und wer
+    # in keinen passt, bekommt das Kreuz - also stand ueber zwei Pruefungen,
+    # die am 29.11.2026 noch nicht am Rekrutieren waren (NCT07913763,
+    # NCT07930637, beide NOT_YET_RECRUITING, has_results false), ein Kreuz und
+    # "Hier waere Schluss". Der strukturelle Waechter dagegen steht in
+    # tests/vierstufen.py (Pruefung 5, Liste der erlaubten Zustandsworte);
+    # diese Zeile haelt nur die Formulierung selbst fest.
+    # ANKER ist die Offenlegung in der Zelle, nicht 'angemeldet': das Wort
+    # stuende sonst auch neben der richtigen Fassung.
+    # Das Fenster reicht weit genug nach hinten, um die NACHBARZELLE
+    # (Post-COVID) mitzufangen - die Geschwisterregel gilt auch hier.
+    ('Bis zum 29.11.2026 stand über dieser Zelle', 'CB1-Trichter: Zustandswort',
+     1300, 1700,
+     ['angemeldet, beginnt gerade']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)

@@ -12,6 +12,10 @@ Am 20.11.2026 passierte derselbe Fehler nochmal: nam|cud bekam ein Kreuz und
 Beide Male war der Fehler in der Quelldatei nicht zu sehen - nur am gerenderten
 Reiter. Darum prueft dieser Test die Markierung am Browser und nicht im Text.
 
+29.11.2026 NACHGESCHAERFT: Ein Zustandswort, das in keiner Regel steht,
+faellt stillschweigend auf das Kreuz zurueck. Pruefung 5 verlangt darum,
+dass jedes Wort aus einer festen Liste stammt.
+
 Dazu zwei Fallen, die beim Einbau zuschlugen:
 - CB1_DAMIT ist die Parallelstruktur zu CB1_RUN und muss deckungsgleich sein.
 - Der Still-Hinweis zaehlte "der drei Zustaende" auf. Ein vierter Zustand macht
@@ -77,6 +81,35 @@ def quelle_pruefen():
                         'nach einem fuenften Zustand hier nachziehen')
     if 'der drei Zustände' in S:
         probleme.append('Es steht noch "der drei Zustände" auf der Seite')
+    # 5) Jedes Zustandswort muss aus einer BEKANNTEN Liste stammen.
+    #
+    # 29.11.2026, und genau hier ging es schief: v258 trug sechs Zellen nach,
+    # zwei davon mit dem Zustand 'angemeldet, beginnt gerade'. Dieses Wort
+    # kennt weder cb1Still noch cb1Laeuft - die Zelle fiel damit stillschwei-
+    # gend in den Zustand "gescheitert" und trug ein Kreuz und "Hier waere
+    # Schluss" ueber einem Text, der ausdruecklich sagt, es gebe noch nichts
+    # zu berichten. Die Pruefungen 2 und 6 konnten das nicht sehen: Beide
+    # leiten den Sollzustand aus demselben Wort ab, das der Fehler WAR, und
+    # das Kreuz-ueber-Prosa-Verbot schlaegt nur an, wenn das Wort "laeuft"
+    # oder "kein Ergebnis" traegt. Ein unbekanntes Wort war damit die einzige
+    # Luecke, die uebrig blieb - und durch die ist der Fehler vom 12.11. zum
+    # dritten Mal hereingekommen.
+    #
+    # Deshalb hier eine LISTE statt einer Ableitung: Wer eine Zelle einbaut,
+    # muss sich fuer einen der vier Zustaende entscheiden. Wer einen fuenften
+    # Zustand braucht, traegt sein Wort hier ein - und merkt dabei, dass er
+    # auch cb1Still/cb1Laeuft und die Ueberschriften anfassen muss.
+    ZUSTANDSWORTE = ['kein Ergebnis', 'läuft', 'gescheitert', 'verfehlt',
+                     'beendet', 'abgebrochen', 'keine Phase 3',
+                     'zurückgenommen']
+    for k, (zu, stufe, kurz) in sorted(zustand.items()):
+        if stufe == 4:
+            continue   # Stufe 4 ist der Zustand "Zulassung zurueckgenommen"
+        if not any(w in kurz for w in ZUSTANDSWORTE):
+            probleme.append('%s: das Zustandswort "%s" steht in keiner Regel - '
+                            'die Zelle faellt damit stillschweigend auf ein '
+                            'Kreuz zurueck' % (k, kurz))
+
     return zustand
 
 
