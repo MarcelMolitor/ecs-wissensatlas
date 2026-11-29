@@ -250,6 +250,19 @@ NACHGESEHEN = {
         'stress AND Randomized Controlled Trial[Publication Type]", 2 Treffer) '
         'gar nicht gefunden - sie ist unter DNA Damage verschlagwortet, nicht '
         'unter Oxidative Stress. Die Abfrage war nicht falsch, nur zu eng',
+        'CBN und Schlaf in PubMed ("cannabinol sleep randomized trial"): 13 '
+        'Treffer. Randomisiert am MENSCHEN sind drei - 41698831 (Schlaflabor, '
+        'eine Nacht je Variante, Hauptzielwert verfehlt; stand schon auf der '
+        'Seite), 37162192 (1793 Erwachsene, vier Wochen, sechs Zubereitungen '
+        'ohne Placeboarm: keine Zubereitung mit CBN besser als CBD allein) und '
+        '39980821 (20 Erwachsene, Mischpraeparat aus THC, CBN, CBD und '
+        'Terpenen gegen Placebo, besser - aber vier Stoffe zugleich). '
+        '43030286 (Nutrients 2026) zaehlt dieselben drei. Der Satz "erst in '
+        'einer kleinen Studie" war damit falsch; "belegt ist die '
+        'Schlafwirkung nicht" bleibt richtig - nur heisst der Zustand jetzt '
+        'geprueft und ohne gezeigten Nutzen. Zur HAUT bleibt es dabei: '
+        '"cannabinol epidermolysis bullosa" ergibt null Treffer, NCT04908215 '
+        'ist weiter unberichtet',
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -469,6 +482,29 @@ VERSAGT = [
      ['Im Zellversuch gemessen, am Menschen nie geprüft',
       'Zweitens hat am Menschen niemand nachgemessen',
       'am Menschen nie geprüft']),
+    # 29.11.2026, und das ist die fuenfte Sorte: eine Verneinung, die nicht
+    # null behauptete, sondern EINS. Die CBN-Karte sagte, die beworbene
+    # Schlafwirkung sei am Menschen "erst in einer kleinen Studie" geprueft,
+    # und die Belegbasis darunter "bisher eine kleine Schlaflabor-Studie mit
+    # je einer Nacht". Laut PubMed sind es drei randomisierte Studien, und
+    # die groesste (37162192, 1793 Erwachsene, vier Wochen) ist der
+    # schaerfste Befund GEGEN CBN, den die Seite hat: keine Zubereitung mit
+    # CBN besser als CBD allein. Eine Untertreibung veraltet genauso wie eine
+    # Verneinung - und sie ist gefaehrlicher, weil sie nicht nach einer
+    # Behauptung ueber die Welt klingt, sondern nach Vorsicht.
+    # ANKER ist jeweils die NEUE Formulierung; der verbotene Satz traegt
+    # keine Anfuehrungszeichen, die OFFENLEGUNG zitiert ihn mit - deshalb
+    # schlaegt sie nicht gegen sich selbst an.
+    ('Bis zum 29.11.2026 stand hier, die Schlafwirkung sei am Menschen',
+     'CBN-Schlaf / Stoffkarte', 1200, 1600,
+     ['erst in einer kleinen Studie geprüft',
+      'am Menschen nie geprüft']),
+    # Geschwisterstelle: die Belegbasis derselben Karte. Eine Korrektur, die
+    # nur den Kartentext trifft und die Belegbasis stehen laesst, ist keine.
+    ('Am Menschen drei randomisierte Studien, von einer Nacht bis vier Wochen',
+     'CBN-Schlaf / Belegbasis', 400, 700,
+     ['Am Menschen bisher eine kleine Schlaflabor-Studie',
+      'bisher eine kleine Schlaflabor-Studie mit je einer Nacht']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
