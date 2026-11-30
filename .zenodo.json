@@ -1,0 +1,18 @@
+{
+  "title": "Endocannabinoid Wissensatlas",
+  "description": "Independent educational web resource focused on the endocannabinoid system and related biological signaling pathways. Includes an editorial verification protocol; not a peer-reviewed systematic review.",
+  "creators": [
+    {
+      "name": "Molitor, Marcel",
+      "orcid": "0009-0001-4573-3131"
+    }
+  ],
+  "upload_type": "software",
+  "keywords": [
+    "endocannabinoid system",
+    "educational resource",
+    "evidence assessment",
+    "open science"
+  ],
+  "access_right": "open"
+}
