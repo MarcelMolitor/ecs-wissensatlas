@@ -211,6 +211,34 @@ NACHGESEHEN = {
         'Enzymverfuegbarkeit im Gehirn, abgeschlossen 01/2024, '
         'has_results false, keine Arbeit in PubMed',
     ],
+    '04.12.2026': [
+        'Cannabinoide gegen COVID-19 in PubMed ("cannabidiol COVID-19 '
+        'randomized placebo-controlled trial", 8 Treffer): Randomisiert und '
+        'placebokontrolliert AM MENSCHEN gegen den Krankheitsverlauf sind '
+        'zwei. 34619044 (CANDIDATE, Crippa u. a., Cannabis Cannabinoid Res '
+        '2022, DOI 10.1089/can.2021.0093): randomisiert, parallel, '
+        'doppelblind, placebokontrolliert, 07-10/2020, zwei Notaufnahmen in '
+        'Ribeirao Preto, 321 gesichtet, 105 zugeteilt (49 CBD / 42 Placebo), '
+        '91 ausgewertet, zwei Wochen zusaetzlich zur ueblichen Behandlung. '
+        'Hauptzielwert: Verhinderung des Uebergangs mild/moderat nach '
+        'schwer/kritisch bzw. Zeit bis zum Verschwinden der Beschwerden - '
+        'beides verfehlt (12 gegen 9 Tage, p = 0,205 im Log-Rang-Test; Tag '
+        '28: 83,3 gegen 90,2 Prozent beschwerdefrei), keine Unterschiede in '
+        'den sekundaeren Groessen, Stoff vertraeglich. 40170643 (Kuntzman '
+        'u. a., Isr Med Assoc J 2025, kein DOI in PubMed): doppelblind, '
+        'placebokontrolliert, ZEHN Teilnehmende (sieben gegen drei), '
+        'sublinguales CBD, bessere klinische Verlaeufe, in den gemessenen '
+        'Zytokinen nicht wiedergefunden - zu klein fuer eine Aussage. '
+        'NICHT hierher gehoeren: 36252151 (Post-Acute COVID, einfach '
+        'verblindet, Placebo enthielt Terpene - Reiter Post-COVID), 33323690 '
+        'und 34387679 und 37630995 (Uebersichten/Vorschlaege), 35363557 '
+        '(Leserbrief zu CANDIDATE), 40479610 (Nabiximols bei Alzheimer, '
+        'Fehltreffer der Suchlogik). Im Register zur CB2-Richtung: '
+        'Intervention lenabasum ergibt 7 Studien, KEINE zu COVID-19; '
+        'ARDS-003 ergibt 0 Eintraege - die CB2-Zeile des Reiters und '
+        'CB2_USE.covid bleiben damit bei "als Hypothese, nie geprueft", '
+        'denn CBD bindet CB1 und CB2 kaum.',
+    ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
         'Register nachgezaehlt: NCT03398837 (systemische Sklerose, Phase 3, '
@@ -714,6 +742,42 @@ VERSAGT = [
      ['Veröffentlicht ist von ihm eine einzige Prüfung am Menschen',
       'eine einzige Prüfung am Menschen, und die fiel zugunsten',
       'Ob er verträglich ist, weiß niemand']),
+    # 04.12.2026, und das ist wieder die erste Sorte dieser Tabelle - nur
+    # diesmal am wichtigsten Unterschied, den diese Seite macht. Der
+    # COVID-19-Reiter sagte an ZWEI Stellen, zu Cannabinoiden gegen COVID-19
+    # liege bis heute keine belastbare bzw. aussagekraeftige kontrollierte
+    # Pruefung am Menschen vor: im Mythen-Check ("Es gibt ein zugelassenes
+    # Cannabinoid gegen COVID-19") und in der Schlusskarte c-covid-fazit.
+    # Laut PubMed gibt es eine: 34619044 (CANDIDATE, Cannabis Cannabinoid Res
+    # 2022, randomisiert, parallel, doppelblind, placebokontrolliert, zwei
+    # Notaufnahmen in Ribeirao Preto, 105 zugeteilt, 91 ausgewertet, zwei
+    # Wochen CBD oder Scheinmittel zusaetzlich zur ueblichen Behandlung).
+    # Hauptzielwert verfehlt: 12 gegen 9 Tage bis zur Beschwerdefreiheit
+    # (nicht bedeutsam), nach vier Wochen 83,3 gegen 90,2 Prozent
+    # beschwerdefrei. Dazu 40170643 (Isr Med Assoc J 2025, doppelblind, zehn
+    # Teilnehmende, sieben gegen drei).
+    # DER FEHLERTYP: Aus "geprueft und gescheitert" war "nie geprueft"
+    # geworden - also genau die Verwechslung, auf deren Vermeidung diese
+    # Seite besteht, und sie fiel zugunsten der Idee aus: Eine gescheiterte
+    # Pruefung ist eine HAERTERE Aussage als eine fehlende, und der Reiter
+    # verschenkte sie. Dass die Bilanz des Reiters trotzdem stimmte, hat den
+    # Fehler gedeckt - die Schlussfolgerung war richtig, ihr Beleg nicht.
+    # ANKER ist jeweils die Offenlegung. Die verbotenen Muster tragen ihren
+    # alten Satzanfang ("- und bis heute", "Es liegt bis heute"), die
+    # Offenlegungen zitieren den Satz in Anfuehrungszeichen bzw. im
+    # Konjunktiv ("es liege") - derselbe Trick wie bei S-777469.
+    ('Bis zum 04.12.2026 stand hier „bis heute keine belastbare klinische '
+     'Studie', 'COVID-19 / Unterm Strich', 700, 700,
+     ['– und bis heute keine belastbare klinische Studie',
+      'Schlagzeilen – und bis heute keine']),
+    # Geschwisterstelle: das Kurzurteil im Mythen-Check desselben Reiters.
+    # Eine Korrektur, die nur die Schlusskarte trifft und das Kurzurteil
+    # stehen laesst, ist keine - genau so ist die Antioxidans-Korrektur vom
+    # 27.11.2026 zweimal halb geblieben.
+    ('Bis zum 04.12.2026 stand hier, es liege keine aussagekräftige',
+     'COVID-19 / Mythen-Check', 400, 700,
+     ['Es liegt bis heute keine aussagekräftige kontrollierte Studie',
+      'in keinem Land. Es liegt bis heute keine']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -814,6 +878,19 @@ kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
     ('nicht was der Stoff mit der Krankheit macht',
      'die Trennung von Verarbeitung und Wirkung'),
     ('abgefragt am 28.11.2026', 'das Datum der Literaturabfrage')], flach=True)
+
+# Und die COVID-19-Stelle muss tragen, worauf es ankommt: Die Pruefung ist
+# GESCHEITERT, und das ist die haertere Aussage. Faellt der Zustand weg, liest
+# die neue Tabellenzeile wie ein Wirksamkeitsnachweis - der umgekehrte Fehler,
+# und ein schlimmerer als die alte zu strenge Verneinung.
+kern('[[34619044]] Eine zweite, doppelblinde Prüfung', 'COVID-19 / Tabellenzeile',
+     1400, 700, [
+    ('randomisiert und doppelblind', 'dass die Prüfung randomisiert war'),
+    ('änderte sich nicht', 'dass der Hauptzielwert verfehlt wurde'),
+    ('zehn Teilnehmende', 'die Größe der zweiten Prüfung'),
+    ('zu klein', 'die Einordnung der zweiten Prüfung'),
+    ('abgefragt am 04.12.2026', 'das Datum der Literaturabfrage')],
+     flach=True)
 
 # Und der CB2-Uebersichtssatz muss seine vier Pruefungen MIT Zahlen nennen,
 # damit die Summe nachrechenbar bleibt - sonst ist die naechste falsche Summe
