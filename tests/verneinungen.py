@@ -455,6 +455,82 @@ NACHGESEHEN = {
         'hat in PubMed genau einen Treffer (29403000, Griebel u. a., Sci '
         'Rep 2018, DOI 10.1038/s41598-018-20895-z) - eine Nagerarbeit, '
         'also bleibt "keine einzige Arbeit am Menschen" dort richtig.',
+        ('Das Einsatzgebiet der FAAH-Liste gegen die GANZE Wirkstoffklasse '
+         'geprueft (Register, Intervention "PF-04457845 OR JNJ-42165279 OR '
+         'ASP3652 OR V158866 OR SSR411298 OR BIA 10-2474 OR URB597", 33 '
+         'Studien). Neun Krankheiten standen in der Liste, fuenf gepruefte '
+         'fehlten und sind jetzt eingetragen. VIER davon tragen dieses '
+         'Datum, weil sie allein auf dem Register stehen: NCT01748695 '
+         '(V158866, Phase 2a, Wechselverfahren, 25 Menschen mit zentralem '
+         'Nervenschmerz nach Rueckenmarksverletzung, Brigham and Women\'s '
+         'Hospital, COMPLETED 07/2015, has_results false) - in PubMed gibt '
+         'es zu diesem Stoff NUR die erste Gabe an Menschen (26987975, 51 '
+         'gesunde Maenner), die Pruefung selbst ist nie berichtet. '
+         'NCT01092845 (30 Gesunde, COMPLETED) und NCT01002625 (18 Gesunde, '
+         'TERMINATED) - beide mit Schlaflaborwerten als ZIELGROESSE, nicht '
+         'als Nebenbefund, zu beiden keine Arbeit in PubMed. NCT01439919 '
+         '(SSR411298, Phase 2, Zusatzbehandlung bei anhaltendem '
+         'Krebsschmerz, Sanofi, TERMINATED nach FUENF Teilnehmenden '
+         '02/2012, kein Grund genannt) - deckt sich mit dem Befund von '
+         'heute weiter oben, dass SSR411298 in PubMed genau einen Treffer '
+         'hat, und der ist eine Nagerarbeit. NCT02134080 (Yale, Phase 1, '
+         'Tourette, TERMINATED nach fuenf) stand im Fliesstext der Seite '
+         'schon richtig, fehlte aber in der Liste. Die fuenfte Krankheit '
+         'traegt KEIN Registerdatum, weil sie veroeffentlicht ist: '
+         '33070154.', 4),
+        # Zaehlt 0 Stempel: Diese Fundstelle steht auf einer
+        # Veroeffentlichung, nicht auf einer Registerabfrage, und traegt
+        # darum kein "abgefragt am" - eine Arbeit mit DOI altert anders als
+        # ein Registereintrag, der sich jede Woche aendern kann.
+        ('Soziale Angststoerung unter einem FAAH-Hemmer (PubMed 33070154, '
+         'Schmidt u. a., Neuropsychopharmacology 2021, DOI '
+         '10.1038/s41386-020-00888-1, NCT02432703): 149 Teilnehmende, '
+         'zwoelf Wochen, doppelblind, placebokontrolliert. HAUPTZIELWERT '
+         'VERFEHLT - Liebowitz-Skala -29,4 gegen -22,4 Punkte, '
+         'zahlenmaessig besser, nicht bedeutsam. Zwei Nebenzielwerte '
+         'bedeutsam: mindestens 30 Prozent Besserung 42,4 gegen 23,6 '
+         'Prozent (p = 0,04), deutlich oder sehr deutlich gebessert 44,1 '
+         'gegen 23,6 Prozent (p = 0,02). Die Autoren vermuten selbst, die '
+         'gewaehlte Dosisstufe habe das Enzym nicht vollstaendig gehemmt. '
+         'Diese Lage ist der Eintrag wert, weil aus genau ihr '
+         'Erfolgsmeldungen gemacht werden - und weil das Weglassen der '
+         'Nebenzielwerte derselbe Fehler in die andere Richtung waere. '
+         'Eine Folgestudie, die es entschieden haette, gibt es nicht.', 0),
+        # Zaehlt 0 Stempel: eine Pruefung, die NICHTS geaendert hat. Sie
+        # gehoert trotzdem hierher - sonst steht im Protokoll nur, was
+        # gefunden wurde, und nie, wo nachgesehen und nichts gefunden
+        # wurde. Das ist derselbe Unterschied, um den sich die ganze Seite
+        # dreht: nie geprueft ist nicht dasselbe wie geprueft und leer.
+        ('Das Einsatzgebiet der MAGL-Liste gegen die ganze Wirkstoffklasse '
+         'geprueft (Register, Intervention "ABX-1431 OR Lu AG06466 OR '
+         'PF-06818883 OR ABD-1970 OR monoacylglycerol lipase inhibitor OR '
+         'MAGL", 24 Studien): Es fehlt KEINE Krankheit. Die zehn Eintraege '
+         'decken alle Pruefungen am Menschen zu reinen MAGL-Hemmern ab. '
+         'Einzeln abgeglichen: NCT03058562 und NCT03625453 (Tourette), '
+         'NCT03447756 (peripherer Nervenschmerz), NCT03138421 (zentraler '
+         'Schmerz), NCT04990219 (Spastik bei MS), NCT04974359 '
+         '(Fibromyalgie), NCT04597450 (PTBS), NCT05081518 (fokale '
+         'Epilepsie), NCT02875678 (funktionelle Dyspepsie), NCT02929264 '
+         '(Schmerzempfindlichkeit bei Gesunden), NCT07282574 (RO7268489, '
+         'fortschreitende MS). Die restlichen sind reine Phase-1-Arbeiten '
+         'an Gesunden ohne Krankheitsbezug (NCT05201092, NCT05219838, '
+         'NCT05177029, NCT05028673, NCT04419636, NCT04405323, NCT04713254, '
+         'NCT03020784) oder gehoeren zum Doppelhemmer BMS-986368 '
+         '(NCT07704840 Spastik nach Schlaganfall, NCT06782490 Spastik bei '
+         'MS, NCT06808984 Unruhe bei Alzheimer, NCT07700329, NCT05065541) '
+         '- der hemmt BEIDE Enzyme und hat auf dieser Seite seine eigene '
+         'Karte; in die MAGL-Liste gehoert er nicht, weil er sonst eine '
+         'reine MAGL-Hemmung behaupten wuerde, die dort nicht geprueft '
+         'wurde. Was die Pruefung STATT einer Krankheit gebracht hat: Die '
+         'PTBS-Studie NCT04597450 enthielt ein Schlaflabor und ist '
+         'unberichtet - zusammen mit den zwei heute eingetragenen '
+         'FAAH-Schlafpruefungen sind das drei Schlafmessungen am Menschen '
+         'ueber beide Enzyme, keine davon berichtet. Dass zu NCT04597450 '
+         'nichts vorliegt, ist einzeln geprueft: PubMed zu "Lu AG06466 OR '
+         'ABX-1431 OR lunistrelvir" liefert 16 Treffer, keiner ein Bericht '
+         'dieser Studie; der Wirkstoff heisst inzwischen elcubragistat und '
+         'hat unter diesem Namen eine Nagerarbeit (40494414, Heins u. a., '
+         'Neurochem Int 2025, DOI 10.1016/j.neuint.2025.106006).', 0),
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
