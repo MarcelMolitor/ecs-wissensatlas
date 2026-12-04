@@ -26,6 +26,19 @@ liegt in scratchpad/verneinungen.py und sortiert nach Dringlichkeit.
 WER EINE DIESER AUSSAGEN AENDERT, muss das Datum mitaendern. Genau das soll
 dieser Test erzwingen: Ein Stempel ist eine Behauptung darueber, wann jemand
 geschaut hat.
+
+GEAENDERT AM 04.12.2026, und zwar an einem Kernsatz in FEST - was dieser Test
+sonst nie erlaubt. Der Grund: Er hielt eine inhaltlich FALSCHE Formulierung
+fest. Festgenagelt war "keine einzige Studie am Menschen" auf der
+THCP-Karte. Zwei Saetze darueber fuehrt dieselbe Karte eine Befragung von 229
+Konsumierenden, in der unerwuenschte Wirkungen von THCP berichtet wurden
+[[41335500]]; laut PubMed kommt ein Fallbericht hinzu (39906186: Psychose
+ueber 48 Stunden und eine schwere Selbstverletzung nach einer einzelnen
+Einnahme). Der Test hat also keine Verneinung bewacht, sondern eine
+Ueberziehung konserviert - und das ist die eine Lage, in der ein Test
+nachgeben muss. Der neue Kernsatz sagt, was stimmt: Verabreicht hat den Stoff
+niemand in einer kontrollierten Pruefung. Die alte Formulierung steht ab
+jetzt in VERSAGT, damit sie nicht zurueckkommt.
 """
 import io
 import os
@@ -46,8 +59,14 @@ pr = []
 # --- 1) Die drei Verneinungen: Aussage, Beleg, Datum ----------------------
 # Form: (Name, Kernsatz, Dinge die im Umfeld stehen muessen, Umfeldgroesse)
 FEST = [
-    ('THCP', 'keine einzige Studie am Menschen',
-     ['null Einträge', 'ClinicalTrials.gov', 'abgefragt am 23.11.2026'], 400),
+    # 04.12.2026 ersetzt - Begruendung im Dateikopf. Der Satz verlangt jetzt
+    # BEIDE Abfragen mit Datum: die Registerabfrage (23.11.2026, nicht
+    # wiederholt, behaelt ihr Datum) und die Literaturabfrage (04.12.2026).
+    # Genau deren Fehlen war die Ursache: Die Karte datierte das Register und
+    # die Literatur nicht - derselbe Fehlertyp wie bei Nimacimab.
+    ('THCP', 'niemand hat THCP am Menschen in einer kontrollierten Prüfung',
+     ['null Einträge', 'ClinicalTrials.gov', 'abgefragt am 23.11.2026',
+      'PubMed, abgefragt am 04.12.2026'], 400),
     ('CBC', 'Es gibt keine klinischen Studien</b>',
      ['NCT07087938', 'zurückgezogen', 'abgefragt am 23.11.2026',
       'complete blood count'], 1500),
@@ -212,6 +231,36 @@ NACHGESEHEN = {
         'has_results false, keine Arbeit in PubMed',
     ],
     '04.12.2026': [
+        'THCP am Menschen (PubMed, Suche "tetrahydrocannabiphorol", 19 '
+        'Treffer): KEINE davon ist eine Pruefung am Menschen - '
+        'verabreicht hat den Stoff niemand in einer Studie, und die '
+        'Registerabfrage vom 23.11.2026 (null Eintraege) wurde NICHT '
+        'wiederholt und behaelt ihr eigenes Datum. Zwei Treffer sind '
+        'aber Daten VON Menschen, und die Karte sagte "keine einzige '
+        'Studie am Menschen". 41335500 (Pabon u. a., Cannabis '
+        'Cannabinoid Res 2026, DOI 10.1177/25785125251391987): '
+        'Online-Befragung, 229 Erwachsene mit Cannabiskonsum im '
+        'Vorjahr, THCP mit 24,4 Prozent der meistgenutzte '
+        'halbsynthetische Stoff, unerwuenschte Wirkungen bei allen '
+        'diesen Stoffen berichtet - stand schon auf der Karte, zwei '
+        'Saetze ueber der Verneinung. 39906186 (Greer u. a., PCN Rep '
+        '2025, DOI 10.1002/pcn5.70060): Fallbericht, Psychose ueber 48 '
+        'Stunden und eine schwere Selbstverletzung nach einer '
+        'einzelnen Einnahme eines THCP-Isolats, THC-erfahrener Mann '
+        'ohne psychotische Vorgeschichte, Symptome vor der Entlassung '
+        'abgeklungen - NEU auf der Seite. Die anderen 17 Treffer, '
+        'einzeln nachgesehen und keiner eine Gabe an Menschen: '
+        'Produkt-, Beschlagnahme- und Forensik-Analytik (42748050, '
+        '42294159, 40075559, 39301976, 40098275, 42286420, 37365398, '
+        '35867546 - letzteres Blut aus Verkehrs- und Todesfaellen, '
+        'aber eine Kreuzreaktivitaetspruefung des Testverfahrens, '
+        'keine Wirkungsmessung); Rezeptor- und Zellarbeiten (38735004, '
+        '41322279, 39062976); Tier- und Bindungsarbeiten (43003329, '
+        '31889124); Pflanzengehalt und Herstellung (34517579, '
+        '40359163, 33565878); eine Uebersicht (38352661). '
+        'NICHT in dieser Trefferliste, obwohl die Karte sie zitiert: '
+        '42641241 (italienische Online-Produkte) - sie nennt den Stoff '
+        'nur als Delta-9-THCP und faellt aus der Namenssuche.',
         'Waisenrezeptoren GPR3/GPR6/GPR12 am Menschen (PubMed): Die Karte '
         'r-waisen sagte "am Menschen gibt es genau eine Messung" und meinte '
         '41699832 (Hautmessung bei Schuppenflechte). Es sind mindestens '
@@ -593,6 +642,23 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: Die THCP-Karte sagte "Es gibt zu THCP keine einzige
+    # Studie am Menschen" - zwei Saetze unter ihrer eigenen Befragung von
+    # 229 Konsumierenden, in der unerwuenschte Wirkungen berichtet wurden
+    # [[41335500]]. Laut PubMed kommt 39906186 hinzu (Greer u. a., PCN Rep
+    # 2025, DOI 10.1002/pcn5.70060): Fallbericht, Psychose ueber 48
+    # Stunden und eine schwere Selbstverletzung nach einer einzelnen
+    # Einnahme eines THCP-Isolats. "Nie geprueft" bleibt richtig -
+    # verabreicht hat den Stoff niemand in einer Studie. "Keine einzige
+    # Studie am Menschen" war es nicht: Meldung und Einzelfall sind keine
+    # Studie, aber auch nicht nichts. Mitverboten ist der Satz "Das alles
+    # sind Produktanalysen" - er zog die Befragung an Menschen zu den
+    # Warenanalysen, und daran lag die Verwechslung.
+    # ANKER ist die dritte Zustandsmarke, NICHT [[39906186]]: der Beleg
+    # steht in der Karte und im Geschwisterfeld, und so soll es sein.
+    ('Berichtet, und ein Einzelfall</i>', 'THCP / Mensch', 1500, 700,
+     ['gibt zu THCP keine einzige Studie am Menschen',
+      'Das alles sind Produktanalysen']),
     ('NCT04908215', 'cbn.skin', 900, 300,
      ['keine Studie', 'nie geprüft', 'nicht geprüft']),
     # 27.11.2026: Hier stand "Es gibt keine Studie am Menschen, die einen
@@ -1229,6 +1295,21 @@ kern('[[34619044]] Eine zweite, doppelblinde Prüfung', 'COVID-19 / Tabellenzeil
     ('zu klein', 'die Einordnung der zweiten Prüfung'),
     ('abgefragt am 04.12.2026', 'das Datum der Literaturabfrage')],
      flach=True)
+
+# Und die THCP-Stelle muss die drei Zustaende auseinanderhalten. Faellt die
+# Einordnung des Fallberichts weg, liest die Stelle wie "am Menschen geprueft"
+# - der umgekehrte Fehler, und ein schlimmerer als die alte Verneinung: Ein
+# Fallbericht ueber einen schweren Schaden klingt nach Befund.
+kern('Berichtet, und ein Einzelfall</i>', 'THCP / Mensch', 900, 700, [
+    ('Nie geprüft', 'die erste Zustandsmarke'),
+    ('Gemeldet, nicht gemessen', 'die zweite Zustandsmarke'),
+    ('kontrollierten Prüfung verabreicht',
+     'dass niemand den Stoff in einer Prüfung verabreicht hat'),
+    ('Fallbericht belegt keine Ursache und ist keine Studie',
+     'die Einordnung des Fallberichts'),
+    ('abgefragt am 23.11.2026', 'das Datum der Registerabfrage'),
+    ('PubMed, abgefragt am 04.12.2026',
+     'das Datum der Literaturabfrage')], flach=True)
 
 # Und der CB2-Uebersichtssatz muss seine vier Pruefungen MIT Zahlen nennen,
 # damit die Summe nachrechenbar bleibt - sonst ist die naechste falsche Summe
