@@ -589,6 +589,20 @@ NACHGESEHEN = {
          'Ohne Krankheitsbezug und darum nicht in der Liste: NCT00511524 '
          '(PET an sechs Gesunden) sowie NCT00554762 und NCT00536497 (beide '
          'WITHDRAWN, null Teilnehmende).', 2),
+        'Arterienverkalkung und Cannabinoide im Register '
+        '(ClinicalTrials.gov, Condition "atherosclerosis", Intervention '
+        'cannabinoid/cannabidiol/dronabinol/THC/cannabis): EIN Eintrag, und '
+        'der ist keine Behandlungsstudie - NCT05581368, Beobachtungsstudie, '
+        '100 Teilnehmende, Dauerkonsum von Cannabis als Exposition, '
+        'rekrutiert seit 12/2023 am London Health Sciences Centre. Eine '
+        'Pruefung eines CB2-Wirkstoffs gegen die Verkalkung steht dort '
+        'nicht. Dazu die zitierte Arbeit nachgelesen: 15815632 (Steffens '
+        'u. a., Nature 2005, DOI 10.1038/nature03389) ist eine Mausarbeit '
+        'am ApoE-Knockout-Modell; am Menschen wurde darin nur der '
+        'CB2-Rezeptor im Gewebe atherosklerotischer Plaques nachgewiesen, '
+        'und die Hemmung der Makrophagen-Wanderung in der Kulturschale. '
+        'Keine Gabe an Menschen. CB2_USE.athero steht damit auf "nie '
+        'geprueft" - nicht auf "gescheitert".',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -1329,6 +1343,19 @@ VERSAGT = [
      ['Am Menschen fehlen Studien zu dieser Wirkung',
       'Am Menschen fehlen Studien zu diesen Wirkungen',
       'Am Menschen ist das nicht geprüft']),
+    # 04.12.2026: CB2_USE.athero sagte "kein einziger Wirksamkeitsnachweis
+    # am Menschen" - richtig, und der Trichter machte daraus zwei Haekchen
+    # (Vorklinik, Phase 1) und ein rotes Kreuz auf Phase 2. Aus "nie
+    # geprueft" wurde im Bild "an Gesunden bestanden und an Erkrankten
+    # gescheitert". Die Formulierung selbst war das Problem: Sie sagt, WAS
+    # fehlt, nicht WARUM - und "Nachweis fehlt" liest der Trichter wie ein
+    # Scheitern. Verboten ist sie darum hier.
+    # ANKER ist die Offenlegungszeile der Zelle, nicht [[15815632]]: Die
+    # Nummer steht auch in der Quellenliste und in der Mustersammlung der
+    # Organkarte, das Fenster laege dann irgendwo.
+    ('Bis zum 04.12.2026 setzte der Trichter hier ein H\u00e4kchen',
+     'CB2 / Arterienverkalkung', 700, 700,
+     ['kein einziger Wirksamkeitsnachweis am Menschen']),
 ]
 
 # --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
@@ -1364,6 +1391,46 @@ else:
                       'Leser die Beschreibung - gehen die auseinander, steht '
                       'das Kreuz wieder ueber dem eigenen Satz.'
                       % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+
+# 04.12.2026, zweite Zelle derselben Klasse: CB2_USE.athero. Dort war es
+# schwerer zu sehen als bei covid, weil der Trichter nicht nur ein Kreuz
+# setzte, sondern VORHER zwei Haekchen - auf die Vorklinik und auf Phase 1.
+# Ein Haekchen auf Phase 1 behauptet eine bestandene Pruefung an Gesunden.
+# Der eigene Text der Zelle sagte dazu "kein einziger Wirksamkeitsnachweis
+# am Menschen", die zitierte Arbeit (15815632) ist eine Mausarbeit, und im
+# Register steht zur Arterienverkalkung keine Behandlungsstudie, sondern
+# eine Beobachtung an Dauerkonsumierenden (abgefragt am 04.12.2026).
+# Geprueft wird wie bei covid die DATENSEITE in BEIDEN Feldern, nicht die
+# Farbe: Erst wenn Beschreibung und Einschraenkungstext dasselbe sagen,
+# stimmt das Bild mit dem Satz darunter ueberein.
+# NOCH OFFEN, bewusst nicht mitgeaendert: CB2_USE.rheuma und .leber tragen
+# dasselbe Muster. Jede einzeln nachlesen ist die Arbeit.
+_athero = re.search(r"\n athero:\[(.{0,2600}?)\],\n", I, re.S)
+if not _athero:
+    pr.append('Trichter: die Zelle CB2_USE.athero ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _athero.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.athero hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b, _e = bool(NIE_WORT.search(_beschreibung)), bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.athero sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoeren dort auch keine Haekchen und '
+                      'kein Kreuz hin. Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.athero sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, stehen die '
+                      'Haekchen wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Und die Stufe darf nicht wieder auf Phase 2 rutschen: Ein Kreuz
+        # auf Phase 2 setzt zwei Haekchen davor, und das zweite behauptet
+        # eine bestandene Pruefung an Gesunden.
+        if not re.search(r"'--mid',0,1,", _athero.group(1)):
+            pr.append('Trichter: CB2_USE.athero haelt die Stufe nicht mehr auf '
+                      'Phase 1 - davor stehen dann Haekchen fuer Pruefungen am '
+                      'Menschen, die es nicht gibt')
 
 # Und die Regel selbst muss allgemein bleiben: ein Muster, das nur ein
 # einziges Wort kennt, faellt beim naechsten Satz wieder durch.
