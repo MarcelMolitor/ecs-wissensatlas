@@ -276,6 +276,28 @@ NACHGESEHEN = {
          'Programmen - der neueste Treffer 37270168 ist ein Rattenversuch '
          'zu CB1-Dichte. Damit ist CB1_DAMIT_NIE["block"] falsch gewesen: '
          'begonnen wurde, berichtet ist nichts.', 2),
+        'Endocannabinoide und Auflösungs-Botenstoffe am Menschen '
+        '(PubMed, "endocannabinoid AND (resolvin OR lipoxin OR '
+        'pro-resolving) AND human plasma", 7 Treffer): ZWEI Arbeiten '
+        'bestimmen beide Stoffklassen in denselben Menschen. 37149256 '
+        '(Ben-Mustapha u. a., Prostaglandins Other Lipid Mediat 2023, '
+        'DOI 10.1016/j.prostaglandins.2023.106741): 28 Morbus Crohn im '
+        'Schub gegen 39 Vergleichspersonen, 32 Fettbotenstoffe in Blut '
+        'und Dickdarmschleimhaut, Oxylipine aus Arachidonsaeure UND '
+        'Endocannabinoide erhoeht, Unterscheidungsmuster erhoehtes '
+        '6-epi-Lipoxin A4 plus erhoehtes 2-AG im Blut. 40565171 '
+        '(Klawitter u. a., Int J Mol Sci 2025, DOI 10.3390/ijms26125707): '
+        '25 rheumatoide Arthritis, 18 Arthrose, 37 Gesunde, 16 '
+        'Endocannabinoide und 129 Oxylipine im Blut, 2-AG niedriger, '
+        'Ethanolamide bei Rheuma hoeher, auflösendes 9-oxo-ODE sowie EPA '
+        'und DHA bei Rheuma am niedrigsten - also GEGENLAEUFIG zur '
+        'ersten Arbeit. Beide sind Querschnittsvergleiche Erkrankte '
+        'gegen Gesunde, keine hebt die Endocannabinoide an und misst '
+        'danach. NICHT hierher: 31629800 und 43005409 (Uebersichten), '
+        '31244590 (Maeuse), 30420970 (nur Resolvin D1 bei Lupus, keine '
+        'Endocannabinoide), 19666894. Damit war "Die Seite kennt kein '
+        'einziges solches Ergebnis" falsch; die Huerde selbst bleibt, '
+        'weil der Eingriff fehlt, nicht die Messung.',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -879,6 +901,20 @@ VERSAGT = [
       'CB1-Blockade im Gehirn begonnen',
       'Diese Zeile ist nicht leer, weil es schwer wäre',
       'das Feld geschlossen hat.']),
+    # 04.12.2026: In der Karte ueber das Abklingen der Entzuendung stand
+    # als zweite der drei offenen Huerden, es muesse gezeigt werden, dass
+    # mehr Endocannabinoide im Menschen auch mehr Auflösungs-Botenstoffe
+    # bedeuten - und "Die Seite kennt kein einziges solches Ergebnis".
+    # Laut PubMed sind beide Stoffklassen am Menschen zweimal zugleich
+    # bestimmt worden (37149256 Morbus Crohn, 40565171 Rheuma/Arthrose),
+    # mit gegenlaeufigem Ergebnis. Die Huerde bleibt richtig, ihre
+    # Begruendung war falsch: Es fehlt der Eingriff, nicht die Messung.
+    # ANKER ist die Zitatstelle [[...]], nicht die Nummer - die steht
+    # auch in der Quellenliste, rund 766 000 Zeichen vor der Karte.
+    ('[[37149256]]', 'Auflösung am Menschen', 900, 1600,
+     ['Die Seite kennt kein einziges solches Ergebnis',
+      'kennt kein einziges solches Ergebnis',
+      'Dabei wäre es messbar: Anandamid']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
