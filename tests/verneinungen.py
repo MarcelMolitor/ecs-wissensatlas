@@ -212,6 +212,24 @@ NACHGESEHEN = {
         'has_results false, keine Arbeit in PubMed',
     ],
     '04.12.2026': [
+        'Waisenrezeptoren GPR3/GPR6/GPR12 am Menschen (PubMed): Die Karte '
+        'r-waisen sagte "am Menschen gibt es genau eine Messung" und meinte '
+        '41699832 (Hautmessung bei Schuppenflechte). Es sind mindestens '
+        'drei. 19213921 (Thathiah u. a., Science 2009, DOI '
+        '10.1126/science.1160649): GPR3 in menschlichem Hirngewebe stark '
+        'vorhanden in den bei Alzheimer betroffenen Regionen und bei '
+        'sporadischer Alzheimer-Erkrankung erhoeht; Hauptbefund in Zellen '
+        'und Maus. 26468326 (Huang u. a., Sci Transl Med 2015, DOI '
+        '10.1126/scitranslmed.aab3492): zehn Regionen gesunden '
+        'Hirngewebes nach dem Tod - GPR3 ueber das Alter stabil; zwei '
+        'Gruppen Alzheimer-Hirngewebe - GPR3 steigt mit dem Fortschreiten; '
+        'Hauptbefund in vier Alzheimer-Mausmodellen. BEIDE sind '
+        'Gewebemessungen, keine Wirkungsmessung - die EINORDNUNG der Karte '
+        'bleibt also, die ZAHL war falsch. Weiter geprueft und NICHT '
+        'gefunden: ein begutachteter koerpereigener Ligand fuer einen der '
+        'drei ("GPR12 anandamide thalamus working memory" liefert nur den '
+        'Preprint 42818673; "elcubragistat" nur eine Nagerarbeit) - die '
+        'Waisen-Einordnung der Karte bleibt damit ebenfalls stehen.',
         'Cannabinoide gegen COVID-19 in PubMed ("cannabidiol COVID-19 '
         'randomized placebo-controlled trial", 8 Treffer): Randomisiert und '
         'placebokontrolliert AM MENSCHEN gegen den Krankheitsverlauf sind '
@@ -987,6 +1005,34 @@ VERSAGT = [
      ["still ? '?' : '\u2715'",
       "still ? 'Hier wurde es still' : 'Hier w\u00e4re Schluss'",
       'const done = i < stop, here = i === stop;']),
+    # 04.12.2026, und das ist wieder die Sorte ZAEHLUNG - nur zaehlte dieser
+    # Satz nicht die eigene Liste falsch, sondern DIE EIGENE LISTE STATT DER
+    # LITERATUR. Die Karte r-waisen (GPR3, GPR6, GPR12) sagte: "Am Menschen
+    # gibt es genau eine Messung, und sie ist von anderer Art" - gemeint war
+    # 41699832, die Hautmessung bei Schuppenflechte. Laut PubMed sind es
+    # mindestens drei: 19213921 (Science 2009) und 26468326 (Sci Transl Med
+    # 2015) haben GPR3 in menschlichem Hirngewebe gemessen, beide mit
+    # Alzheimer-Bezug, beide aelter und groesser als die Hautmessung. Die
+    # EINORDNUNG der Karte stimmte und bleibt: alle drei sind Ablesungen von
+    # Genen, keine Messung einer Wirkung. Falsch war die Zahl - und sie war
+    # auf dem vertrauten Weg entstanden: Der Satz zaehlte, was die Karte
+    # fuehrte, nicht, was es gibt. Das ist der Grund, warum ein "genau eins"
+    # auf dieser Seite dieselbe Vorsicht braucht wie ein "keine einzige".
+    # ANKER ist die neue Zitatstelle [[26468326]], nicht die bloße Nummer:
+    # die steht auch in der Quellenliste, 245 000 Zeichen vor der Karte.
+    # Das Fenster reicht weit genug nach hinten, um die zwei
+    # GESCHWISTERSTELLEN derselben Karte mitzufangen - die
+    # Unabhaengigkeitszeile und die Schlusszeile, die GPR3/Alzheimer zu den
+    # blossen Vorschlaegen rechnete.
+    # Das Fenster reicht 1200 Zeichen zurueck, nicht 900: Beim Sabotieren
+    # blieb die Regel stumm, weil der verbotene Satz 966 Zeichen VOR dem
+    # Anker beginnt - 66 Zeichen ausserhalb. Eine Regel, die den Satz, den
+    # sie bewacht, um 66 Zeichen verpasst, bewacht nichts.
+    ('[[26468326]]', 'Waisenrezeptoren / Zahl der Messungen am Menschen',
+     1200, 3600,
+     ['Am Menschen gibt es genau eine Messung',
+      'Unabh\u00e4ngig sind nur die Hautmessung und der Preprint',
+      'vorkommen \u2013 GPR3 und Alzheimer, GPR6 und Parkinson']),
 ]
 
 # --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------

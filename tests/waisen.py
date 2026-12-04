@@ -17,6 +17,22 @@ Rangfolge gegen den gesamten Reiter (die Uebersicht sagt nur "am naechsten"),
 kein Superlativ ueber die eigene Seite, WIN55,212-2 beim Namen genannt, und
 die Belegstufe "nicht untersucht" am Ende ihres Absatzes statt mitten darin.
 
+GEAENDERT AM 04.12.2026, und zwar weil dieser Test eine inhaltlich FALSCHE
+Formulierung festgehalten hat: In MUSS stand der Satz "Am Menschen gibt es
+genau eine Messung". Gemeint war die Hautmessung bei Schuppenflechte
+(41699832). Laut PubMed sind es mindestens drei - 19213921 (Science 2009)
+und 26468326 (Sci Transl Med 2015) haben GPR3 in menschlichem Hirngewebe
+gemessen, beide mit Alzheimer-Bezug und beide aelter als die Hautmessung.
+Der Test hat damit eine Zahl bewacht, die nie gestimmt hat, und zwei
+Geschwisterstellen mit: die Unabhaengigkeitszeile ("nur die Hautmessung und
+der Preprint") und die Schlusszeile, die GPR3/Alzheimer zu den blossen
+Vorschlaegen rechnete. An ihrer Stelle verlangt MUSS jetzt die neue Fassung
+UND die Offenlegung der Korrektur - ein Test, der nur die neue Fassung
+verlangt, laesst zu, dass die Seite ihren Fehler still verschwinden laesst.
+Was der Test weiter haelt, ist die EINORDNUNG, auf die es der Karte ankam:
+alle Messungen am Menschen sind Ablesungen von Genen, keine Messung einer
+Wirkung. Die war nie falsch.
+
 AUSSERDEM: Die Karte muss alle sechs Belegstufen der Seite in der richtigen
 Staffelung tragen - g fuer den Stammbaum, s fuer die Zellversuche und die
 Hautmessung, h fuer den Preprint, n fuer den Menschen. Genau das ist ihr
@@ -38,14 +54,18 @@ MUSS = ['Waisenrezeptoren', 'GPR3, GPR6 und GPR12', 'am nächsten',
         'an GPR6 stärker', 'Cannabidivarin', 'WIN55,212-2',
         'die beiden Blocker', 'Rimonabant', 'das dieses Feld um Jahre zurückgeworfen hat',
         'gemessen ist eine Zelle', 'trifft womöglich mehr als einen',
-        'Am Menschen gibt es genau eine Messung', 'Schuppenflechte',
-        'Ablesung von Genen, keine Messung einer Wirkung',
+        'mehrfach gemessen worden', 'Schuppenflechte',
+        'zwei Arbeiten zu', 'GPR3 im Gehirn',
+        'Alle drei sind Ablesungen von Genen, keine Messung einer Wirkung',
+        'Bis zum 04.12.2026 stand hier, am Menschen gebe es',
+        'Es sind mindestens drei',
         'Anandamid aktiviert den Rezeptor kräftig',
         'Arbeitsgedächtnis', 'laut der Arbeit auch bei Primaten',
         'Diese Arbeit ist ein Preprint', 'nicht begutachtet',
         'niemand hat sie wiederholt', 'erste Preprint auf dieser Seite',
         'ein Hinweis, kein Wissen',
-        'aus einem einzigen Labor', 'sagen nichts über CBD',
+        'aus einem einzigen Labor', 'sagt etwas über CBD',
+        'zwei Alzheimer-Arbeiten zu GPR3',
         'am Menschen nichts gemessen',
         'Vorschläge der Autoren für künftige Forschung',
         'am wenigsten verstanden von allen']
@@ -101,7 +121,11 @@ async def main():
 
         # Staffelung der Belegstufen: g einmal (Stammbaum), s dreimal
         # (zwei Zellversuche, Hautmessung), h fuer den Preprint, n fuer den Menschen.
+        # 04.12.2026: 'teils belegt' kam mit den zwei Alzheimer-Arbeiten zu
+        # GPR3 dazu - zwei unabhaengige Gewebemessungen in dieselbe Richtung
+        # sind mehr als 'schwach' und weniger als 'gut'.
         for stufe, mind in [('gut belegt', 1), ('schwach belegt', 3),
+                            ('teils belegt', 1),
                             ('Hypothese', 1), ('nicht untersucht', 1)]:
             if t.count(stufe) < mind:
                 probleme.append('Belegstufe "%s" nur %dx, erwartet %d+'
