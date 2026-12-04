@@ -687,6 +687,40 @@ NACHGESEHEN = {
         'sagte, es sei nichts eingetragen - als Suchergebnis falsch. Keiner der '
         'beiden Eintraege misst etwas an Menschen mit ME/CFS',
         'richtig; falsch war ihre Markierung im Trichter.',
+        ('Das Einsatzgebiet der CB1-Liste gegen die ganze Blocker-Klasse '
+         'geprueft (Register, Intervention "rimonabant OR taranabant OR '
+         'otenabant OR ibipinabant OR surinabant OR drinabant OR AM4113 OR '
+         'nimacimab OR monlunabant OR INV-202 OR CRB-913 OR GFB-024", 72 '
+         'Studien). Der Fund ist mehr als ein fehlender Listeneintrag: '
+         'NCT00439634, Phase 2, 24 Wochen, 873 TEILNEHMENDE, AVE1625 '
+         'zusaetzlich zu Olanzapin, Risperidon/Paliperidon, Quetiapin oder '
+         'Aripiprazol, Zielgroesse die kognitive Stoerung bei '
+         'Schizophrenie, Sanofi, TERMINATED 09/2009, has_results false, '
+         'keine Arbeit in PubMed. Das ist die GROESSTE Pruefung dieses '
+         'Wirkstoffs am Menschen, und die Registernummer kam auf der Seite '
+         'nullmal vor. Damit waren zwei Bilanzsaetze der Seite zu eng '
+         '("Still geblieben ist diese Studie, nicht der Stoff" bzw. '
+         '"...also diese Alzheimer-Studie"): Es sind zwei stille Studien '
+         'dieses Stoffes. Dazu laut PubMed ("(surinabant OR AVE1625) AND '
+         'schizophrenia"): GENAU EIN Treffer, und er ist von der '
+         'Herstellerfirma selbst und im Tier - 21181124 (Black u. a., '
+         'Psychopharmacology 2011, DOI 10.1007/s00213-010-2124-0, '
+         'Autorenadresse Sanofi-Aventis), Gedaechtnis gebessert, Wirkung '
+         'der Antipsychotika unbeeintraechtigt, deren Starre und '
+         'Gewichtszunahme vermindert, gegen Positivsymptome unwirksam, '
+         'Schluss: koenne bei der kognitiven Stoerung der Schizophrenie '
+         'nuetzlich sein. Die Pruefung dieser Vermutung an 873 Menschen '
+         'ist unberichtet. AUSDRUECKLICH NICHT GEAENDERT: die Summe 3036 '
+         'und die vier Studien im Abschnitt "Ein ganzes Programm" - jene '
+         'Zaehlung gilt den RIMONABANT-Einsatzgebieten, AVE1625 ist ein '
+         'anderer Stoff, und eine groessere Zahl waere hier leichter zu '
+         'haben als eine richtige. Bewacht war das schon: Regel 6 rechnet '
+         'die Summe aus den vier <dt>-Zahlen NACH und besteht auf genau '
+         'vier davon - eine aufgeblaehte Summe waere also sofort rot '
+         'geworden. Ich habe das zuerst bestritten, weil ich nach der '
+         'Zeichenreihe "3036" in den Tests gesucht habe und keine fand; '
+         'die Regel enthaelt die Zahl aber nicht, sie rechnet sie. Neu '
+         'dazugekommen ist nur die VERSAGT-Zeile zum zu engen Bilanzsatz.', 2),
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -1839,8 +1873,42 @@ kern('Bis zum 29.11.2026 stand hier, in PubMed finde man',
 # war die Zustandspruefung stumm - in der Sabotage habe ich die Kurzmarke
 # dieser Zelle entfernt, und der Test lief gruen weiter, weil er die des
 # Nachbarn fand. Eine Pruefung, die der Nachbar erfuellt, prueft nichts.
+# 04.12.2026: Die AVE1625-Bilanz schloss an zwei Stellen mit "Still
+# geblieben ist diese Studie, nicht der Stoff" - gemeint war die
+# Alzheimer-Pruefung an 162 Menschen. Es sind ZWEI stille Studien dieses
+# Stoffes: NCT00439634, 873 Teilnehmende, kognitive Stoerung bei
+# Schizophrenie, 24 Wochen zusaetzlich zu einem von vier Antipsychotika,
+# abgebrochen 09/2009, ohne Ergebnisbericht und ohne Arbeit - die GROESSTE
+# Pruefung dieses Stoffes am Menschen, und sie kam auf der Seite nullmal
+# vor. Der Satz war richtig gegen die eigene Datenlage und falsch gegen die
+# Literatur: genau die Bauart, die hier am schnellsten altert.
+# Das MUSS hier stehen und nicht in VERSAGT: VERSAGT fuehrt Wendungen, die
+# NICHT wieder auftauchen duerfen; hier geht es um Angaben, die stehen
+# BLEIBEN muessen. Ich hatte die Zeile zuerst in VERSAGT gesetzt, und sie
+# meldete prompt, die neuen Angaben stuenden "wieder neben einer Studie,
+# die es gibt" - eine Regel mit vertauschter Richtung.
+# Fenster: Der entfernteste Pflichtteil endet 498 Zeichen hinter dem Anker,
+# darum 700 - genug Luft, ohne in die Nachbarkarte zu reichen.
+kern('Bis zum 04.12.2026 stand hier „diese Alzheimer-Studie“',
+     'AVE1625 / zwei stille Studien', 300, 700, [
+    ('873', 'die Teilnehmerzahl der groesseren stillen Studie'),
+    ('NCT00439634', 'ihre Registernummer'),
+    ('kognitive Störung bei Schizophrenie', 'ihr Einsatzgebiet'),
+    ('September 2009', 'ihr Abbruch'),
+    ('nicht zu den 3036 oben addiert',
+     'die Begruendung, warum sie NICHT in die Rimonabant-Summe gehoert')])
+
+# 04.12.2026: Das Fenster nach hinten von 900 auf 1100 gesetzt. Die
+# Korrektur am Bilanzsatz machte den Text laenger, und die Kurzmarke begann
+# danach 889 Zeichen hinter dem Anker - sie ist 28 Zeichen lang, lag also
+# mit ihrem Ende knapp AUSSERHALB eines 900er-Fensters und wurde mitten
+# durchgeschnitten. Der Test meldete darum, die Kurzmarke fehle, obwohl sie
+# dasteht. Ein Fenster muss das Gesuchte GANZ enthalten; nach vorn bleibt
+# es bei 400, weil die Nachbarzelle block|essen dieselbe Kurzmarke 690
+# Zeichen vorher traegt und eine Pruefung, die der Nachbar erfuellt, nichts
+# prueft. Naechste gleichlautende Marke dahinter: weiter als 6000 Zeichen.
 kern('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
-     'AVE1625 / CB1_RUN block|alz', 400, 900, [
+     'AVE1625 / CB1_RUN block|alz', 400, 1100, [
     ('AVE1625, später Surinabant genannt', 'der Name des Stoffes'),
     ('[[22219220]]', 'die Rauchstopp-Studie'),
     ('[[23278647]]', 'die zweite Arbeit am Menschen'),
