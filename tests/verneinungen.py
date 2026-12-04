@@ -238,6 +238,26 @@ NACHGESEHEN = {
         'ARDS-003 ergibt 0 Eintraege - die CB2-Zeile des Reiters und '
         'CB2_USE.covid bleiben damit bei "als Hypothese, nie geprueft", '
         'denn CBD bindet CB1 und CB2 kaum.',
+    (
+        'Long COVID und CBD im Register (ClinicalTrials.gov, Condition '
+        '"Long COVID" OR "Post-Acute COVID-19 Syndrome", Intervention '
+        'cannabidiol/CBD/cannabis/hemp): 5 Eintraege, davon DREI '
+        'abgeschlossen. NCT04997395 (Bod Australia, Phase 2, offen, 12 '
+        'Teilnehmende, 04/2022-01/2023): Hauptzielwerte sind '
+        'Rekrutierungsrate, Haltequote und Nebenwirkungen - eine '
+        'Machbarkeitsuntersuchung; sekundaer Fragebogen- und Wearable-Werte '
+        '(C19-YRS, FSS, EQ-5D, BPI, GAD-7, PHQ-9, PSQI), kein '
+        'Entzuendungswert, has_results false. NCT04828668 (Endourage, '
+        'einfach verblindet, randomisiert, placebokontrolliert, 32 '
+        'Teilnehmende, 04/2021-02/2022, PACS): Hauptzielwerte PROMIS und '
+        'PGIC, sekundaer Nebenwirkungen, kein Entzuendungswert, has_results '
+        'false. NCT06163690 (Endourage, BEOBACHTUNG, 20 Teilnehmende, '
+        '12/2023-12/2024). Nicht abgeschlossen: NCT04777981 ("unbekannt") '
+        'und NCT05467904 (zurueckgezogen, 0 Teilnehmende). Der Mythen-Check '
+        'UND die Karte zwei Absaetze darueber sagten "eine einzige '
+        'abgeschlossene Studie" - es sind drei. Das Urteil "nicht '
+        'geprueft" bleibt, weil keine der beiden Behandlungsstudien einen '
+        'Entzuendungswert messen wollte.', 2),
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -778,6 +798,32 @@ VERSAGT = [
      'COVID-19 / Mythen-Check', 400, 700,
      ['Es liegt bis heute keine aussagekräftige kontrollierte Studie',
       'in keinem Land. Es liegt bis heute keine']),
+    # 04.12.2026, Geschwisterfehler zur COVID-Korrektur von heute, einen
+    # Reiter weiter. Im Mythen-Check des Post-COVID-Reiters begruendete der
+    # Satz "CBD hilft gegen die Entzuendung bei Long COVID" sein "nicht
+    # geprueft" damit, die COVID-Befunde zu CBD stammten aus Zellkultur und
+    # Mausversuchen. Laut PubMed ist CBD gegen den AKUTEN Verlauf
+    # randomisiert, doppelblind und placebokontrolliert geprueft worden
+    # (34619044, CANDIDATE, 105 zugeteilt, Hauptzielwert verfehlt) - und die
+    # dort angefuehrte Zell- und Mausarbeit (35050692) enthaelt selbst eine
+    # Auswertung von Krankenakten. Beides steht auf dem COVID-19-Reiter
+    # dieser Seite als eigene Tabellenzeile.
+    # DER FEHLERTYP: Nicht das Urteil war falsch, sondern seine Begruendung -
+    # und sie machte aus "geprueft und gescheitert" ein "nie geprueft".
+    # ANKER ist die Offenlegung; das verbotene Muster traegt den alten
+    # Indikativ ("stammen"), die Offenlegung den Konjunktiv ("stammten").
+    ('Bis zum 04.12.2026 stand hier, die COVID-Befunde zu CBD',
+     'Long COVID / Mythen-Check CBD', 300, 1300,
+     ['COVID-Befunde zu CBD stammen aus Zellkultur',
+      'eine einzige abgeschlossene Studie eingetragen']),
+    # Geschwisterstelle: dieselbe Registerzahl stand zwei Absaetze darueber
+    # in der Karte selbst. Eine Korrektur, die nur den Mythen-Check trifft,
+    # ist keine - genau so ist die Antioxidans-Korrektur vom 27.11.2026
+    # zweimal halb geblieben.
+    ('Bis zum 04.12.2026 stand hier, es sei eine einzige.',
+     'Long COVID / Registerzahl in der Karte', 500, 400,
+     ['eine einzige abgeschlossene Studie eingetragen',
+      'ist im Register ClinicalTrials.gov eine einzige']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
