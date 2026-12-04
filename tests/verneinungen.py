@@ -952,6 +952,29 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die beta-Caryophyllen-Karte im Abschnitt "Ergaenzungsmittel
+    # im Check" (Reiter Medizin) sagte, wie viel davon im Koerper ankommt und
+    # ob daraus eine Wirkung auf Beschwerden folgt, sei "eine andere Frage -
+    # dazu fehlen Studien an Patienten". Der erste Teil stimmt, der zweite
+    # nicht: Es gibt eine Pruefung an Erkrankten - 31650795, randomisiert,
+    # doppelblind, placebokontrolliert, 66 Menschen mit
+    # Helicobacter-pylori-Infektion, acht Wochen, Hauptmasse verfehlt,
+    # Uebelkeit und Oberbauchschmerz gebessert, Interleukin-1beta gesunken
+    # (DOI 10.4166/kjg.2019.74.4.199). Dieselbe Seite fuehrt diese Pruefung
+    # auf der bcp-Stoffkarte an VIER Stellen, und am 04.12.2026 ist die
+    # gleichlautende Verneinung dort gefallen. Diese fuenfte Stelle hat die
+    # Korrektur nicht erreicht - obwohl die Karte im Satz darunter selbst auf
+    # das Stoff-Modell verweist. Keine Verneinung ueber die Welt, sondern eine
+    # gegen die eigene Quellenliste.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # zitiert den alten Wortlaut gross geschrieben ("Dazu fehlen ...") und
+    # referiert ihn sonst im Konjunktiv ("fehlten"), schlaegt also nicht auf
+    # sich selbst an; beides ist durch Sabotage nachgeprueft - einmal mit
+    # wieder eingebauter alter Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, dazu fehlten Studien an Patienten',
+     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 900,
+     [u'ist eine andere Frage \u2013 dazu fehlen Studien an Patienten',
+      u'dazu fehlen Studien an Patienten']),
     # 04.12.2026: Der Bilanzsatz der Karte r-allo ("Der Platz neben dem
     # Schalter") sagte, "der eine Anlauf als Arzneimittel" habe in Phase 2b
     # seinen Hauptzielwert verfehlt, "eine Phase 3 hat es nie gegeben".
