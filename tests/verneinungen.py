@@ -250,6 +250,33 @@ NACHGESEHEN = {
         'has_results false, keine Arbeit in PubMed',
     ],
     '04.12.2026': [
+        'CB2 bei akutem Leberversagen, drei Abfragen unter einem Stempel. '
+        'Register (Intervention lenabasum/JBT-101, GW842166, S-777469, '
+        'olorinab/APD371, HU-308, JWH-133): 18 Studien - Dermatomyositis, '
+        'systemische Sklerose, Mukoviszidose, Lupus, Kniearthrose, '
+        'Zahnschmerz, Neurodermitis, Morbus Crohn, Reizdarm, Gesunde -, '
+        'KEINE zu einer Lebererkrankung. Register (Condition "acute liver '
+        'failure" OR "liver failure" x denselben Wirkstoffen plus '
+        'cannabinoid/cannabidiol/dronabinol): 0 Eintraege. PubMed '
+        '("acute liver failure" x cannabinoid/CB2, auf Humans '
+        'beschraenkt): 5 Treffer, und KEINER ist eine Gabe an Menschen. '
+        '30811628 (Armstrong u. a., Pharmacotherapy 2019, DOI '
+        '10.1002/phar.2241): Fallserie von sechs Intensivpatienten nach '
+        'synthetischen Cannabinoiden, zwei mit fulminantem Leberversagen, '
+        'einer transplantiert - Cannabinoide als URSACHE, nicht als '
+        'Behandlung. 29368219 (Brandehoff u. a., J Med Toxicol 2018, DOI '
+        '10.1007/s13181-017-0642-4): Literaturschau einer Fachzeitschrift, '
+        'kein eigener Befund. 26921661 (Ghanem u. a., Pharmacol Res 2016, '
+        'DOI 10.1016/j.phrs.2016.02.020) und 20934397 (Huang u. a., Dig '
+        'Liver Dis 2011, DOI 10.1016/j.dld.2010.08.010): Uebersichten. '
+        '17952109 (Lotersztajn u. a., Br J Pharmacol 2008, DOI '
+        '10.1038/sj.bjp.0707511): Uebersicht, die die selektiven '
+        'CB2-Molekuele ausdruecklich "still at a preclinical stage" nennt. '
+        'Die zitierte Arbeit der Zelle selbst, 25749929 (Tomar u. a., J '
+        'Pharmacol Exp Ther 2015, DOI 10.1124/jpet.114.220368), ist ein '
+        'Mausversuch mit JWH-133 an C57BL-Maeusen plus Zellarbeiten an '
+        'Fresszellen - kein Mensch. CB2_USE.leber steht damit auf "nie '
+        'geprueft", nicht auf "am Menschen gescheitert".',
         'THCP am Menschen (PubMed, Suche "tetrahydrocannabiphorol", 19 '
         'Treffer): KEINE davon ist eine Pruefung am Menschen - '
         'verabreicht hat den Stoff niemand in einer Studie, und die '
@@ -882,6 +909,24 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: CB2_USE.leber sagte als Einschraenkungstext nur 'Reine
+    # Tierdaten. Fuer eine Phase 2 braeuchte es erst Sicherheitsdaten am
+    # Menschen fuer diese Indikation.' - und stand damit unter einem Kreuz
+    # auf Phase 1, der Markierung fuer "am Menschen gescheitert". Der Satz
+    # sagt die Verneinung, aber nicht in den Worten, die der Trichter liest;
+    # genau daran lag der Fehler, und genau diese Formulierung bleibt
+    # deshalb verboten. Nachgesehen am 04.12.2026: 18 Registerstudien zu den
+    # selektiven CB2-Wirkstoffen, keine zu einer Lebererkrankung; null
+    # Eintraege fuer Leberversagen x Cannabinoide; in PubMed am Menschen nur
+    # synthetische Cannabinoide als URSACHE eines Organversagens.
+    # ANKER ist die Offenlegungszeile der Zelle. Sie steht nur dort - das
+    # Protokoll oben beschreibt denselben Fehler bewusst in anderen Worten
+    # ("ein Haekchen auf der Vorklinik"), damit es nicht auf sich selbst
+    # anschlaegt.
+    ('Bis zum 04.12.2026 trug die Vorklinik hier ein H\u00e4kchen',
+     'CB2 / akutes Leberversagen', 900, 900,
+     ['Reine Tierdaten. F\u00fcr eine Phase 2',
+      'erst Sicherheitsdaten am Menschen f\u00fcr diese Indikation']),
     # 04.12.2026: Die Karte f-mecfs trug die Zahlen weiter, die am
     # 28.11.2026 schon einmal richtiggestellt worden waren - und zwar in
     # der Karte, die mit "Ausfuehrlich" ausdruecklich auf f-mecfs
@@ -1497,8 +1542,8 @@ else:
 # Geprueft wird wie bei covid die DATENSEITE in BEIDEN Feldern, nicht die
 # Farbe: Erst wenn Beschreibung und Einschraenkungstext dasselbe sagen,
 # stimmt das Bild mit dem Satz darunter ueberein.
-# NOCH OFFEN, bewusst nicht mitgeaendert: CB2_USE.rheuma und .leber tragen
-# dasselbe Muster. Jede einzeln nachlesen ist die Arbeit.
+# Nachgezogen am 04.12.2026: CB2_USE.rheuma und .leber trugen dasselbe
+# Muster und sind beide einzeln nachgelesen - siehe unten.
 _athero = re.search(r"\n athero:\[(.{0,2600}?)\],\n", I, re.S)
 if not _athero:
     pr.append('Trichter: die Zelle CB2_USE.athero ist nicht mehr zu finden')
@@ -1538,7 +1583,7 @@ else:
 # Erkrankten und Mausmodelle. Die Verneinung stimmt, die Markierung
 # stimmte nicht. Geprueft wird wie bei covid und athero die DATENSEITE
 # in BEIDEN Feldern plus die Stufe.
-# NOCH OFFEN: CB2_USE.leber, die letzte Zelle dieser Klasse.
+# Nachgezogen am 04.12.2026: CB2_USE.leber, die letzte Zelle dieser Klasse.
 _rheuma = re.search(r"\n rheuma:\[(.{0,2600}?)\],\n", I, re.S)
 if not _rheuma:
     pr.append('Trichter: die Zelle CB2_USE.rheuma ist nicht mehr zu finden')
@@ -1566,6 +1611,52 @@ else:
             pr.append('Trichter: CB2_USE.rheuma haelt die Stufe nicht mehr '
                       'auf Phase 1 - davor stehen dann Haekchen fuer '
                       'Pruefungen am Menschen, die es nicht gibt')
+
+# 04.12.2026, vierte und letzte Zelle dieser Klasse: CB2_USE.leber. Hier war
+# der Fehler am leisesten, weil der Trichter nur EIN Haekchen setzte - auf die
+# Vorklinik, und die stimmt - und das Kreuz schon auf Phase 1. Ein Kreuz mit
+# "Hier waere Schluss" heisst auf dieser Seite "am Menschen gescheitert".
+# Gescheitert ist dort nichts: Die Zelle stuetzt sich auf 25749929, und das
+# ist laut PubMed ein Mausversuch (JWH-133 gegen Leberversagen durch
+# Galaktosamin/Endotoxin, dazu Zellarbeiten an Fresszellen).
+# Nachgesehen am 04.12.2026: 18 Registerstudien zu den selektiven
+# CB2-Wirkstoffen, keine zu einer Lebererkrankung; eine eigene Registerabfrage
+# Leberversagen x Cannabinoide ergibt null Eintraege; in PubMed am Menschen
+# nur der umgekehrte Fall (synthetische Cannabinoide als URSACHE des
+# Organversagens) und zwei Uebersichten. Die Verneinung stimmt, die
+# Markierung stimmte nicht.
+# Geprueft wird wie bei covid, athero und rheuma die DATENSEITE in BEIDEN
+# Feldern plus die Stufe - nicht die Farbe.
+# DAMIT IST DIE KLASSE GESCHLOSSEN: covid, athero, rheuma, leber.
+_leber = re.search(r"\n leber:\[(.{0,3000}?)\],\n", I, re.S)
+if not _leber:
+    pr.append('Trichter: die Zelle CB2_USE.leber ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _leber.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.leber hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b = bool(NIE_WORT.search(_beschreibung))
+        _e = bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.leber sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoert dort auch kein Kreuz hin, '
+                      'denn der Beleg der Zelle ist eine Mausarbeit. '
+                      'Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.leber sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, steht das '
+                      'Kreuz wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Die Stufe bleibt auf Phase 1. Rutscht sie auf Phase 2, setzt der
+        # Trichter ein Haekchen auf Phase 1 - und behauptet damit eine
+        # bestandene Pruefung an Gesunden, die es zu dieser Indikation nicht
+        # gibt.
+        if not re.search(r"'--mid',0,1,", _leber.group(1)):
+            pr.append('Trichter: CB2_USE.leber haelt die Stufe nicht mehr '
+                      'auf Phase 1 - davor stuende dann ein Haekchen fuer '
+                      'eine Pruefung am Menschen, die es nicht gibt')
 
 # Und die Regel selbst muss allgemein bleiben: ein Muster, das nur ein
 # einziges Wort kennt, faellt beim naechsten Satz wieder durch.
