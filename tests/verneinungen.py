@@ -351,6 +351,26 @@ NACHGESEHEN = {
         'Messung), 39241906 (Maus, Golfkriegssyndrom), 34847610 (Tourette, '
         'MAGL-Hemmer), 33361830 und 42299011 (Uebersichten). Die '
         'ME/CFS-Verneinung bleibt damit richtig und hat jetzt ein Datum.',
+        # Nachgetragen im Stundenlauf vom 04.12.2026, 13:30 MEZ. Die
+        # Nimacimab-Karte datierte ihre Registerabfrage, ihre
+        # Literaturabfrage aber nicht - auf derselben Karte. Jetzt
+        # beide. EIN neuer Stempel, deshalb ein Eintrag.
+        'Nimacimab in PubMed, Suche nach dem Stoffnamen: GENAU EIN '
+        'Treffer - 42618986 (Talebloo u. a., Expert Opin Investig Drugs '
+        '2026;35(8):555-564, DOI 10.1080/13543784.2026.2713043), eine '
+        'Uebersicht zu peripher begrenzten CB1-Blockern bei Uebergewicht. '
+        'Sie nennt den Stoff im Expert-Opinion-Teil mit dem Satz, der '
+        'Antikoerper habe "only marginal efficacy" gezeigt - also keine '
+        'eigenen Ergebnisse, sondern eine Einordnung fremder Zahlen. '
+        'Gegenprobe auf die FRUEHEREN NAMEN des Antikoerpers, weil eine '
+        'Verneinung an einem einzigen Suchwort haengt: "namacizumab" null '
+        'Treffer, "RYI-018" null Treffer. Register als Gegenprobe '
+        '(Intervention nimacimab): zwei Studien, NCT06577090 '
+        '(ACTIVE_NOT_RECRUITING, 136, Hauptteil-Abschluss 20.11.2026) und '
+        'NCT03900325 (UNKNOWN, 6, Bird Rock Bio) - bei beiden weiter kein '
+        'Ergebnisbericht. Die Verneinung "keine einzige Arbeit, die eigene '
+        'Ergebnisse veroeffentlicht" bleibt damit Wort fuer Wort richtig '
+        'und hat jetzt ein Datum.',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
