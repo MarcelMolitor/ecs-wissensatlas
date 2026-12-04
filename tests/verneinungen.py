@@ -51,7 +51,28 @@ QUELLE = sys.argv[1] if len(sys.argv) > 1 else HIER + '/page.html'
 S = io.open(QUELLE, encoding='utf-8').read()
 
 # Das Kopfprotokoll zitiert eigene Fehler und dabei Saetze der Seite.
-UMFANG = 200000
+# GEMESSEN STATT GESCHAETZT, 04.12.2026: Die feste 200 000 war richtig
+# gemeint - sie soll das Arbeitsprotokoll im Dateikopf wegschneiden, das
+# die eigenen Fehler der Seite WOERTLICH zitiert, Dosisangaben und
+# Registernummern eingeschlossen. Heute nachgemessen: Das Protokoll endet
+# bei Zeichen 173 638. Es blieben 26 KB Luft - und das Protokoll waechst
+# mit JEDEM Stundenlauf, weil jede Korrektur sich dort selbst eintraegt.
+# Sobald es die 200 000 ueberschreitet, lesen alle sechs Waechter es
+# wieder mit, lautlos, und die zwei bekannten Fehlerarten kommen zurueck:
+# ein Waechter, den das Zitat des alten Fehlers befriedigt, und ein Anker,
+# der zweimal vorkommt. Eine Zahl, die von einer wachsenden Datei abhaengt,
+# ist keine Grenze, sondern eine Verabredung mit der Zukunft. Darum wird
+# das Ende jetzt gemessen.
+_K = S.find('<!--')
+_KE = S.find('-->', _K) if _K >= 0 else -1
+if _K < 0 or _K > 2000 or _KE < 0:
+    raise SystemExit('FEHLER: Arbeitsprotokoll im Kopf nicht gefunden - '
+                     'ohne es laufen alle Pruefungen gegen die eigenen '
+                     'Fehlerzitate der Seite')
+if _KE - _K < 50000:
+    raise SystemExit('FEHLER: Das Kopfprotokoll ist auf %d Zeichen '
+                     'geschrumpft - wurde es gekuerzt?' % (_KE - _K))
+UMFANG = _KE + 3
 I = S[UMFANG:]
 
 pr = []
@@ -531,6 +552,43 @@ NACHGESEHEN = {
          'dieser Studie; der Wirkstoff heisst inzwischen elcubragistat und '
          'hat unter diesem Namen eine Nagerarbeit (40494414, Heins u. a., '
          'Neurochem Int 2025, DOI 10.1016/j.neuint.2025.106006).', 0),
+        ('Das Einsatzgebiet der CB2-Liste gegen die ganze Wirkstoffklasse '
+         'geprueft (Register, Intervention "lenabasum OR anabasum OR '
+         'JBT-101 OR olorinab OR APD371 OR S-777469 OR GW842166X OR '
+         'KHK6188 OR LY2828360 OR cannabinor OR CB2 agonist", 20 Studien). '
+         'Die laengste Liste der Seite hatte ZWEI Luecken. (1) ALZHEIMER: '
+         'NTRX-07, Forschungsname MDA7, kam auf der ganzen Seite NULLMAL '
+         'vor - dabei sind zwei Pruefungen am Menschen abgeschlossen, '
+         'NCT06194552 (Phase 1, 32, 05/2023) und NCT07058688 (Phase 2, 48, '
+         'sechs Orte, abgeschlossen am 15.02.2026). Berichtet ist nichts: '
+         'has_results false, und PubMed liefert zum klinischen Namen '
+         '"NTRX-07" GENAU EINEN Treffer, einen Leitartikel, der den Stoff '
+         'in einer Aufzaehlung nennt (37874082, Fillit u. a., J Prev '
+         'Alzheimers Dis 2023, DOI 10.14283/jpad.2023.102) - deshalb steht '
+         'er im Protokoll und nicht als Quelle auf der Seite, denn eine '
+         'Aufzaehlung ist kein Befund. Unter MDA7 gibt es Tierarbeiten '
+         '(24361916) und einen Rezeptorvergleich, der MDA7 ein ANDERES '
+         'Profil als den uebrigen CB2-Stoffen gibt (40430094) - darum sagt '
+         'das Scheitern der anderen ueber ihn nichts. (2) KNIEARTHROSE: '
+         'LY2828360, NCT01319929, Phase 2, 39 Menschen, Eli Lilly, '
+         'COMPLETED 09/2011, has_results false, kein Bericht in PubMed - '
+         'und doch weiss das Feld das Ergebnis, aus Nebensaetzen in '
+         'Tierarbeiten ANDERER Autoren: 29192123 ("lacked both toxicity '
+         'and efficacy in a clinical trial for osteoarthritis") und '
+         '41934268 ("failed in a clinical trial for osteoarthritis pain"). '
+         'Das ist ein Zustand, den diese Liste bisher nicht hatte: '
+         'geprueft, nie berichtet, Ergebnis trotzdem im Umlauf. Die Zeile '
+         'behauptet darum NICHT, das Ergebnis zu kennen, sondern dass '
+         'andere es zu kennen angeben. Abgeglichen und schon vorhanden: '
+         'NCT03813160 und NCT02466243 (Dermatomyositis), NCT03398837 und '
+         'NCT02465437 (systemische Sklerose), NCT03093402 (Lupus), '
+         'NCT02465450 und NCT03451045 (Mukoviszidose), NCT03155945 '
+         '(Morbus Crohn), NCT04043455 und NCT04655599 (Reizdarm), '
+         'NCT00703573 und NCT00697710 (Neurodermitis), NCT01544296 '
+         '(Guertelrose), NCT00444769 (Schmerz nach Weisheitszahn-OP). '
+         'Ohne Krankheitsbezug und darum nicht in der Liste: NCT00511524 '
+         '(PET an sechs Gesunden) sowie NCT00554762 und NCT00536497 (beide '
+         'WITHDRAWN, null Teilnehmende).', 2),
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
