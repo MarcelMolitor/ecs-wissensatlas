@@ -125,8 +125,6 @@ NACHGESEHEN = {
         'Antikoerper messen wuerde und was nicht',
         'Ein Pruefplan mit sechs Teilnehmenden, der ohne Ergebnis blieb: '
         'belegt ist das Prinzip, nicht die Wirkung',
-        'Drei Studien, die sich auf Spastik und Unruhe richten - '
-        'Registerstand',
         'Ein weiterer Pruefplan-/Registerstand im Organfeld (NICHT '
         'wiederholt, aus dem Seitentext nachgetragen)',
     ],
@@ -420,6 +418,43 @@ NACHGESEHEN = {
         'Ergebnisbericht. Die Verneinung "keine einzige Arbeit, die eigene '
         'Ergebnisse veroeffentlicht" bleibt damit Wort fuer Wort richtig '
         'und hat jetzt ein Datum.',
+        # Nachgetragen im Stundenlauf vom 04.12.2026, nachmittags. Der
+        # Stempel dieser Karte stand auf dem 15.11.2026 und ist auf heute
+        # gewandert - deshalb hier ein Eintrag mehr und dort einer weniger.
+        'Doppelhemmer von FAAH und MAGL im Register (Intervention '
+        '"CC-97489 OR BMS-986368 OR irafamdastat"): ZEHN Eintraege, nicht '
+        'drei. Die Karte im Labor zaehlte nur die drei laufenden '
+        'Phase-2-Studien und datierte die erste Gabe an einen Menschen '
+        'damit auf Juni 2025. Phase 2: NCT06782490 (Spastik bei MS, 200, '
+        '61 Orte, RECRUITING, Beginn 05.06.2025), NCT06808984 (Unruhe bei '
+        'Alzheimer, 120, jetzt 81 Orte - am 27.11.2026 waren es 77 -, '
+        'RECRUITING, Beginn 09.06.2025), NCT07704840 (Spastik nach '
+        'Schlaganfall, 42, ein Ort, Sponsor Alberto Esquenazi, RECRUITING, '
+        'Beginn 02.09.2026). BEENDETE Phase 1, fuenf Studien, zusammen 212 '
+        'Gesunde, bei JEDER has_results false: NCT05099822 (Erstanwendung, '
+        'SAD/MAD, 84, Leuven, 13.03.2020 bis 11.07.2022, TERMINATED, '
+        'Register nennt keinen Grund; Pharmakodynamik waren FAAH- UND '
+        'MGLL-Hemmung in Blutzellen plus Anandamid und 2-AG), NCT05065541 '
+        '(PET mit [18F]T-401 und [11C]MK-3168 vor und nach Gabe, 32, '
+        'Leuven, 24.09.2021 bis 29.01.2024, COMPLETED), NCT06170723 '
+        '(Itraconazol, Essen, Magen-pH, 32, Tempe, abgeschlossen '
+        '25.05.2024), NCT06227975 (Aufnahme, Abbau, Ausscheidung mit '
+        '[14C], 8 Maenner, Madison, abgeschlossen 03.04.2024), NCT06411730 '
+        '(MAD an Jungen, Aelteren und Teilnehmenden japanischer Herkunft, '
+        '56, Anaheim, abgeschlossen 28.10.2024). NEU und noch ohne '
+        'Teilnehmende am Ziel: NCT07837115 (relative Bioverfuegbarkeit, '
+        '24, RECRUITING seit 06.10.2026 - dieser Eintrag nennt den '
+        'Freinamen Irafamdastat) und NCT07700329 (Pharmakokinetik an '
+        'Gesunden chinesischer Herkunft, 16, NOT_YET_RECRUITING, Beginn '
+        '05.01.2027). Literatur als Gegenprobe, weil eine Verneinung an '
+        'einem einzigen Suchwort haengt: PubMed liefert zu "BMS-986368" '
+        'null Treffer, zu "CC-97489" null und zu "irafamdastat" null. '
+        '"Veroeffentlicht ist nichts" bleibt damit Wort fuer Wort richtig '
+        'und hat jetzt ein Datum; falsch war nur, seit wann es Menschen '
+        'gibt. Als Gegenprobe mitgeprueft und NICHT geaendert: SSR411298 '
+        'hat in PubMed genau einen Treffer (29403000, Griebel u. a., Sci '
+        'Rep 2018, DOI 10.1038/s41598-018-20895-z) - eine Nagerarbeit, '
+        'also bleibt "keine einzige Arbeit am Menschen" dort richtig.',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -642,6 +677,26 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: Im Wirkstoff-Labor stand unter "Verwandte Stoffe" beim
+    # Doppelhemmer "Bis vor kurzem: keinen. Diese Einstellung war die einzige
+    # im ganzen Labor, zu der es keinen einzigen Menschen gab". Das datierte
+    # die erste Gabe an einen Menschen auf die Phase-2-Studien ab Juni 2025.
+    # Im Register beginnt sie am 13.03.2020 (NCT05099822, 84 Teilnehmende,
+    # abgebrochen 2022 ohne genannten Grund); dazu NCT05065541 (PET, 32
+    # Gesunde, abgeschlossen 01/2024) und drei Phase-1-Untersuchungen von
+    # 2024 - fuenf beendete Studien, 212 Gesunde, kein Ergebnisbericht.
+    # Und das Bittere: Zwei Zellen weiter fuehrt dasselbe Labor die
+    # abgebrochene Erstanwendung und die PET-Studie seit dem 27.11.2026
+    # namentlich auf. Die Verneinung war also nicht gegen die Literatur
+    # falsch, sondern gegen die eigene Seite.
+    # ANKER ist die Offenlegungszeile der Karte, nicht eine Registernummer:
+    # NCT05099822 und NCT05065541 stehen jetzt an ZWEI Stellen des Labors,
+    # und genau so soll es sein - ein Fenster um sie herum laege unbestimmt.
+    ('Bis zum 04.12.2026 stand hier, diese Einstellung sei die einzige',
+     'Doppelhemmer / Erstanwendung', 2600, 900,
+     ['Bis vor kurzem: keinen',
+      'war die einzige im ganzen Labor, zu der es keinen einzigen Menschen gab',
+      'l\u00e4uft seit Juni 2025 in zwei gro\u00dfen Phase-2-Studien']),
     # 04.12.2026: Die THCP-Karte sagte "Es gibt zu THCP keine einzige
     # Studie am Menschen" - zwei Saetze unter ihrer eigenen Befragung von
     # 229 Konsumierenden, in der unerwuenschte Wirkungen berichtet wurden
