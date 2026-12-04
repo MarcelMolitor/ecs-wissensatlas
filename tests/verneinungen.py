@@ -824,6 +824,23 @@ VERSAGT = [
      'Long COVID / Registerzahl in der Karte', 500, 400,
      ['eine einzige abgeschlossene Studie eingetragen',
       'ist im Register ClinicalTrials.gov eine einzige']),
+    # 04.12.2026, und das ist wieder eine Behauptung gegen die EIGENEN Daten,
+    # keine gegen die Welt. Die Karte r-allo ("Der Platz neben dem Schalter")
+    # sagte zu den verstaerkenden Modulatoren: am Menschen nichts geprueft -
+    # das stimmt und steht weiter -, "koerpereigene" gebe es aber einen, "und
+    # zwar am CB2" (Pepcan-12). Zwei andere Karten derselben Seite fuehren
+    # seit Langem einen zweiten: Lipoxin A4 verstaerkt CB1 (bo-pepcan und
+    # e-aufloesung, bisher nur ueber die Uebersicht 26408156 und mit der
+    # Stufe "Hypothese"). Die Erstarbeit 23150578 (PNAS 2012, Zell- und
+    # Mausversuch) ist jetzt eingetragen und die Zahl im Satz berichtigt.
+    # ANKER ist die Offenlegung. Das verbotene Muster traegt den Indikativ
+    # ("gibt es, und zwar am CB2"), die Offenlegung den Konjunktiv ("gebe es
+    # einen Verstaerker, und zwar am CB2") - sonst wuerde die Regel die
+    # Korrektur selbst melden.
+    ('Bis zum 04.12.2026 stand hier, körpereigen gebe es',
+     'r-allo / koerpereigene Verstaerker', 2000, 400,
+     ['einen körpereigenen</button> gibt es',
+      'gibt es, und zwar am CB2']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
