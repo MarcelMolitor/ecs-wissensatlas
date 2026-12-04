@@ -56,9 +56,17 @@ S = io.open(QUELLE, encoding='utf-8').read()
 # Das Arbeitsprotokoll im Dateikopf zitiert eigene Fehler woertlich. Nach
 # der LAGE ausschneiden, nicht nach einer Zahl: Eine feste Zahl veraltet,
 # sobald die Datei waechst, und veraltet lautlos.
-_K = S.find('<!--')
-_KE = S.find('-->', _K)
-if _K < 0 or _K > 2000 or _KE < _K + 50000:
+_K = S.find('<!-- Verbesserungslog')
+# 04.12.2026, zweite Fassung: Vorher wurde das Protokoll daran erkannt, dass
+# die erste Datei-Kommentarmarke VOR Zeichen 2000 steht. Marcel hat heute
+# Abend Kopfdaten eingefuegt (lang, description) und damit 554 dieser 2000
+# Zeichen verbraucht - der Test waere irgendwann an einer voellig harmlosen
+# Aenderung rot geworden, nachts, ohne dass jemand nachsehen kann. Ein
+# Schwellenwert, den fremde Arbeit aufbraucht, ist keine Erkennung. Jetzt
+# wird das Protokoll an seiner eigenen UEBERSCHRIFT erkannt; die steht da,
+# wo sie steht, egal wie viel davor noch hinzukommt.
+_KE = S.find('-->', _K) if _K >= 0 else -1
+if _K < 0 or _KE < _K + 50000:
     sys.exit('FEHLER: Arbeitsprotokoll im Dateikopf nicht gefunden')
 
 pr = []
