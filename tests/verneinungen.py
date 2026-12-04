@@ -298,6 +298,40 @@ NACHGESEHEN = {
         'Endocannabinoide), 19666894. Damit war "Die Seite kennt kein '
         'einziges solches Ergebnis" falsch; die Huerde selbst bleibt, '
         'weil der Eingriff fehlt, nicht die Messung.',
+        'Endocannabinoide bei Post-COVID und bei ME/CFS gemessen? ZWEI '
+        'PubMed-Suchen. (1) "(long COVID OR post-COVID OR PASC OR post-acute '
+        'sequelae) AND (endocannabinoid OR anandamide OR 2-arachidonoylglycerol '
+        'OR palmitoylethanolamide OR oleoylethanolamide) AND (plasma OR serum OR '
+        'levels OR concentrations)" ergibt 9 Treffer, "(post-COVID OR long COVID '
+        'OR post-acute COVID-19 syndrome) AND (endocannabinoid OR '
+        'endocannabinoidome OR N-acylethanolamine OR anandamide)" ergibt 8. GENAU '
+        'EINE Arbeit bestimmt Endocannabinoide bei Post-COVID-Betroffenen gegen '
+        'eine Vergleichsgruppe: 43131685 (Dunstan u. a., EBioMedicine 2026;135: '
+        '106591, DOI 10.1016/j.ebiom.2026.106591, online 03.12.2026) - '
+        'Fall-Kontroll-Studie mit Nachbeobachtung, 65 Long COVID gegen 64 von '
+        'COVID-19 Genesene, nach Alter, Geschlecht und BMI zusammengestellt, '
+        'Serum und Urin per NMR-Metabolomik plus GEZIELTES Steroid- UND '
+        'ENDOCANNABINOID-Profil im Serum, dazu NfL und GFAP. Treffergenauigkeit '
+        'des kombinierten Panels 0,808 (Serum allein 0,654, Urin allein 0,673). '
+        'Die BERICHTETE Signatur: GlycA erhoeht, Cortisol und Cortison '
+        'erniedrigt, breite Aminosaeure-Verschiebungen - Endocannabinoide sind '
+        'unter den berichteten Unterscheidern NICHT genannt, und der Volltext war '
+        'von hier nicht erreichbar (ScienceDirect und doi.org blockiert). Was der '
+        'Endocannabinoid-Teil ergab, ist damit offen; auf die Seite kommt nur, '
+        'DASS gemessen wurde, mit Belegstufe "schwach". Vergleichsgruppe sind '
+        'Genesene, NICHT nie Infizierte - der Vorbehalt steht im Text. NICHT '
+        'hierher: 40480300 (AEA und 2-AG erhoeht, aber AKUTE '
+        'COVID-Lungenentzuendung, nicht Post-COVID), 36455453, 37380908, '
+        '35893119, 38695969 (PEA-LUT als BEHANDLUNG, keine Messung des eigenen '
+        'Systems), 39651728, 38202234, 38542177, 35382075, 37997887 '
+        '(Uebersichten). (2) Fuer ME/CFS: "(myalgic encephalomyelitis OR chronic '
+        'fatigue syndrome) AND (endocannabinoid OR anandamide OR '
+        '2-arachidonoylglycerol OR cannabinoid receptor)" ergibt FUENF Treffer, '
+        'KEINER bestimmt Endocannabinoide bei ME/CFS-Betroffenen: 24977967 '
+        '(Hypothese eines klinischen Endocannabinoid-Mangels, ohne eigene '
+        'Messung), 39241906 (Maus, Golfkriegssyndrom), 34847610 (Tourette, '
+        'MAGL-Hemmer), 33361830 und 42299011 (Uebersichten). Die '
+        'ME/CFS-Verneinung bleibt damit richtig und hat jetzt ein Datum.',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -915,6 +949,19 @@ VERSAGT = [
      ['Die Seite kennt kein einziges solches Ergebnis',
       'kennt kein einziges solches Ergebnis',
       'Dabei wäre es messbar: Anandamid']),
+    # 04.12.2026: In der Bilanzkarte des Post-COVID-Reiters stand als erste
+    # offene Aufgabe "Endocannabinoide bei Post-COVID- und ME/CFS-Betroffenen
+    # gegen GESUNDE Vergleichspersonen. Ohne diesen Schritt weiss niemand, ob
+    # dort ueberhaupt etwas veraendert ist." Fuer Post-COVID ist die Messung
+    # gemacht: 43131685 (EBioMedicine, online 03.12.2026), 65 Long COVID gegen
+    # 64 Genesene, gezieltes Endocannabinoid-Profil im Serum. Fuer ME/CFS bleibt
+    # die Verneinung richtig - sie hat jetzt ein Datum.
+    # ANKER ist die Zitatstelle [[...]], nicht die Nummer: die steht auch in der
+    # Quellenliste, rund 300 000 Zeichen vor der Karte.
+    ('[[43131685]]', 'Post-COVID-Messung', 2400, 600,
+     ['Ohne diesen Schritt weiß niemand',
+      'weiß niemand, ob dort überhaupt etwas verändert ist',
+      'gegen gesunde Vergleichspersonen']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
