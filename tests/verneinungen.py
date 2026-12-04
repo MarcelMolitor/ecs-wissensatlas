@@ -629,6 +629,36 @@ NACHGESEHEN = {
         '10.1097/BOR.0000000000000590) sagt es selbst: "systematic studies '
         'regarding efficacy in RA are lacking" - und SCHLAEGT eine '
         'Pruefung am Menschen erst vor. Die Verneinung der Zelle war also '
+        # Nachgetragen im Stundenlauf vom 04.12.2026, abends. Die
+        # ME/CFS-Nachschau weiter oben unter diesem Datum galt der
+        # Post-COVID-Bilanz. Hier sind es ZWEI eigene Abfragen fuer die
+        # Karte f-mecfs, und deshalb zwei eigene Eintraege: eine
+        # schlagwortbeschraenkte Literaturabfrage und eine Registerabfrage
+        # in zwei Suchweiten.
+        'ME/CFS, Literatur fuer die Karte f-mecfs. Freitext "(chronic fatigue syndrome OR myalgic encephalomyelitis) AND '
+        '(endocannabinoid OR anandamide OR cannabinoid receptor OR FAAH)": SECHS '
+        'Treffer. Schlagwortbeschraenkt ("Fatigue Syndrome, Chronic"[MeSH] x '
+        'Endocannabinoids/Receptors, Cannabinoid/Cannabinoids/Fatty Acid Amide '
+        'Hydrolases[MeSH]): ZWEI - 24977967 (Smith & Wagner, Neuro Endocrinol '
+        'Lett 2014, Mangel-These, ohne eigene Messung) und 33361830 (Kosiakova '
+        'u. a., Probl Radiac Med Radiobiol 2020, DOI 10.33145/2304-8336-2020-'
+        '25-75-89, Strahlenschaeden nach Tschernobyl, traegt das Schlagwort, '
+        'untersucht ME/CFS aber nicht). Die vier uebrigen treffen nur ueber das '
+        'Wort Fatigue im Text: 27296699 (Fibromyalgie-Uebersicht), 39241906 '
+        '(Maus, Golfkriegssyndrom), 34847610 (Tourette, MAGL-Hemmer, Muedigkeit '
+        'als Nebenwirkung) und 42299011 (Uebersicht 2026 zu Bildschirmmuedigkeit). '
+        'Die Karte sagte "ergibt keinen Treffer" und "drei Arbeiten" - beides '
+        'falsch. KEINE der sechs misst etwas an Menschen mit ME/CFS, die '
+        'Verneinung selbst bleibt also richtig',
+        'ME/CFS im Studienregister, fuer die Karte f-mecfs, in ZWEI Suchweiten. '
+        'Weit (Krankheitsbezeichnungen ohne Anfuehrungszeichen, also mit '
+        'Synonymausweitung, x Cannabinoid/Cannabidiol/Cannabis/PEA/OEA/'
+        'Anandamid/Nabilon/Dronabinol): ZWEI Eintraege - NCT05311852 (PEA mit '
+        'Luteolin bei Long COVID, randomisiert, 34 Teilnehmende, abgeschlossen) '
+        'und NCT01700725 (Nasenspuelung beim Golfkriegssyndrom, klarer '
+        'Fehltreffer). Streng (Diagnose in Anfuehrungszeichen): NULL. Die Karte '
+        'sagte, es sei nichts eingetragen - als Suchergebnis falsch. Keiner der '
+        'beiden Eintraege misst etwas an Menschen mit ME/CFS',
         'richtig; falsch war ihre Markierung im Trichter.',
     ],
     '29.11.2026': [
@@ -852,6 +882,27 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: Die Karte f-mecfs trug die Zahlen weiter, die am
+    # 28.11.2026 schon einmal richtiggestellt worden waren - und zwar in
+    # der Karte, die mit "Ausfuehrlich" ausdruecklich auf f-mecfs
+    # verweist. Dort stand "ergibt keinen Treffer", "finden sich drei
+    # Arbeiten" und "keine Studie mit einem Cannabinoid ... eingetragen",
+    # dazu eine Literatursuche mit Stand Oktober 2026. Nachgesehen am
+    # 04.12.2026: sechs Treffer im Freitext, zwei schlagwortbeschraenkt
+    # (24977967, 33361830), zwei Registereintraege bei weiter und keiner
+    # bei strenger Suche. Die Verneinung selbst bleibt richtig: Keine
+    # dieser Arbeiten und keiner dieser Eintraege MISST etwas an Menschen
+    # mit ME/CFS, ME/CFS bleibt im Zustand "nie geprueft".
+    # ANKER ist die Offenlegungszeile der Karte. Die verbotenen Saetze
+    # stehen im Indikativ; die Offenlegung zitiert sie im Konjunktiv
+    # ("ergebe", "faenden sich", "nichts ... eingetragen") und schlaegt
+    # deshalb nicht auf sich selbst an - derselbe Kniff wie bei S-777469.
+    ('Bis zum 04.12.2026 stand hier, diese Suche ergebe keinen Treffer',
+     'ME/CFS / Karte f-mecfs', 600, 2200,
+     ['ergibt keinen Treffer',
+      'finden sich drei Arbeiten',
+      'keine Studie mit einem Cannabinoid',
+      'Stand der Literatursuche: Oktober 2026']),
     # 04.12.2026: CB2_USE.rheuma sagte 'Bisher Uebersichtsarbeit, keine
     # Studienlage am Menschen' und 'Es gibt keine kontrollierte Studie am
     # Menschen, auf die man eine Phase 3 stuetzen koennte' - und stand mit
