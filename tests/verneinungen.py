@@ -840,6 +840,36 @@ NACHGESEHEN = {
         'MAGL_USE.tourette. Der Satz widersprach also nicht der Literatur, '
         'sondern der eigenen Liste zwei Absaetze weiter unten',
     ],
+    '05.12.2026': [
+        ('Die Lancet-Psychiatry-Uebersicht ueber alle 54 randomisierten '
+         'Studien (41856154, Wilson u. a., DOI '
+         '10.1016/S2215-0366(26)00015-5) im Original nachgelesen, weil die '
+         'Bilanz-Karte ihren Satz "nicht gewirkt bei Angst, PTBS, '
+         'Psychosen und Magersucht" ohne Stichtag fuehrte. Die Suche lief '
+         'vom 01.01.1980 bis zum 13.05.2025, und eingeschlossen wurden nur '
+         'Arbeiten, in denen das Cannabinoid die HAUPTbehandlung der '
+         'Erkrankung war - daraus folgt auch das "zur Depression gar keine '
+         'randomisierte Studie". Die Magersucht-Pilotstudie, die die Seite '
+         'an anderer Stelle schon fuehrt (41906184, Sahota u. a., Int J '
+         'Eat Disord, DOI 10.1002/eat.70034), erschien elektronisch am '
+         '29.03.2026 - zehn Monate NACH dem Stichtag, die Uebersicht '
+         'konnte sie nicht kennen. Beide Saetze stimmten also, aber sie '
+         'standen in verschiedenen Reitern ohne das Datum, das sie '
+         'versoehnt. Stichtag jetzt an beiden Stellen. NICHT umgedreht: 32 '
+         'Teilnehmerinnen, drei Wochen, Hauptziel Vertraeglichkeit - das '
+         'widerlegt keine Meta-Analyse, und die Selbsteinschaetzung der '
+         'Autoren ("zu klein und zu kurz") bleibt die Einordnung.', 0),
+        ('Gegenprobe, ob die Depressions-Verneinung inzwischen veraltet '
+         'ist: PubMed nach randomisierten Studien zu Cannabidiol, THC, '
+         'Nabilon oder Dronabinol und Depression ab 2025, nach '
+         'Erscheinungsdatum sortiert - 54 Treffer, die drei neuesten '
+         'einzeln geprueft (41864773 koerperliche Aktivitaet und Affekt '
+         'bei Angst, 41906184 Magersucht, 42142029 Fibromyalgie). In '
+         'keiner ist die Depression die behandelte Erkrankung; sie ist '
+         'ueberall Nebenmessgroesse. Die Verneinung der Seite haelt also, '
+         'und sie ist richtig gebaut: Sie steht als Befund der Uebersicht '
+         'da, nicht als eigene Behauptung der Seite.', 0),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
