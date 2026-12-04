@@ -316,6 +316,7 @@ NACHGESEHEN = {
         'Endocannabinoide), 19666894. Damit war "Die Seite kennt kein '
         'einziges solches Ergebnis" falsch; die Huerde selbst bleibt, '
         'weil der Eingriff fehlt, nicht die Messung.',
+        'beta-Caryophyllen und Entzuendung am Menschen (PubMed, drei Suchen: "beta-caryophyllene randomized clinical trial humans" 7 Treffer, "beta-caryophyllene inflammation patients trial cytokine" 1 Treffer, "nimacimab" 1 Treffer als Gegenprobe zu einer zweiten Verneinung): GENAU EINE randomisierte Pruefung gibt beta-Caryophyllen allein und misst Entzuendung. 31650795 (Shim u. a., Korean J Gastroenterol 2019;74:199-204, DOI 10.4166/kjg.2019.74.4.199, koreanisch): randomisiert, doppelblind, placebokontrolliert, acht Wochen, 33 gegen 33 Menschen mit Helicobacter-pylori-Infektion. Keimfreiheit in KEINER Gruppe, Harnstoff-Atemtest und aktualisierter Sydney-Score (der endoskopisch-histologische Entzuendungsgrad) ohne bedeutsame Aenderung. Berichtet als gebessert: Uebelkeit (p=0,025), Oberbauchschmerz (p=0,018) und Interleukin-1beta im Serum (p=0,038) - die Zusammenfassung sagt NICHT, ob das Vergleiche gegen Placebo oder gegen den eigenen Ausgangswert sind; darum steht dieser Vorbehalt auf der Seite. NICHT hierher gehoeren: 35809704 (beta-Caryophyllen allein, aber Zielgroesse Essverhalten bei Esssucht), 35566210 (Aufnahme/Abbau an Gesunden, keine Wirkung), 36837393 und 37947792 und 39167421 (Mischpraeparate - ein Beitrag des beta-Caryophyllens laesst sich daraus nicht ablesen). Damit war "Am Menschen fehlen Studien zu dieser Wirkung" falsch; die EINORDNUNG wird dadurch strenger, nicht milder - geprueft und am Hauptmass gescheitert.',
         'Endocannabinoide bei Post-COVID und bei ME/CFS gemessen? ZWEI '
         'PubMed-Suchen. (1) "(long COVID OR post-COVID OR PASC OR post-acute '
         'sequelae) AND (endocannabinoid OR anandamide OR 2-arachidonoylglycerol '
@@ -1033,6 +1034,26 @@ VERSAGT = [
      ['Am Menschen gibt es genau eine Messung',
       'Unabh\u00e4ngig sind nur die Hautmessung und der Preprint',
       'vorkommen \u2013 GPR3 und Alzheimer, GPR6 und Parkinson']),
+    # 04.12.2026: beta-Caryophyllen sagte an DREI Stellen derselben
+    # Karte, die Entzuendungsdaempfung sei am Menschen nicht untersucht:
+    # im Immunfeld, im Darmfeld und in der Belegbasis. Laut PubMed gibt
+    # es eine randomisierte, doppelblinde, placebokontrollierte Pruefung
+    # (31650795, 66 Menschen, Helicobacter pylori) - und sie ist am
+    # Entzuendungsgrad der Magenschleimhaut gescheitert. Das ist der
+    # Unterschied, auf den es hier ankommt: nicht "nie geprueft",
+    # sondern "geprueft und gescheitert". Die Wirkstufen bleiben.
+    # ANKER ist die Offenlegung, nicht [[31650795]]: die Nummer steht
+    # fuenfmal (Quellenliste plus vier Stellen der Karte), das Fenster
+    # laege dann irgendwo.
+    # Das Fenster reicht 4100 Zeichen NACH VORN, weil die drei
+    # Geschwisterstellen alle hinter der Offenlegung liegen: Immunfeld
+    # (+1000), Darmfeld (+1400) und Belegbasis (+3600). Es endet vor der
+    # naechsten Karte (PEA, +3963), damit kein fremder Satz mitfaengt.
+    ('Bis zum 04.12.2026 stand hier und in zwei Organfeldern',
+     'beta-Caryophyllen / Entzuendung am Menschen', 300, 4100,
+     ['Am Menschen fehlen Studien zu dieser Wirkung',
+      'Am Menschen fehlen Studien zu diesen Wirkungen',
+      'Am Menschen ist das nicht geprüft']),
 ]
 
 # --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
