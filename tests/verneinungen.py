@@ -258,6 +258,24 @@ NACHGESEHEN = {
         'abgeschlossene Studie" - es sind drei. Das Urteil "nicht '
         'geprueft" bleibt, weil keine der beiden Behandlungsstudien einen '
         'Entzuendungswert messen wollte.', 2),
+        ('Rimonabant im Register (Intervention "rimonabant", 52 Studien): '
+         'Nach der Ruecknahme 2008 laufen neue Pruefungen, alle von einer '
+         'spanischen Firma und alle in Spanien, keine gegen Uebergewicht. '
+         'NCT07843108 (RIMOHANDOPEN, Handfunktion bei Halsmark-Verletzung, '
+         'Phase 1/2, acht Teilnehmende, Beginn 13.05.2026, '
+         'ACTIVE_NOT_RECRUITING), NCT07913763 (RIMOSTROKE-1, chronischer '
+         'Schlaganfall, Phase 2, 80, Beginn 30.11.2026) und NCT07941479 '
+         '(RIMOSTROKE-2, subakuter Schlaganfall, Phase 2, 80, Beginn '
+         '30.11.2026), NCT07930637 (RIMOCOVID-1, Denkleistung bei '
+         'Post-COVID-Syndrom, Phase 2, 80, Beginn 06.11.2026, vier Orte). '
+         'Vorlaeufer: NCT05398913 (Querschnittlaehmung, Gehfaehigkeit, acht '
+         'Teilnehmende, abgeschlossen 07.06.2022) und NCT05622994 (80, '
+         'Status "unbekannt", sollte 11/2023 fertig sein). PubMed '
+         '("rimonabant AND (spinal cord injury OR stroke OR post-COVID OR '
+         'walking)", 49 Treffer, nach Datum sortiert): nichts zu diesen '
+         'Programmen - der neueste Treffer 37270168 ist ein Rattenversuch '
+         'zu CB1-Dichte. Damit ist CB1_DAMIT_NIE["block"] falsch gewesen: '
+         'begonnen wurde, berichtet ist nichts.', 2),
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -841,6 +859,26 @@ VERSAGT = [
      'r-allo / koerpereigene Verstaerker', 2000, 400,
      ['einen körpereigenen</button> gibt es',
       'gibt es, und zwar am CB2']),
+    # 04.12.2026, und wieder eine Behauptung gegen die EIGENEN Daten.
+    # CB1_DAMIT_NIE['block'] erscheint im Wirkstoff-Labor unter "Damit es
+    # weiterginge", sobald man die vollstaendige CB1-Blockade im Gehirn auf
+    # eines der vier Krankheitsbilder richtet, zu denen es kein Programm
+    # gibt. Dort stand, nach Rimonabant habe NIEMAND ein neues
+    # Krankheitsbild damit begonnen und der erste Versuch habe das Feld
+    # geschlossen. Dieselbe Matrix fuehrt drei Zellen, die genau solche
+    # Programme zeigen (block|querschnitt, block|schlaganfall,
+    # block|postcovid), und der Zeitstrahl hat seit dem 21.11.2026 den
+    # Eintrag "Rimonabant kommt zurueck". Das war die letzte Stelle der
+    # Seite, die die Rueckkehr noch bestritt.
+    # ANKER ist die Offenlegung. Die verbotenen Muster tragen den Indikativ
+    # ("hat niemand ... begonnen"), die Offenlegung den Konjunktiv ("habe
+    # niemand ... begonnen") - sonst meldete die Regel die Korrektur selbst.
+    ('Bis zum 04.12.2026 stand hier, nach Rimonabant',
+     'CB1_DAMIT_NIE block / Rueckkehr von Rimonabant', 2000, 400,
+     ['hat niemand ein neues Krankheitsbild mit vollständiger '
+      'CB1-Blockade im Gehirn begonnen',
+      'Diese Zeile ist nicht leer, weil es schwer wäre',
+      'das Feld geschlossen hat.']),
 ]
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
@@ -1009,6 +1047,26 @@ kern('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
     ('nicht der Stoff', 'die Trennung von Studie und Wirkstoff'),
     ("abgeschlossen, kein Ergebnis'",
      'die Kurzmarke, aus der cb1Still den stillen Zustand liest')],
+    flach=True)
+
+# Und die Rimonabant-Zeile darf nicht ins andere Extrem kippen: Dass neu
+# begonnen wurde, ist KEIN Befund. Fallen der Satz ueber das fehlende
+# Ergebnis oder der Registerstand weg, liest die Zelle wie eine Ankuendigung
+# - und aus "nie begonnen" waere "wirkt wohl" geworden, also derselbe
+# Fehler in die andere Richtung. Der wahre Rest des alten Satzes muss
+# ausserdem stehen bleiben: kein Unternehmen hat den Weg wieder auf ein
+# haeufiges Krankheitsbild gerichtet.
+kern('Bis zum 04.12.2026 stand hier, nach Rimonabant',
+     'CB1_DAMIT_NIE block / Rueckkehr von Rimonabant', 2000, 400, [
+    ('Ergebnisse gibt es aus keiner',
+     'dass aus keiner der neuen Studien ein Ergebnis vorliegt'),
+    ('abgefragt am 04.12.2026', 'das Datum der Registerabfrage'),
+    ('kein Unternehmen',
+     'der wahre Rest des alten Satzes - niemand hat den Weg wieder '
+     'auf ein haeufiges Krankheitsbild gerichtet'),
+    ('NCT07930637', 'mindestens eine nachpruefbare Registernummer'),
+    ('nicht, weil nirgends neu begonnen worden wäre',
+     'die Unterscheidung von "nie begonnen" und "ohne Ergebnis"')],
     flach=True)
 
 kern('Bis zum 29.11.2026 stand hier „drei dieser Prüfungen“', 'CB2-Bilanz',
