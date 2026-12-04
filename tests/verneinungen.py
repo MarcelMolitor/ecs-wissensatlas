@@ -962,7 +962,74 @@ VERSAGT = [
      ['Ohne diesen Schritt weiß niemand',
       'weiß niemand, ob dort überhaupt etwas verändert ist',
       'gegen gesunde Vergleichspersonen']),
+    # 04.12.2026, und das ist die siebte Sorte in dieser Tabelle: nicht ein
+    # SATZ, der veraltet ist, sondern eine MARKIERUNG, die ihrem eigenen Satz
+    # widerspricht. Der Trichter des Wirkstoff-Labors setzte bei CB2 gegen
+    # COVID-19 ein rotes Kreuz und 'Hier waere Schluss' - die Marke fuer
+    # "am Menschen gescheitert" - ueber einen Text, der an drei Stellen sagt,
+    # der Vorschlag sei ueber eine Hypothese nie hinausgekommen (Beleg
+    # 32471272, Int J Mol Sci 2020, eine Uebersicht mit "we hypothesize" und
+    # ohne eigene Messung). Dazu ein Haekchen auf der Vorklinik, die es zu
+    # dieser Krankheit ebenso nicht gibt. Aus Zustand 1 wurde im Bild Zustand
+    # 3 - genau die Verwechslung, auf deren Vermeidung diese Seite besteht,
+    # und sie war im Quelltext nicht zu sehen, sondern erst am gerenderten
+    # Reiter. Die FARBE kann das nicht tragen: EV bildet 'n' (nicht
+    # untersucht) und 'x' (am Menschen gescheitert) beide auf --block ab.
+    # Deshalb haengt die Unterscheidung wie beim Still-Werden am
+    # Einschraenkungstext.
+    # ANKER ist der CODE-Zweig, nicht die Zeile selbst: die steht auch in der
+    # Offenlegung im Protokoll und in CB2_DAMIT.covid, das Fenster laege dann
+    # irgendwo. Die verbotenen Zeichenfolgen sind die ALTEN Codezeilen - sie
+    # zurueckzuschreiben heisst, das Kreuz wieder ueber "nie geprueft" zu
+    # setzen.
+    ("nie ? 'Hier hat nie jemand angefangen'", 'Trichter / nie geprueft',
+     900, 300,
+     ["still ? '?' : '\u2715'",
+      "still ? 'Hier wurde es still' : 'Hier w\u00e4re Schluss'",
+      'const done = i < stop, here = i === stop;']),
 ]
+
+# --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
+# Die Zeile oben haelt die Markierung im Code fest. Diese Pruefung haelt die
+# DATENSEITE fest, und zwar als Geschwisterregel innerhalb einer Zelle.
+# Der Trichter liest den Zustand aus dem EINSCHRAENKUNGSTEXT (dem letzten
+# Feld der Zelle), der Leser liest ihn aus der BESCHREIBUNG (dem zweiten).
+# Gehen die beiden auseinander, steht wieder ein Kreuz ueber "nie geprueft" -
+# und zwar unbemerkt, weil die Beschreibung ja weiter das Richtige sagt.
+# Beim Sabotieren war genau das die Luecke: Ich hatte nur den
+# Einschraenkungstext auf "In Phase 1 gescheitert" geaendert, die
+# Beschreibung sagte weiter "nie geprueft", und die erste Fassung dieser
+# Regel blieb stumm. Eine Regel, die nur das eine von zwei Feldern ansieht,
+# prueft die Geschwisterstelle nicht.
+NIE_WORT = re.compile(u'nie gepr\u00fcft|nie hinausgekommen|nie versucht')
+_covid = re.search(r"\n covid:\[(.{0,1200}?)\],\n", I, re.S)
+if not _covid:
+    pr.append('Trichter: die Zelle CB2_USE.covid ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _covid.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.covid hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b, _e = bool(NIE_WORT.search(_beschreibung)), bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.covid sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoert dort auch kein offener Kreis '
+                      'hin. Zustand und Markierung von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.covid sagt "nie geprueft" nur in '
+                      '%s. Der Trichter liest den Einschraenkungstext, der '
+                      'Leser die Beschreibung - gehen die auseinander, steht '
+                      'das Kreuz wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+
+# Und die Regel selbst muss allgemein bleiben: ein Muster, das nur ein
+# einziges Wort kennt, faellt beim naechsten Satz wieder durch.
+_r = re.search(r"const nie = /([^/]+)/\.test\(why\)", I)
+if not _r:
+    pr.append('Trichter: die Erkennung des Zustands "nie geprueft" ist weg')
+elif len(_r.group(1).split('|')) < 2:
+    pr.append('Trichter: die Erkennung kennt nur ein Muster - zu eng')
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
     if n == 0:
