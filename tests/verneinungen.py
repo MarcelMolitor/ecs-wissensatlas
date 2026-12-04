@@ -952,6 +952,25 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: Der Bilanzsatz der Karte r-allo ("Der Platz neben dem
+    # Schalter") sagte, "der eine Anlauf als Arzneimittel" habe in Phase 2b
+    # seinen Hauptzielwert verfehlt, "eine Phase 3 hat es nie gegeben".
+    # Fuer AEF0117 stimmt das; fuer das allosterische Prinzip, von dem der
+    # Satz spricht, nicht. Zwei Absaetze weiter oben nennt dieselbe Karte
+    # ZYN002 als Arzneimittel-Anlauf des daempfenden Wegs, und das ist beim
+    # Fragilen-X-Syndrom in Phase 3 gepruefte Ware: 212 Kinder und
+    # Jugendliche, Hauptendpunkt in der Gesamtgruppe verfehlt [[36434514]].
+    # Das Wirkstoff-Labor fuehrt dazu zwei gescheiterte Phase-3-Studien, der
+    # CBD-Reiter nennt sie ebenfalls. Keine Verneinung ueber die Welt,
+    # sondern eine gegen die eigenen Daten - und damit genau der Fehlertyp,
+    # den diese Seite am haeufigsten bei sich findet.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # beschreibt denselben Fehler im Konjunktiv ("habe ... nie gegeben") und
+    # ohne diesen Vorspann, schlaegt also nicht auf sich selbst an.
+    (u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u201c',
+     'r-allo / Bilanz des allosterischen Prinzips', 900, 1600,
+     [u'Der eine Anlauf als Arzneimittel verfehlte in',
+      u'eine Phase 3 hat es nie gegeben']),
     # 04.12.2026: CB2_USE.leber sagte als Einschraenkungstext nur 'Reine
     # Tierdaten. Fuer eine Phase 2 braeuchte es erst Sicherheitsdaten am
     # Menschen fuer diese Indikation.' - und stand damit unter einem Kreuz
@@ -1773,6 +1792,20 @@ kern('sie braucht eine Ausnahme', 'FAAH-Bilanz', 400, 2000, [
     ('unveröffentlicht', 'dass die größere Wiederholung unveröffentlicht ist'),
     ('schärfer', 'die Einordnung, dass das Muster dadurch härter wird'),
     ('[[30528676]]', 'der Beleg der Ausnahme')])
+
+# Und die Bilanz der r-allo-Karte muss den zweiten Anlauf weiter nennen -
+# sonst faellt sie in die Verneinung zurueck, die am 04.12.2026 gefallen ist.
+kern(u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u201c',
+     'r-allo / Bilanz', 500, 2200, [
+    (u'Beides stimmt f\xfcr AEF0117 und nur f\xfcr ihn',
+     'die Einschraenkung, fuer welchen Stoff der alte Satz stimmte'),
+    (u'Anl\xe4ufe als Arzneimittel gab es aber zwei',
+     'dass es zwei Arzneimittel-Anlaeufe gab'),
+    (u'bis in die Phase 3 gekommen',
+     'dass der daempfende Weg die Phase 3 erreicht hat'),
+    (u'nicht erreicht',
+     'dass dieser Hauptendpunkt verfehlt wurde - gescheitert, nicht ungeprueft'),
+    (u'[[36434514]]', 'der Beleg der Phase 3')], flach=True)
 
 # Und die ME/CFS-Stelle muss die Maus als Maus benennen.
 kern('Bis zum 28.11.2026 stand hier als Begründung', 'ME/CFS', 400, 2600, [
