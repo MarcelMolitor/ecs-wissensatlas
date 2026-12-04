@@ -603,6 +603,33 @@ NACHGESEHEN = {
         'und die Hemmung der Makrophagen-Wanderung in der Kulturschale. '
         'Keine Gabe an Menschen. CB2_USE.athero steht damit auf "nie '
         'geprueft" - nicht auf "gescheitert".',
+        'CB2 und rheumatoide Arthritis, zwei Abfragen unter EINEM Stempel. '
+        'Register (ClinicalTrials.gov, Wirkstoffsuche nach den selektiven '
+        'CB2-Wirkstoffen lenabasum/JBT-101, ajulemic acid, GW842166, '
+        'S-777469, HU-308, olorinab/APD371): 18 Studien, und keine einzige '
+        'zur rheumatoiden Arthritis - Dermatomyositis (NCT02466243, '
+        'NCT03813160), systemische Sklerose (NCT02465437, NCT03398837), '
+        'Mukoviszidose (NCT02465450, NCT03451045), Lupus (NCT03093402), '
+        'Kniearthrose (NCT00447486, NCT00479427), Zahnschmerz '
+        '(NCT00444769), Neurodermitis (NCT00703573, NCT00697710), Morbus '
+        'Crohn (NCT03155945), Reizdarm (NCT04043455, NCT04655599) und '
+        'Gesunde (NCT00511524, NCT00554762, NCT00536497). Zweite Abfrage, '
+        'Krankheit statt Stoff (rheumatoide Arthritis x Cannabinoide): '
+        'sechs Eintraege, davon fuenf zur Sache - Cannabis NCT04269993 '
+        '(abgebrochen nach 3 Teilnehmenden), Cannabichromen NCT07087938 '
+        '(zurueckgezogen), IHL-675A/CBD NCT05942911 (abgebrochen), CBG '
+        'NCT06513507 (Stand unbekannt), CBD NCT04911127 (abgeschlossen, '
+        'Phase 1, 67 Teilnehmende). Alles Pflanzenstoffe, kein selektiver '
+        'CB2-Wirkstoff. PubMed dazu ("CB2 receptor agonist rheumatoid '
+        'arthritis"): 7 Treffer, kein einziger eine Gabe an Menschen - '
+        'Uebersichten (25791728, 30920973, 34050525), Zellarbeiten an '
+        'Synovialzellen von Erkrankten (24440992, 31139184), Mausmodelle '
+        '(25601571, 34042520) und eine Genvariantenstudie (30032418). '
+        '30920973 (Lowin u. a., Curr Opin Rheumatol 2019, DOI '
+        '10.1097/BOR.0000000000000590) sagt es selbst: "systematic studies '
+        'regarding efficacy in RA are lacking" - und SCHLAEGT eine '
+        'Pruefung am Menschen erst vor. Die Verneinung der Zelle war also '
+        'richtig; falsch war ihre Markierung im Trichter.',
     ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
@@ -825,6 +852,22 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 04.12.2026: CB2_USE.rheuma sagte 'Bisher Uebersichtsarbeit, keine
+    # Studienlage am Menschen' und 'Es gibt keine kontrollierte Studie am
+    # Menschen, auf die man eine Phase 3 stuetzen koennte' - und stand mit
+    # Stufe 2 da, also mit zwei Haekchen und einem roten Kreuz auf Phase 2.
+    # Die Aussage war richtig (18 Registerstudien zu selektiven
+    # CB2-Wirkstoffen, keine zur rheumatoiden Arthritis; in PubMed nur
+    # Uebersichten, Zellen von Erkrankten und Mausmodelle, abgefragt am
+    # 04.12.2026), die Markierung war es nicht. Verboten bleiben beide alten
+    # Formulierungen: Sie sagen die Verneinung in Worten, die der Trichter
+    # nicht liest - und genau daran lag der Fehler.
+    # ANKER ist die Offenlegungszeile der Zelle. Sie steht nur dort; das
+    # Protokoll oben beschreibt den Fehler bewusst in anderen Worten.
+    ('Bis zum 04.12.2026 setzte der Trichter hier zwei H\u00e4kchen',
+     'CB2 / rheumatoide Arthritis', 1100, 700,
+     ['Bisher \u00dcbersichtsarbeit, keine Studienlage am Menschen',
+      'auf die man eine Phase 3 st\u00fctzen k\u00f6nnte']),
     # 04.12.2026: Im Wirkstoff-Labor stand unter "Verwandte Stoffe" beim
     # Doppelhemmer "Bis vor kurzem: keinen. Diese Einstellung war die einzige
     # im ganzen Labor, zu der es keinen einzigen Menschen gab". Das datierte
@@ -1431,6 +1474,47 @@ else:
             pr.append('Trichter: CB2_USE.athero haelt die Stufe nicht mehr auf '
                       'Phase 1 - davor stehen dann Haekchen fuer Pruefungen am '
                       'Menschen, die es nicht gibt')
+
+# 04.12.2026, dritte Zelle derselben Klasse: CB2_USE.rheuma. Sie war der
+# schwerste Fall der drei, weil Beschreibung UND Einschraenkungstext die
+# Verneinung sagten ('keine Studienlage am Menschen', 'Es gibt keine
+# kontrollierte Studie am Menschen') - nur eben nicht in den Worten, die
+# der Trichter liest. Angezeigt wurden deshalb zwei Haekchen (Vorklinik
+# und Phase 1) und ein rotes Kreuz auf Phase 2: geprueft an Gesunden,
+# gescheitert an Erkrankten - beides erfunden. Nachgesehen am 04.12.2026:
+# 18 Registerstudien zu den selektiven CB2-Wirkstoffen, keine zur
+# rheumatoiden Arthritis; in PubMed nur Uebersichten, Zellen von
+# Erkrankten und Mausmodelle. Die Verneinung stimmt, die Markierung
+# stimmte nicht. Geprueft wird wie bei covid und athero die DATENSEITE
+# in BEIDEN Feldern plus die Stufe.
+# NOCH OFFEN: CB2_USE.leber, die letzte Zelle dieser Klasse.
+_rheuma = re.search(r"\n rheuma:\[(.{0,2600}?)\],\n", I, re.S)
+if not _rheuma:
+    pr.append('Trichter: die Zelle CB2_USE.rheuma ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _rheuma.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.rheuma hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b = bool(NIE_WORT.search(_beschreibung))
+        _e = bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.rheuma sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoeren dort auch keine Haekchen '
+                      'und kein Kreuz hin. Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.rheuma sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, stehen die '
+                      'Haekchen wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Die Stufe darf nicht wieder auf Phase 2 rutschen: ein Kreuz dort
+        # setzt zwei Haekchen davor, und das zweite behauptet eine
+        # bestandene Pruefung an Gesunden, die es nicht gibt.
+        if not re.search(r"'--mid',0,1,", _rheuma.group(1)):
+            pr.append('Trichter: CB2_USE.rheuma haelt die Stufe nicht mehr '
+                      'auf Phase 1 - davor stehen dann Haekchen fuer '
+                      'Pruefungen am Menschen, die es nicht gibt')
 
 # Und die Regel selbst muss allgemein bleiben: ein Muster, das nur ein
 # einziges Wort kennt, faellt beim naechsten Satz wieder durch.
