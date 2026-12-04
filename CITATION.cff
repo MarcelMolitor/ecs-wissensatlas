@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this resource, please cite it using the metadata below."
+title: "Endocannabinoid Wissensatlas"
+type: software
+authors:
+  - family-names: Molitor
+    given-names: Marcel
+    orcid: "https://orcid.org/0009-0001-4573-3131"
+repository-code: "https://github.com/MarcelMolitor/ecs-wissensatlas"

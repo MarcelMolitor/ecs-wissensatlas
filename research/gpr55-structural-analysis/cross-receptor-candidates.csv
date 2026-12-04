@@ -1,0 +1,10 @@
+pdb_id,receptor,provisional_state,notes,source_url,coordinate_qc
+5TGZ,CB1,inactive,Engineered crystal construct,https://www.rcsb.org/structure/5TGZ,pending
+6N4B,CB1,active,Gi complex,https://www.rcsb.org/structure/6N4B,pending
+5ZTY,CB2,inactive,AM10257 antagonist complex,https://www.rcsb.org/structure/5ZTY,pending
+6KPF,CB2,active,Gi complex,https://www.rcsb.org/structure/6KPF,pending
+6PT0,CB2,active,WIN 55212-2 Gi complex,https://www.rcsb.org/structure/6PT0,pending
+9TC7,GPR55,inactive,BI-6229 complex,https://www.rcsb.org/structure/9TC7,pending
+9TC8,GPR55,inactive,BI-8310 complex; same study as 9TC7 and 9TC9,https://www.rcsb.org/structure/9TC8,pending
+9TC9,GPR55,active,N171Q mutant; BI-6229 G13 complex; same study as 9TC7,https://www.rcsb.org/structure/9TC9,pending
+9GE2,GPR55,active,ML184 G13 complex,https://www.rcsb.org/structure/9GE2,pending
