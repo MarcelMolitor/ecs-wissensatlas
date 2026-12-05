@@ -40,6 +40,12 @@ nachgeben muss. Der neue Kernsatz sagt, was stimmt: Verabreicht hat den Stoff
 niemand in einer kontrollierten Pruefung. Die alte Formulierung steht ab
 jetzt in VERSAGT, damit sie nicht zurueckkommt.
 
+NEUE ZEILE AM 05.12.2026 in VERSAGT: die Karte "Und was ist mit PEA und
+OEA?" sagte, zu den PEA- und OEA-Spiegeln nach COVID-19 sei keine Messung am
+Menschen auffindbar. Es gibt eine, und sie bestimmt beide Stoffe eigens mit
+(39174572). Bewacht sind alle drei Fundstellen derselben Verneinung:
+Ueberschriftzeile, Textsatz, Schlusssatz.
+
 GEAENDERT AM 05.12.2026, und zwar nur ein ANKER - kein Kernsatz und keine
 verbotene Formulierung. Die Zeile "Post-COVID-Messung" in VERSAGT hing an
 der Zitatstelle [[43131685]], die genau einmal vorkam. Seit heute zitiert
@@ -1045,6 +1051,35 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die Karte c-covid-pea ("Und was ist mit PEA und OEA?",
+    # Reiter COVID-19) trug die Ueberschriftzeile "Die Pegel sind nicht
+    # gemessen" und sagte im Text, wie sich die PEA- und OEA-Spiegel nach
+    # einer Erkrankung entwickeln, dazu sei keine Messung am Menschen
+    # auffindbar; der Schlusssatz derselben Karte wiederholte das. Es gibt
+    # eine, und sie bestimmt PEA und OEA eigens mit: 39174572 (Velasco
+    # u. a., Sci Rep 2024, DOI 10.1038/s41598-024-70172-5) - 18 Gesunde,
+    # 30 akut Erkrankte und 16 beschwerdefrei Genesene 30 bis 60 Tage nach
+    # dem positiven Test, massenspektrometrisch Anandamid, 2-AG, PEA und
+    # OEA. Bei den Genesenen lag PEA niedriger als bei den Gesunden (nach
+    # Alter und Geschlecht gerechnet etwa auf der Haelfte).
+    # VERBOTEN SIND BEIDE HAELFTEN - Textsatz und Schlusssatz - plus die
+    # Ueberschriftzeile, denn eine Korrektur, die nur eine davon trifft,
+    # waere halb; genau dieser Fehlertyp ist der haeufigste dieser Seite.
+    # ANKER ist die Offenlegungszeile der Karte. Das Fenster reicht bis in
+    # den Schlusssatz, damit es alle drei Fundstellen deckt - gemessen,
+    # nicht geschaetzt: der Schlusssatz liegt 2740 Zeichen hinter dem Anker,
+    # das Kartenende 3542. Mit 1900 war das Fenster zu kurz, und die
+    # Sabotage des Schlusssatzes schlug nicht an. Eine Zahl, die man nicht
+    # nachmisst, macht eine Regel halb. Der
+    # Protokolleintrag referiert denselben Fehler, liegt aber 300 000
+    # Zeichen vor der Karte und damit ausserhalb des Fensters; beides ist
+    # durch Sabotage nachgeprueft - einmal mit wieder eingebauter alter
+    # Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, wie sich ihre Spiegel',
+     u'COVID-19 / "Und was ist mit PEA und OEA?"', 800, 3000,
+     [u'dazu ist keine Messung am Menschen auffindbar',
+      u'ist nicht belegt \u2013 dazu ist keine Messung auffindbar',
+      u'<dt>Die Pegel sind nicht gemessen</dt>']),
     # 05.12.2026: Die Karte zu den Immunzellen (Reiter Immunsystem, Abschnitt
     # "Was am Menschen wirklich gemessen ist") sagte, eine Abfrage nach
     # T-Zell-Untergruppen bei Cannabiskonsumierenden liefere in PubMed EINE
