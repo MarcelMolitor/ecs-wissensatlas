@@ -952,6 +952,36 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die Karte k-tumor ("Tumorwachstum", Reiter Krebs) nannte
+    # am Menschen nur die Pilotstudie von 2006 (16804518, neun Patienten,
+    # THC in den Tumor, Phase 1) und schloss daraus, es liege KEINE
+    # kontrollierte Studie vor, die beim Menschen eine Verkleinerung von
+    # Tumoren oder ein laengeres Ueberleben zeige. Die Studie gibt es, und
+    # diese Seite fuehrt sie an drei anderen Stellen: 33623076, Twelves
+    # u. a., Br J Cancer 2021 (DOI 10.1038/s41416-021-01259-3), Phase 1b,
+    # zweiter Teil ausgelost, doppelblind, placebokontrolliert, 12 unter
+    # Nabiximols und 9 unter Scheinpraeparat bei wiederkehrendem
+    # Glioblastom. Nach sechs Monaten in beiden Gruppen 33 % ohne
+    # Fortschreiten; nach einem Jahr 83 % gegen 44 % am Leben (p = 0,042),
+    # bei zwei sehr fruehen Todesfaellen im Placebo-Arm, Vertraeglichkeit
+    # als Hauptziel und drei Autoren bei GW Research. Genannt war sie im
+    # Mythen-Check, auf der JNK-Karte und in der Quellenliste - nur die
+    # Karte, die daraus Bilanz zieht, kannte sie nicht. Keine Verneinung
+    # ueber die Welt, sondern eine gegen die eigene Quellenliste.
+    # Der zweite verbotene Satz ist der Schlusssatz derselben Karte: Er
+    # zaehlte auf, worauf sich "Cannabisoel heilt Krebs" stuetzt, und
+    # liess dieselbe Studie aus - eine Korrektur, die nur den Bilanzsatz
+    # trifft und diese Aufzaehlung stehen laesst, waere halb.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # referiert denselben Fehler ohne diesen Vorspann ("schloss, es liege
+    # ..."), schlaegt also nicht auf sich selbst an; beides ist durch
+    # Sabotage nachgeprueft - einmal mit wieder eingebauter alter Fassung,
+    # einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, es liege keine kontrollierte Studie vor',
+     u'k-tumor / Bilanz zum Tumorwachstum', 900, 900,
+     [u'keine kontrollierte Studie vor</b>, die zeigt',
+      u'Zellkulturen, M\u00e4use und eine Vertr\u00e4glichkeitsstudie an neun '
+      u'Menschen']),
     # 05.12.2026: Die beta-Caryophyllen-Karte im Abschnitt "Ergaenzungsmittel
     # im Check" (Reiter Medizin) sagte, wie viel davon im Koerper ankommt und
     # ob daraus eine Wirkung auf Beschwerden folgt, sei "eine andere Frage -
