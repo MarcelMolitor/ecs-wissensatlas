@@ -869,6 +869,30 @@ NACHGESEHEN = {
          'ueberall Nebenmessgroesse. Die Verneinung der Seite haelt also, '
          'und sie ist richtig gebaut: Sie steht als Befund der Uebersicht '
          'da, nicht als eigene Behauptung der Seite.', 0),
+        ('T-Zell-Untergruppen bei Cannabiskonsumierenden in PubMed, '
+         'weil die Immunzell-Karte sagte, dazu gebe es EINE Arbeit aus '
+         '2002 und sonst nichts - "die Frage ist nicht gestellt '
+         'worden". Gestellt ist sie dreimal: 29471387 (Manuzak u. a., '
+         'Clin Infect Dis 2018, DOI 10.1093/cid/cix1116) - 198 Menschen '
+         'mit HIV unter Therapie, Konsum am THC-Abbauprodukt im Blut '
+         'gemessen und vierstufig eingeteilt, bei der staerksten Stufe '
+         'seltener aktivierte CD4- und CD8-Zellen (HLA-DR+CD38+), '
+         'seltener mittlere und nicht-klassische Monozyten, seltener '
+         'IL-23- und TNF-alpha-abgebende Zellen. 37606598 (Falcinelli '
+         'u. a., J Infect Dis 2023, DOI 10.1093/infdis/jiad364) - '
+         'zweite Gruppe mit HIV unter Therapie gegen passend '
+         'ausgewaehlte Nichtkonsumierende, mehr unerfahrene und weniger '
+         'Effektor-, erschoepfte und gealterte T-Zellen, HIV-gerichtete '
+         'Antwort und eingebautes Virus-Erbgut unveraendert. 33310155 '
+         '(Andersen u. a., J Psychosom Res 2021, DOI '
+         '10.1016/j.jpsychores.2020.110326) - 62 junge Erwachsene, '
+         'AUSSERHALB von HIV, bei Rauchenden deutlich mehr GPR15 auf '
+         'den Helferzellen, Tabak und Cannabis zugleich gemessen. Alle '
+         'drei sind Querschnitt ohne Zuteilung, keine prueft CB2. NICHT '
+         'gefallen ist der Absatz darueber: Die T-Zell-ZAHLEN bleiben '
+         'in den meisten klinischen Studien unveraendert - hier sind '
+         'Untergruppen und Aktivierungszustaende gezaehlt, eine andere '
+         'Messung. Belegstufe bleibt schwach.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -982,6 +1006,29 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die Karte zu den Immunzellen (Reiter Immunsystem, Abschnitt
+    # "Was am Menschen wirklich gemessen ist") sagte, eine Abfrage nach
+    # T-Zell-Untergruppen bei Cannabiskonsumierenden liefere in PubMed EINE
+    # einzige Arbeit aus dem Jahr 2002, es gebe keine neuere Erhebung, und
+    # "die Frage ist nicht gestellt worden". Laut PubMed ist sie dreimal
+    # gestellt: 29471387 (198 Menschen mit HIV unter Therapie, Konsum am
+    # THC-Abbauprodukt gemessen, seltener aktivierte CD4- und CD8-Zellen),
+    # 37606598 (zweite HIV-Gruppe gegen passende Nichtkonsumierende, mehr
+    # unerfahrene und weniger erschoepfte T-Zellen) und 33310155 (62 junge
+    # Erwachsene ausserhalb von HIV, mehr GPR15 auf den Helferzellen). Zwei
+    # der drei sind juenger als 2017, und die Verneinung stand UNDATIERT da -
+    # genau die Bauart, die altert, ohne dass jemand sie anfasst. Verboten
+    # sind deshalb beide Haelften: die Zahlbehauptung und der Schlusssatz,
+    # denn eine Korrektur, die nur die eine trifft, waere halb.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # referiert denselben Fehler im Konjunktiv ("liefere", "es gebe") und
+    # ohne diesen Vorspann, schlaegt also nicht auf sich selbst an; beides
+    # ist durch Sabotage nachgeprueft - einmal mit wieder eingebauter alter
+    # Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, eine Abfrage nach',
+     u'Immunzellen / "Was am Menschen wirklich gemessen ist"', 900, 900,
+     [u'eine einzige Arbeit, aus dem Jahr 2002',
+      u'Die Frage ist nicht beantwortet \u2013 sie ist nicht gestellt worden']),
     # 05.12.2026: Die Karte k-tumor ("Tumorwachstum", Reiter Krebs) nannte
     # am Menschen nur die Pilotstudie von 2006 (16804518, neun Patienten,
     # THC in den Tumor, Phase 1) und schloss daraus, es liege KEINE
