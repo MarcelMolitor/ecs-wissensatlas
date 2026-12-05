@@ -938,6 +938,41 @@ NACHGESEHEN = {
          '35382075 sind Uebersichten und Vorschlagsarbeiten ohne '
          'eigene Messung an Betroffenen. Die Verneinung zu ME/CFS ist '
          'davon nicht beruehrt und behaelt ihr Datum vom 04.12.2026.', 1),
+        ('Die letzte grosse UNDATIERTE Klassenverneinung der Seite geprueft: '
+         '"kein einziger positiver Modulator hat je eine Studie erreicht". '
+         'Register, Intervention "allosteric modulator OR ZCZ011 OR GAT211 '
+         'OR GAT229 OR Ec21a OR CB1 PAM OR CB2 PAM OR ZYN002 OR nimacimab '
+         'OR ART27.13": 40 Studien, darunter KEIN positiver Modulator eines '
+         'Cannabinoid-Rezeptors. Die 40 betreffen allosterische Modulatoren '
+         'anderer Rezeptoren (mGluR2/3, mGluR5, Muskarin-M1, Nikotin-Alpha7, '
+         'NMDA); die einzigen Cannabinoid-Eintraege sind ZYN002 und '
+         'Nimacimab, beide auf der Seite schon gefuehrt. Die Aussage steht '
+         'also - sie traegt jetzt nur ihr Datum. Ein undatierter Satz ueber '
+         'die ganze Welt ist auf dieser Seite ein Versprechen ohne Deckung, '
+         'auch wenn er stimmt.', 1),
+        ('IRRTUM VON MIR, festgehalten, weil er beinahe eine RICHTIGE Stelle '
+         'beschaedigt haette: Ich hielt Nimacimab fuer einen zweiten '
+         'gepruefen MODULATOR und damit den Satz "Als Arzneimittel geprueft '
+         'wurde dieser Weg einmal: ZYN002" fuer zu eng. Nachgelesen: Die '
+         'Uebersicht, die die Seite bei Nimacimab selbst zitiert (42618986, '
+         'Talebloo u. a., Expert Opin Investig Drugs 2026, DOI '
+         '10.1080/13543784.2026.2713043), fuehrt ihn unter den peripheren '
+         'CB1-ANTAGONISTEN und nennt ihn "an antibody-based approach"; eine '
+         'zweite Uebersicht (33595385, Rohbeck u. a., Physiology 2021, DOI '
+         '10.1152/physiol.00029.2020) listet monoklonale Antikoerper '
+         'ausdruecklich GETRENNT von negativen und positiven allosterischen '
+         'Modulatoren. Die Seite beschreibt ihn richtig als blockierenden '
+         'Antikoerper. Haette ich meiner Vermutung geglaubt, waere das der '
+         'erste Fehler dieser Reihe gewesen, den nicht die Seite hatte, '
+         'sondern ich eingebaut haette. Die zweite Uebersicht ist neu als '
+         'Quelle aufgenommen.', 0),
+        ('Noch ein Fehler von mir, gefunden von der Browserpruefung und '
+         'nicht vom Nachdenken: Der neue Satz stand NICHT in einem '
+         'cite()-Aufruf, und darum blieben "[[" plus PMID plus "]]" als '
+         'Text in der Karte stehen, fuer jeden Leser sichtbar. In der '
+         'Quelldatei sieht eine solche Klammer genauso aus wie jede andere; '
+         'nur das Rendern zeigt den Unterschied. Der geprueffte Teil liegt '
+         'jetzt in seinem eigenen cite().', 0),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
