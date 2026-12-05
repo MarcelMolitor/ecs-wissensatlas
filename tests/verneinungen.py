@@ -39,6 +39,16 @@ Ueberziehung konserviert - und das ist die eine Lage, in der ein Test
 nachgeben muss. Der neue Kernsatz sagt, was stimmt: Verabreicht hat den Stoff
 niemand in einer kontrollierten Pruefung. Die alte Formulierung steht ab
 jetzt in VERSAGT, damit sie nicht zurueckkommt.
+
+GEAENDERT AM 05.12.2026, und zwar nur ein ANKER - kein Kernsatz und keine
+verbotene Formulierung. Die Zeile "Post-COVID-Messung" in VERSAGT hing an
+der Zitatstelle [[43131685]], die genau einmal vorkam. Seit heute zitiert
+eine zweite Karte dieselbe Arbeit - richtig so -, und der Anker war
+mehrdeutig. Die Regel hat das selbst gemeldet. Neuer Anker ist die
+Offenlegungszeile der Karte; die verbotenen Saetze sind unveraendert, und
+das Fenster deckt jetzt mehr ab als vorher. MERKEN: Eine Nummer ist als
+Anker nur so lange eindeutig, wie die Seite sie nur einmal zitiert - und
+eine gute Seite zitiert eine gute Arbeit mehrfach.
 """
 import io
 import os
@@ -893,6 +903,35 @@ NACHGESEHEN = {
          'in den meisten klinischen Studien unveraendert - hier sind '
          'Untergruppen und Aktivierungszustaende gezaehlt, eine andere '
          'Messung. Belegstufe bleibt schwach.', 1),
+        ('Endocannabinoide bei Post-COVID-Betroffenen in PubMed, weil '
+         'die Fatigue-Karte "Was bei Post-COVID nicht gemessen wurde" '
+         'sagte, es gebe KEINE Arbeit, die das gegen Gesunde gemessen '
+         'haette. Suche (endocannabinoid ODER anandamide ODER '
+         '2-arachidonoylglycerol) x (long COVID ODER post-COVID ODER '
+         'post-acute COVID-19 syndrome): 11 Treffer, alle elf '
+         'durchgesehen. GENAU EINER misst Endocannabinoide bei '
+         'Betroffenen: 43131685 (Dunstan u. a., EBioMedicine 2026, DOI '
+         '10.1016/j.ebiom.2026.106591) - Fall-Kontroll-Vergleich, 65 '
+         'Menschen mit Long COVID gegen 64 von COVID-19 Genesene, nach '
+         'Alter, Geschlecht und BMI zusammengestellt, Serum und Urin '
+         'per NMR plus GEZIELTE Steroid- UND Endocannabinoid-Messung, '
+         'dazu NfL und GFAP. Berichtet ist im Abstract nur die '
+         'Trennung der Gruppen (AUC 0,808) und was sie traegt: mehr '
+         'GlycA, weniger Cortisol und Cortison, Verschiebungen im '
+         'Aminosaeurestoffwechsel. WAS DER ENDOCANNABINOID-TEIL ERGAB, '
+         'STEHT DORT NICHT - der Zustand ist also "geprueft und nicht '
+         'berichtet", nicht "nie geprueft". Diese Arbeit stand schon '
+         'in der Quellenliste der Seite und seit dem 04.12.2026 in der '
+         'Bilanzkarte desselben Reiters; nur diese Karte kannte sie '
+         'nicht. Die zehn anderen Treffer, einzeln nachgesehen und '
+         'keiner eine solche Messung: 40480300 (Basu u. a., Am J Med '
+         'Sci 2025, DOI 10.1016/j.amjms.2025.06.003) misst AEA und '
+         '2-AG, aber bei AKUTER COVID-19-Pneumonie mit Atemversagen, '
+         'nicht nach der Infektion; 39651728, 38542177, 38202234, '
+         '36831374, 36455453, 35893119, 36530177, 33769552 und '
+         '35382075 sind Uebersichten und Vorschlagsarbeiten ohne '
+         'eigene Messung an Betroffenen. Die Verneinung zu ME/CFS ist '
+         'davon nicht beruehrt und behaelt ihr Datum vom 04.12.2026.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1595,9 +1634,24 @@ VERSAGT = [
     # gemacht: 43131685 (EBioMedicine, online 03.12.2026), 65 Long COVID gegen
     # 64 Genesene, gezieltes Endocannabinoid-Profil im Serum. Fuer ME/CFS bleibt
     # die Verneinung richtig - sie hat jetzt ein Datum.
-    # ANKER ist die Zitatstelle [[...]], nicht die Nummer: die steht auch in der
-    # Quellenliste, rund 300 000 Zeichen vor der Karte.
-    ('[[43131685]]', 'Post-COVID-Messung', 2400, 600,
+    # ANKER UMGESTELLT am 05.12.2026, und zwar weil der alte seine
+    # Eindeutigkeit verloren hat: Er war die Zitatstelle [[43131685]], und
+    # die stand genau einmal - in dieser Karte. Seit heute zitiert die
+    # Fatigue-Karte zur Post-COVID-Messung dieselbe Arbeit, voellig zu
+    # recht, und damit stand der Anker zweimal. Die Regel hat das selbst
+    # gemeldet ('das Fenster liegt dann irgendwo') und hatte recht: Ein
+    # Anker, den eine zweite Karte mitbenutzt, ist kein Anker mehr. Der
+    # neue ist die Offenlegungszeile DIESER Karte - sie kommt einmal vor
+    # und gehoert nur ihr. NICHT ABGESCHWAECHT: Die drei verbotenen Saetze
+    # bleiben Wort fuer Wort dieselben, und das Fenster deckt jetzt die
+    # GANZE Karte ab (Kartenanfang 1386 Zeichen vor dem Anker, Kartenende
+    # 1942 danach). Das alte Fenster lag um die Zitatstelle, also 824
+    # Zeichen weiter vorn, und endete 224 Zeichen VOR der
+    # Offenlegungszeile - alles, was hinter ihr steht, war ungedeckt.
+    # Nachgeprueft durch Sabotage: alle drei Saetze einzeln wieder
+    # eingebaut, jeder schlaegt an; dazu einmal mit entferntem Anker.
+    ('Bis zum 04.12.2026 stand hier, ohne diese Messung wisse niemand',
+     'Post-COVID-Messung', 1400, 1900,
      ['Ohne diesen Schritt weiß niemand',
       'weiß niemand, ob dort überhaupt etwas verändert ist',
       'gegen gesunde Vergleichspersonen']),
@@ -1687,6 +1741,36 @@ VERSAGT = [
     ('Bis zum 04.12.2026 setzte der Trichter hier ein H\u00e4kchen',
      'CB2 / Arterienverkalkung', 700, 700,
      ['kein einziger Wirksamkeitsnachweis am Menschen']),
+    # 05.12.2026: Die Fatigue-Karte "Was bei Post-COVID nicht gemessen
+    # wurde" sagte, fuer die Zeit nach der Infektion fehle, was bei akutem
+    # COVID-19 gut untersucht ist: Es gebe KEINE Arbeit, die bei
+    # Post-COVID-Betroffenen Endocannabinoide gegen Gesunde gemessen haette,
+    # und ob das System dort ueberhaupt veraendert sei, sei damit offen.
+    # Genau dieser Satz ist am 04.12.2026 in der Bilanzkarte f-bilanz
+    # DESSELBEN Reiters richtiggestellt worden - diese Karte blieb stehen.
+    # Es gibt die Messung: 43131685 (Dunstan u. a., EBioMedicine 2026, DOI
+    # 10.1016/j.ebiom.2026.106591), 65 Menschen mit Long COVID gegen 64 von
+    # COVID-19 Genesene, Serum und Urin per NMR plus gezielte Steroid- und
+    # Endocannabinoid-Messung. Sie stand schon in der Quellenliste dieser
+    # Seite: keine fehlende Quelle, sondern eine fehlende Zuordnung.
+    # VERBOTEN SIND BEIDE HAELFTEN - der Satz und die UEBERSCHRIFT. Die
+    # Ueberschrift behauptete dasselbe in drei Worten und haette eine
+    # Korrektur, die nur den Satz trifft, lautlos ueberlebt; genau so ist
+    # dieser Fehler ueberhaupt entstanden. Die Ueberschrift liegt 360
+    # Zeichen VOR dem Anker, deshalb reicht das Fenster 400 nach vorn.
+    # ANKER ist die Offenlegungszeile der Karte, nicht [[43131685]]: die
+    # Nummer steht zweimal (Quellenliste und Karte), das Fenster laege dann
+    # irgendwo. Der Protokolleintrag oben referiert denselben Fehler im
+    # Konjunktiv und ohne diesen Vorspann, schlaegt also nicht auf sich
+    # selbst an; beides ist durch Sabotage nachgeprueft - je einmal mit
+    # wieder eingebautem Satz, wieder eingebauter Ueberschrift und
+    # entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, es gebe keine Arbeit',
+     u'f-postlücke / Post-COVID: Endocannabinoide gegen Vergleichsgruppe',
+     400, 1700,
+     [u'Es gibt keine Arbeit, die bei Post-COVID-Betroffenen '
+      u'Endocannabinoide gegen Gesunde gemessen h\u00e4tte',
+      u'Was bei Post-COVID nicht gemessen wurde']),
 ]
 
 # --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
