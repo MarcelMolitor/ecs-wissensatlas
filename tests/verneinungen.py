@@ -26,9 +26,23 @@ liegt in scratchpad/verneinungen.py und sortiert nach Dringlichkeit.
 WER EINE DIESER AUSSAGEN AENDERT, muss das Datum mitaendern. Genau das soll
 dieser Test erzwingen: Ein Stempel ist eine Behauptung darueber, wann jemand
 geschaut hat.
+
+GEAENDERT AM 04.12.2026, und zwar an einem Kernsatz in FEST - was dieser Test
+sonst nie erlaubt. Der Grund: Er hielt eine inhaltlich FALSCHE Formulierung
+fest. Festgenagelt war "keine einzige Studie am Menschen" auf der
+THCP-Karte. Zwei Saetze darueber fuehrt dieselbe Karte eine Befragung von 229
+Konsumierenden, in der unerwuenschte Wirkungen von THCP berichtet wurden
+[[41335500]]; laut PubMed kommt ein Fallbericht hinzu (39906186: Psychose
+ueber 48 Stunden und eine schwere Selbstverletzung nach einer einzelnen
+Einnahme). Der Test hat also keine Verneinung bewacht, sondern eine
+Ueberziehung konserviert - und das ist die eine Lage, in der ein Test
+nachgeben muss. Der neue Kernsatz sagt, was stimmt: Verabreicht hat den Stoff
+niemand in einer kontrollierten Pruefung. Die alte Formulierung steht ab
+jetzt in VERSAGT, damit sie nicht zurueckkommt.
 """
 import io
 import os
+import io
 import re
 import sys
 
@@ -37,7 +51,37 @@ QUELLE = sys.argv[1] if len(sys.argv) > 1 else HIER + '/page.html'
 S = io.open(QUELLE, encoding='utf-8').read()
 
 # Das Kopfprotokoll zitiert eigene Fehler und dabei Saetze der Seite.
-UMFANG = 200000
+# GEMESSEN STATT GESCHAETZT, 04.12.2026: Die feste 200 000 war richtig
+# gemeint - sie soll das Arbeitsprotokoll im Dateikopf wegschneiden, das
+# die eigenen Fehler der Seite WOERTLICH zitiert, Dosisangaben und
+# Registernummern eingeschlossen. Heute nachgemessen: Das Protokoll endet
+# bei Zeichen 173 638. Es blieben 26 KB Luft - und das Protokoll waechst
+# mit JEDEM Stundenlauf, weil jede Korrektur sich dort selbst eintraegt.
+# Sobald es die 200 000 ueberschreitet, lesen alle sechs Waechter es
+# wieder mit, lautlos, und die zwei bekannten Fehlerarten kommen zurueck:
+# ein Waechter, den das Zitat des alten Fehlers befriedigt, und ein Anker,
+# der zweimal vorkommt. Eine Zahl, die von einer wachsenden Datei abhaengt,
+# ist keine Grenze, sondern eine Verabredung mit der Zukunft. Darum wird
+# das Ende jetzt gemessen.
+# 04.12.2026, zweite Fassung: Vorher wurde das Protokoll daran erkannt,
+# dass die erste Kommentarmarke der Datei VOR Zeichen 2000 steht. Marcel
+# hat heute Abend Kopfdaten eingefuegt (lang, description) und damit 554
+# dieser 2000 Zeichen verbraucht. Der Test waere irgendwann an einer
+# voellig harmlosen Aenderung rot geworden - nachts, ohne dass jemand
+# nachsehen kann. Ein Schwellenwert, den fremde Arbeit aufbraucht, ist
+# keine Erkennung. Jetzt wird das Protokoll an seiner eigenen
+# UEBERSCHRIFT erkannt; die steht da, wo sie steht, egal wie viel davor
+# noch hinzukommt.
+_K = S.find('<!-- Verbesserungslog')
+_KE = S.find('-->', _K) if _K >= 0 else -1
+if _K < 0 or _KE < 0:
+    raise SystemExit('FEHLER: Arbeitsprotokoll im Kopf nicht gefunden - '
+                     'ohne es laufen alle Pruefungen gegen die eigenen '
+                     'Fehlerzitate der Seite')
+if _KE - _K < 50000:
+    raise SystemExit('FEHLER: Das Kopfprotokoll ist auf %d Zeichen '
+                     'geschrumpft - wurde es gekuerzt?' % (_KE - _K))
+UMFANG = _KE + 3
 I = S[UMFANG:]
 
 pr = []
@@ -45,8 +89,14 @@ pr = []
 # --- 1) Die drei Verneinungen: Aussage, Beleg, Datum ----------------------
 # Form: (Name, Kernsatz, Dinge die im Umfeld stehen muessen, Umfeldgroesse)
 FEST = [
-    ('THCP', 'keine einzige Studie am Menschen',
-     ['null Einträge', 'ClinicalTrials.gov', 'abgefragt am 23.11.2026'], 400),
+    # 04.12.2026 ersetzt - Begruendung im Dateikopf. Der Satz verlangt jetzt
+    # BEIDE Abfragen mit Datum: die Registerabfrage (23.11.2026, nicht
+    # wiederholt, behaelt ihr Datum) und die Literaturabfrage (04.12.2026).
+    # Genau deren Fehlen war die Ursache: Die Karte datierte das Register und
+    # die Literatur nicht - derselbe Fehlertyp wie bei Nimacimab.
+    ('THCP', 'niemand hat THCP am Menschen in einer kontrollierten Prüfung',
+     ['null Einträge', 'ClinicalTrials.gov', 'abgefragt am 23.11.2026',
+      'PubMed, abgefragt am 04.12.2026'], 400),
     ('CBC', 'Es gibt keine klinischen Studien</b>',
      ['NCT07087938', 'zurückgezogen', 'abgefragt am 23.11.2026',
       'complete blood count'], 1500),
@@ -105,8 +155,6 @@ NACHGESEHEN = {
         'Antikoerper messen wuerde und was nicht',
         'Ein Pruefplan mit sechs Teilnehmenden, der ohne Ergebnis blieb: '
         'belegt ist das Prinzip, nicht die Wirkung',
-        'Drei Studien, die sich auf Spastik und Unruhe richten - '
-        'Registerstand',
         'Ein weiterer Pruefplan-/Registerstand im Organfeld (NICHT '
         'wiederholt, aus dem Seitentext nachgetragen)',
     ],
@@ -210,6 +258,479 @@ NACHGESEHEN = {
         'Enzymverfuegbarkeit im Gehirn, abgeschlossen 01/2024, '
         'has_results false, keine Arbeit in PubMed',
     ],
+    '04.12.2026': [
+        'CB2 bei akutem Leberversagen, drei Abfragen unter einem Stempel. '
+        'Register (Intervention lenabasum/JBT-101, GW842166, S-777469, '
+        'olorinab/APD371, HU-308, JWH-133): 18 Studien - Dermatomyositis, '
+        'systemische Sklerose, Mukoviszidose, Lupus, Kniearthrose, '
+        'Zahnschmerz, Neurodermitis, Morbus Crohn, Reizdarm, Gesunde -, '
+        'KEINE zu einer Lebererkrankung. Register (Condition "acute liver '
+        'failure" OR "liver failure" x denselben Wirkstoffen plus '
+        'cannabinoid/cannabidiol/dronabinol): 0 Eintraege. PubMed '
+        '("acute liver failure" x cannabinoid/CB2, auf Humans '
+        'beschraenkt): 5 Treffer, und KEINER ist eine Gabe an Menschen. '
+        '30811628 (Armstrong u. a., Pharmacotherapy 2019, DOI '
+        '10.1002/phar.2241): Fallserie von sechs Intensivpatienten nach '
+        'synthetischen Cannabinoiden, zwei mit fulminantem Leberversagen, '
+        'einer transplantiert - Cannabinoide als URSACHE, nicht als '
+        'Behandlung. 29368219 (Brandehoff u. a., J Med Toxicol 2018, DOI '
+        '10.1007/s13181-017-0642-4): Literaturschau einer Fachzeitschrift, '
+        'kein eigener Befund. 26921661 (Ghanem u. a., Pharmacol Res 2016, '
+        'DOI 10.1016/j.phrs.2016.02.020) und 20934397 (Huang u. a., Dig '
+        'Liver Dis 2011, DOI 10.1016/j.dld.2010.08.010): Uebersichten. '
+        '17952109 (Lotersztajn u. a., Br J Pharmacol 2008, DOI '
+        '10.1038/sj.bjp.0707511): Uebersicht, die die selektiven '
+        'CB2-Molekuele ausdruecklich "still at a preclinical stage" nennt. '
+        'Die zitierte Arbeit der Zelle selbst, 25749929 (Tomar u. a., J '
+        'Pharmacol Exp Ther 2015, DOI 10.1124/jpet.114.220368), ist ein '
+        'Mausversuch mit JWH-133 an C57BL-Maeusen plus Zellarbeiten an '
+        'Fresszellen - kein Mensch. CB2_USE.leber steht damit auf "nie '
+        'geprueft", nicht auf "am Menschen gescheitert".',
+        'THCP am Menschen (PubMed, Suche "tetrahydrocannabiphorol", 19 '
+        'Treffer): KEINE davon ist eine Pruefung am Menschen - '
+        'verabreicht hat den Stoff niemand in einer Studie, und die '
+        'Registerabfrage vom 23.11.2026 (null Eintraege) wurde NICHT '
+        'wiederholt und behaelt ihr eigenes Datum. Zwei Treffer sind '
+        'aber Daten VON Menschen, und die Karte sagte "keine einzige '
+        'Studie am Menschen". 41335500 (Pabon u. a., Cannabis '
+        'Cannabinoid Res 2026, DOI 10.1177/25785125251391987): '
+        'Online-Befragung, 229 Erwachsene mit Cannabiskonsum im '
+        'Vorjahr, THCP mit 24,4 Prozent der meistgenutzte '
+        'halbsynthetische Stoff, unerwuenschte Wirkungen bei allen '
+        'diesen Stoffen berichtet - stand schon auf der Karte, zwei '
+        'Saetze ueber der Verneinung. 39906186 (Greer u. a., PCN Rep '
+        '2025, DOI 10.1002/pcn5.70060): Fallbericht, Psychose ueber 48 '
+        'Stunden und eine schwere Selbstverletzung nach einer '
+        'einzelnen Einnahme eines THCP-Isolats, THC-erfahrener Mann '
+        'ohne psychotische Vorgeschichte, Symptome vor der Entlassung '
+        'abgeklungen - NEU auf der Seite. Die anderen 17 Treffer, '
+        'einzeln nachgesehen und keiner eine Gabe an Menschen: '
+        'Produkt-, Beschlagnahme- und Forensik-Analytik (42748050, '
+        '42294159, 40075559, 39301976, 40098275, 42286420, 37365398, '
+        '35867546 - letzteres Blut aus Verkehrs- und Todesfaellen, '
+        'aber eine Kreuzreaktivitaetspruefung des Testverfahrens, '
+        'keine Wirkungsmessung); Rezeptor- und Zellarbeiten (38735004, '
+        '41322279, 39062976); Tier- und Bindungsarbeiten (43003329, '
+        '31889124); Pflanzengehalt und Herstellung (34517579, '
+        '40359163, 33565878); eine Uebersicht (38352661). '
+        'NICHT in dieser Trefferliste, obwohl die Karte sie zitiert: '
+        '42641241 (italienische Online-Produkte) - sie nennt den Stoff '
+        'nur als Delta-9-THCP und faellt aus der Namenssuche.',
+        'Waisenrezeptoren GPR3/GPR6/GPR12 am Menschen (PubMed): Die Karte '
+        'r-waisen sagte "am Menschen gibt es genau eine Messung" und meinte '
+        '41699832 (Hautmessung bei Schuppenflechte). Es sind mindestens '
+        'drei. 19213921 (Thathiah u. a., Science 2009, DOI '
+        '10.1126/science.1160649): GPR3 in menschlichem Hirngewebe stark '
+        'vorhanden in den bei Alzheimer betroffenen Regionen und bei '
+        'sporadischer Alzheimer-Erkrankung erhoeht; Hauptbefund in Zellen '
+        'und Maus. 26468326 (Huang u. a., Sci Transl Med 2015, DOI '
+        '10.1126/scitranslmed.aab3492): zehn Regionen gesunden '
+        'Hirngewebes nach dem Tod - GPR3 ueber das Alter stabil; zwei '
+        'Gruppen Alzheimer-Hirngewebe - GPR3 steigt mit dem Fortschreiten; '
+        'Hauptbefund in vier Alzheimer-Mausmodellen. BEIDE sind '
+        'Gewebemessungen, keine Wirkungsmessung - die EINORDNUNG der Karte '
+        'bleibt also, die ZAHL war falsch. Weiter geprueft und NICHT '
+        'gefunden: ein begutachteter koerpereigener Ligand fuer einen der '
+        'drei ("GPR12 anandamide thalamus working memory" liefert nur den '
+        'Preprint 42818673; "elcubragistat" nur eine Nagerarbeit) - die '
+        'Waisen-Einordnung der Karte bleibt damit ebenfalls stehen.',
+        'Cannabinoide gegen COVID-19 in PubMed ("cannabidiol COVID-19 '
+        'randomized placebo-controlled trial", 8 Treffer): Randomisiert und '
+        'placebokontrolliert AM MENSCHEN gegen den Krankheitsverlauf sind '
+        'zwei. 34619044 (CANDIDATE, Crippa u. a., Cannabis Cannabinoid Res '
+        '2022, DOI 10.1089/can.2021.0093): randomisiert, parallel, '
+        'doppelblind, placebokontrolliert, 07-10/2020, zwei Notaufnahmen in '
+        'Ribeirao Preto, 321 gesichtet, 105 zugeteilt (49 CBD / 42 Placebo), '
+        '91 ausgewertet, zwei Wochen zusaetzlich zur ueblichen Behandlung. '
+        'Hauptzielwert: Verhinderung des Uebergangs mild/moderat nach '
+        'schwer/kritisch bzw. Zeit bis zum Verschwinden der Beschwerden - '
+        'beides verfehlt (12 gegen 9 Tage, p = 0,205 im Log-Rang-Test; Tag '
+        '28: 83,3 gegen 90,2 Prozent beschwerdefrei), keine Unterschiede in '
+        'den sekundaeren Groessen, Stoff vertraeglich. 40170643 (Kuntzman '
+        'u. a., Isr Med Assoc J 2025, kein DOI in PubMed): doppelblind, '
+        'placebokontrolliert, ZEHN Teilnehmende (sieben gegen drei), '
+        'sublinguales CBD, bessere klinische Verlaeufe, in den gemessenen '
+        'Zytokinen nicht wiedergefunden - zu klein fuer eine Aussage. '
+        'NICHT hierher gehoeren: 36252151 (Post-Acute COVID, einfach '
+        'verblindet, Placebo enthielt Terpene - Reiter Post-COVID), 33323690 '
+        'und 34387679 und 37630995 (Uebersichten/Vorschlaege), 35363557 '
+        '(Leserbrief zu CANDIDATE), 40479610 (Nabiximols bei Alzheimer, '
+        'Fehltreffer der Suchlogik). Im Register zur CB2-Richtung: '
+        'Intervention lenabasum ergibt 7 Studien, KEINE zu COVID-19; '
+        'ARDS-003 ergibt 0 Eintraege - die CB2-Zeile des Reiters und '
+        'CB2_USE.covid bleiben damit bei "als Hypothese, nie geprueft", '
+        'denn CBD bindet CB1 und CB2 kaum.',
+    (
+        'Long COVID und CBD im Register (ClinicalTrials.gov, Condition '
+        '"Long COVID" OR "Post-Acute COVID-19 Syndrome", Intervention '
+        'cannabidiol/CBD/cannabis/hemp): 5 Eintraege, davon DREI '
+        'abgeschlossen. NCT04997395 (Bod Australia, Phase 2, offen, 12 '
+        'Teilnehmende, 04/2022-01/2023): Hauptzielwerte sind '
+        'Rekrutierungsrate, Haltequote und Nebenwirkungen - eine '
+        'Machbarkeitsuntersuchung; sekundaer Fragebogen- und Wearable-Werte '
+        '(C19-YRS, FSS, EQ-5D, BPI, GAD-7, PHQ-9, PSQI), kein '
+        'Entzuendungswert, has_results false. NCT04828668 (Endourage, '
+        'einfach verblindet, randomisiert, placebokontrolliert, 32 '
+        'Teilnehmende, 04/2021-02/2022, PACS): Hauptzielwerte PROMIS und '
+        'PGIC, sekundaer Nebenwirkungen, kein Entzuendungswert, has_results '
+        'false. NCT06163690 (Endourage, BEOBACHTUNG, 20 Teilnehmende, '
+        '12/2023-12/2024). Nicht abgeschlossen: NCT04777981 ("unbekannt") '
+        'und NCT05467904 (zurueckgezogen, 0 Teilnehmende). Der Mythen-Check '
+        'UND die Karte zwei Absaetze darueber sagten "eine einzige '
+        'abgeschlossene Studie" - es sind drei. Das Urteil "nicht '
+        'geprueft" bleibt, weil keine der beiden Behandlungsstudien einen '
+        'Entzuendungswert messen wollte.', 2),
+        ('Rimonabant im Register (Intervention "rimonabant", 52 Studien): '
+         'Nach der Ruecknahme 2008 laufen neue Pruefungen, alle von einer '
+         'spanischen Firma und alle in Spanien, keine gegen Uebergewicht. '
+         'NCT07843108 (RIMOHANDOPEN, Handfunktion bei Halsmark-Verletzung, '
+         'Phase 1/2, acht Teilnehmende, Beginn 13.05.2026, '
+         'ACTIVE_NOT_RECRUITING), NCT07913763 (RIMOSTROKE-1, chronischer '
+         'Schlaganfall, Phase 2, 80, Beginn 30.11.2026) und NCT07941479 '
+         '(RIMOSTROKE-2, subakuter Schlaganfall, Phase 2, 80, Beginn '
+         '30.11.2026), NCT07930637 (RIMOCOVID-1, Denkleistung bei '
+         'Post-COVID-Syndrom, Phase 2, 80, Beginn 06.11.2026, vier Orte). '
+         'Vorlaeufer: NCT05398913 (Querschnittlaehmung, Gehfaehigkeit, acht '
+         'Teilnehmende, abgeschlossen 07.06.2022) und NCT05622994 (80, '
+         'Status "unbekannt", sollte 11/2023 fertig sein). PubMed '
+         '("rimonabant AND (spinal cord injury OR stroke OR post-COVID OR '
+         'walking)", 49 Treffer, nach Datum sortiert): nichts zu diesen '
+         'Programmen - der neueste Treffer 37270168 ist ein Rattenversuch '
+         'zu CB1-Dichte. Damit ist CB1_DAMIT_NIE["block"] falsch gewesen: '
+         'begonnen wurde, berichtet ist nichts.', 2),
+        'Endocannabinoide und Auflösungs-Botenstoffe am Menschen '
+        '(PubMed, "endocannabinoid AND (resolvin OR lipoxin OR '
+        'pro-resolving) AND human plasma", 7 Treffer): ZWEI Arbeiten '
+        'bestimmen beide Stoffklassen in denselben Menschen. 37149256 '
+        '(Ben-Mustapha u. a., Prostaglandins Other Lipid Mediat 2023, '
+        'DOI 10.1016/j.prostaglandins.2023.106741): 28 Morbus Crohn im '
+        'Schub gegen 39 Vergleichspersonen, 32 Fettbotenstoffe in Blut '
+        'und Dickdarmschleimhaut, Oxylipine aus Arachidonsaeure UND '
+        'Endocannabinoide erhoeht, Unterscheidungsmuster erhoehtes '
+        '6-epi-Lipoxin A4 plus erhoehtes 2-AG im Blut. 40565171 '
+        '(Klawitter u. a., Int J Mol Sci 2025, DOI 10.3390/ijms26125707): '
+        '25 rheumatoide Arthritis, 18 Arthrose, 37 Gesunde, 16 '
+        'Endocannabinoide und 129 Oxylipine im Blut, 2-AG niedriger, '
+        'Ethanolamide bei Rheuma hoeher, auflösendes 9-oxo-ODE sowie EPA '
+        'und DHA bei Rheuma am niedrigsten - also GEGENLAEUFIG zur '
+        'ersten Arbeit. Beide sind Querschnittsvergleiche Erkrankte '
+        'gegen Gesunde, keine hebt die Endocannabinoide an und misst '
+        'danach. NICHT hierher: 31629800 und 43005409 (Uebersichten), '
+        '31244590 (Maeuse), 30420970 (nur Resolvin D1 bei Lupus, keine '
+        'Endocannabinoide), 19666894. Damit war "Die Seite kennt kein '
+        'einziges solches Ergebnis" falsch; die Huerde selbst bleibt, '
+        'weil der Eingriff fehlt, nicht die Messung.',
+        'beta-Caryophyllen und Entzuendung am Menschen (PubMed, drei Suchen: "beta-caryophyllene randomized clinical trial humans" 7 Treffer, "beta-caryophyllene inflammation patients trial cytokine" 1 Treffer, "nimacimab" 1 Treffer als Gegenprobe zu einer zweiten Verneinung): GENAU EINE randomisierte Pruefung gibt beta-Caryophyllen allein und misst Entzuendung. 31650795 (Shim u. a., Korean J Gastroenterol 2019;74:199-204, DOI 10.4166/kjg.2019.74.4.199, koreanisch): randomisiert, doppelblind, placebokontrolliert, acht Wochen, 33 gegen 33 Menschen mit Helicobacter-pylori-Infektion. Keimfreiheit in KEINER Gruppe, Harnstoff-Atemtest und aktualisierter Sydney-Score (der endoskopisch-histologische Entzuendungsgrad) ohne bedeutsame Aenderung. Berichtet als gebessert: Uebelkeit (p=0,025), Oberbauchschmerz (p=0,018) und Interleukin-1beta im Serum (p=0,038) - die Zusammenfassung sagt NICHT, ob das Vergleiche gegen Placebo oder gegen den eigenen Ausgangswert sind; darum steht dieser Vorbehalt auf der Seite. NICHT hierher gehoeren: 35809704 (beta-Caryophyllen allein, aber Zielgroesse Essverhalten bei Esssucht), 35566210 (Aufnahme/Abbau an Gesunden, keine Wirkung), 36837393 und 37947792 und 39167421 (Mischpraeparate - ein Beitrag des beta-Caryophyllens laesst sich daraus nicht ablesen). Damit war "Am Menschen fehlen Studien zu dieser Wirkung" falsch; die EINORDNUNG wird dadurch strenger, nicht milder - geprueft und am Hauptmass gescheitert.',
+        'Endocannabinoide bei Post-COVID und bei ME/CFS gemessen? ZWEI '
+        'PubMed-Suchen. (1) "(long COVID OR post-COVID OR PASC OR post-acute '
+        'sequelae) AND (endocannabinoid OR anandamide OR 2-arachidonoylglycerol '
+        'OR palmitoylethanolamide OR oleoylethanolamide) AND (plasma OR serum OR '
+        'levels OR concentrations)" ergibt 9 Treffer, "(post-COVID OR long COVID '
+        'OR post-acute COVID-19 syndrome) AND (endocannabinoid OR '
+        'endocannabinoidome OR N-acylethanolamine OR anandamide)" ergibt 8. GENAU '
+        'EINE Arbeit bestimmt Endocannabinoide bei Post-COVID-Betroffenen gegen '
+        'eine Vergleichsgruppe: 43131685 (Dunstan u. a., EBioMedicine 2026;135: '
+        '106591, DOI 10.1016/j.ebiom.2026.106591, online 03.12.2026) - '
+        'Fall-Kontroll-Studie mit Nachbeobachtung, 65 Long COVID gegen 64 von '
+        'COVID-19 Genesene, nach Alter, Geschlecht und BMI zusammengestellt, '
+        'Serum und Urin per NMR-Metabolomik plus GEZIELTES Steroid- UND '
+        'ENDOCANNABINOID-Profil im Serum, dazu NfL und GFAP. Treffergenauigkeit '
+        'des kombinierten Panels 0,808 (Serum allein 0,654, Urin allein 0,673). '
+        'Die BERICHTETE Signatur: GlycA erhoeht, Cortisol und Cortison '
+        'erniedrigt, breite Aminosaeure-Verschiebungen - Endocannabinoide sind '
+        'unter den berichteten Unterscheidern NICHT genannt, und der Volltext war '
+        'von hier nicht erreichbar (ScienceDirect und doi.org blockiert). Was der '
+        'Endocannabinoid-Teil ergab, ist damit offen; auf die Seite kommt nur, '
+        'DASS gemessen wurde, mit Belegstufe "schwach". Vergleichsgruppe sind '
+        'Genesene, NICHT nie Infizierte - der Vorbehalt steht im Text. NICHT '
+        'hierher: 40480300 (AEA und 2-AG erhoeht, aber AKUTE '
+        'COVID-Lungenentzuendung, nicht Post-COVID), 36455453, 37380908, '
+        '35893119, 38695969 (PEA-LUT als BEHANDLUNG, keine Messung des eigenen '
+        'Systems), 39651728, 38202234, 38542177, 35382075, 37997887 '
+        '(Uebersichten). (2) Fuer ME/CFS: "(myalgic encephalomyelitis OR chronic '
+        'fatigue syndrome) AND (endocannabinoid OR anandamide OR '
+        '2-arachidonoylglycerol OR cannabinoid receptor)" ergibt FUENF Treffer, '
+        'KEINER bestimmt Endocannabinoide bei ME/CFS-Betroffenen: 24977967 '
+        '(Hypothese eines klinischen Endocannabinoid-Mangels, ohne eigene '
+        'Messung), 39241906 (Maus, Golfkriegssyndrom), 34847610 (Tourette, '
+        'MAGL-Hemmer), 33361830 und 42299011 (Uebersichten). Die '
+        'ME/CFS-Verneinung bleibt damit richtig und hat jetzt ein Datum.',
+        # Nachgetragen im Stundenlauf vom 04.12.2026, 13:30 MEZ. Die
+        # Nimacimab-Karte datierte ihre Registerabfrage, ihre
+        # Literaturabfrage aber nicht - auf derselben Karte. Jetzt
+        # beide. EIN neuer Stempel, deshalb ein Eintrag.
+        'Nimacimab in PubMed, Suche nach dem Stoffnamen: GENAU EIN '
+        'Treffer - 42618986 (Talebloo u. a., Expert Opin Investig Drugs '
+        '2026;35(8):555-564, DOI 10.1080/13543784.2026.2713043), eine '
+        'Uebersicht zu peripher begrenzten CB1-Blockern bei Uebergewicht. '
+        'Sie nennt den Stoff im Expert-Opinion-Teil mit dem Satz, der '
+        'Antikoerper habe "only marginal efficacy" gezeigt - also keine '
+        'eigenen Ergebnisse, sondern eine Einordnung fremder Zahlen. '
+        'Gegenprobe auf die FRUEHEREN NAMEN des Antikoerpers, weil eine '
+        'Verneinung an einem einzigen Suchwort haengt: "namacizumab" null '
+        'Treffer, "RYI-018" null Treffer. Register als Gegenprobe '
+        '(Intervention nimacimab): zwei Studien, NCT06577090 '
+        '(ACTIVE_NOT_RECRUITING, 136, Hauptteil-Abschluss 20.11.2026) und '
+        'NCT03900325 (UNKNOWN, 6, Bird Rock Bio) - bei beiden weiter kein '
+        'Ergebnisbericht. Die Verneinung "keine einzige Arbeit, die eigene '
+        'Ergebnisse veroeffentlicht" bleibt damit Wort fuer Wort richtig '
+        'und hat jetzt ein Datum.',
+        # Nachgetragen im Stundenlauf vom 04.12.2026, nachmittags. Der
+        # Stempel dieser Karte stand auf dem 15.11.2026 und ist auf heute
+        # gewandert - deshalb hier ein Eintrag mehr und dort einer weniger.
+        'Doppelhemmer von FAAH und MAGL im Register (Intervention '
+        '"CC-97489 OR BMS-986368 OR irafamdastat"): ZEHN Eintraege, nicht '
+        'drei. Die Karte im Labor zaehlte nur die drei laufenden '
+        'Phase-2-Studien und datierte die erste Gabe an einen Menschen '
+        'damit auf Juni 2025. Phase 2: NCT06782490 (Spastik bei MS, 200, '
+        '61 Orte, RECRUITING, Beginn 05.06.2025), NCT06808984 (Unruhe bei '
+        'Alzheimer, 120, jetzt 81 Orte - am 27.11.2026 waren es 77 -, '
+        'RECRUITING, Beginn 09.06.2025), NCT07704840 (Spastik nach '
+        'Schlaganfall, 42, ein Ort, Sponsor Alberto Esquenazi, RECRUITING, '
+        'Beginn 02.09.2026). BEENDETE Phase 1, fuenf Studien, zusammen 212 '
+        'Gesunde, bei JEDER has_results false: NCT05099822 (Erstanwendung, '
+        'SAD/MAD, 84, Leuven, 13.03.2020 bis 11.07.2022, TERMINATED, '
+        'Register nennt keinen Grund; Pharmakodynamik waren FAAH- UND '
+        'MGLL-Hemmung in Blutzellen plus Anandamid und 2-AG), NCT05065541 '
+        '(PET mit [18F]T-401 und [11C]MK-3168 vor und nach Gabe, 32, '
+        'Leuven, 24.09.2021 bis 29.01.2024, COMPLETED), NCT06170723 '
+        '(Itraconazol, Essen, Magen-pH, 32, Tempe, abgeschlossen '
+        '25.05.2024), NCT06227975 (Aufnahme, Abbau, Ausscheidung mit '
+        '[14C], 8 Maenner, Madison, abgeschlossen 03.04.2024), NCT06411730 '
+        '(MAD an Jungen, Aelteren und Teilnehmenden japanischer Herkunft, '
+        '56, Anaheim, abgeschlossen 28.10.2024). NEU und noch ohne '
+        'Teilnehmende am Ziel: NCT07837115 (relative Bioverfuegbarkeit, '
+        '24, RECRUITING seit 06.10.2026 - dieser Eintrag nennt den '
+        'Freinamen Irafamdastat) und NCT07700329 (Pharmakokinetik an '
+        'Gesunden chinesischer Herkunft, 16, NOT_YET_RECRUITING, Beginn '
+        '05.01.2027). Literatur als Gegenprobe, weil eine Verneinung an '
+        'einem einzigen Suchwort haengt: PubMed liefert zu "BMS-986368" '
+        'null Treffer, zu "CC-97489" null und zu "irafamdastat" null. '
+        '"Veroeffentlicht ist nichts" bleibt damit Wort fuer Wort richtig '
+        'und hat jetzt ein Datum; falsch war nur, seit wann es Menschen '
+        'gibt. Als Gegenprobe mitgeprueft und NICHT geaendert: SSR411298 '
+        'hat in PubMed genau einen Treffer (29403000, Griebel u. a., Sci '
+        'Rep 2018, DOI 10.1038/s41598-018-20895-z) - eine Nagerarbeit, '
+        'also bleibt "keine einzige Arbeit am Menschen" dort richtig.',
+        ('Das Einsatzgebiet der FAAH-Liste gegen die GANZE Wirkstoffklasse '
+         'geprueft (Register, Intervention "PF-04457845 OR JNJ-42165279 OR '
+         'ASP3652 OR V158866 OR SSR411298 OR BIA 10-2474 OR URB597", 33 '
+         'Studien). Neun Krankheiten standen in der Liste, fuenf gepruefte '
+         'fehlten und sind jetzt eingetragen. VIER davon tragen dieses '
+         'Datum, weil sie allein auf dem Register stehen: NCT01748695 '
+         '(V158866, Phase 2a, Wechselverfahren, 25 Menschen mit zentralem '
+         'Nervenschmerz nach Rueckenmarksverletzung, Brigham and Women\'s '
+         'Hospital, COMPLETED 07/2015, has_results false) - in PubMed gibt '
+         'es zu diesem Stoff NUR die erste Gabe an Menschen (26987975, 51 '
+         'gesunde Maenner), die Pruefung selbst ist nie berichtet. '
+         'NCT01092845 (30 Gesunde, COMPLETED) und NCT01002625 (18 Gesunde, '
+         'TERMINATED) - beide mit Schlaflaborwerten als ZIELGROESSE, nicht '
+         'als Nebenbefund, zu beiden keine Arbeit in PubMed. NCT01439919 '
+         '(SSR411298, Phase 2, Zusatzbehandlung bei anhaltendem '
+         'Krebsschmerz, Sanofi, TERMINATED nach FUENF Teilnehmenden '
+         '02/2012, kein Grund genannt) - deckt sich mit dem Befund von '
+         'heute weiter oben, dass SSR411298 in PubMed genau einen Treffer '
+         'hat, und der ist eine Nagerarbeit. NCT02134080 (Yale, Phase 1, '
+         'Tourette, TERMINATED nach fuenf) stand im Fliesstext der Seite '
+         'schon richtig, fehlte aber in der Liste. Die fuenfte Krankheit '
+         'traegt KEIN Registerdatum, weil sie veroeffentlicht ist: '
+         '33070154.', 4),
+        # Zaehlt 0 Stempel: Diese Fundstelle steht auf einer
+        # Veroeffentlichung, nicht auf einer Registerabfrage, und traegt
+        # darum kein "abgefragt am" - eine Arbeit mit DOI altert anders als
+        # ein Registereintrag, der sich jede Woche aendern kann.
+        ('Soziale Angststoerung unter einem FAAH-Hemmer (PubMed 33070154, '
+         'Schmidt u. a., Neuropsychopharmacology 2021, DOI '
+         '10.1038/s41386-020-00888-1, NCT02432703): 149 Teilnehmende, '
+         'zwoelf Wochen, doppelblind, placebokontrolliert. HAUPTZIELWERT '
+         'VERFEHLT - Liebowitz-Skala -29,4 gegen -22,4 Punkte, '
+         'zahlenmaessig besser, nicht bedeutsam. Zwei Nebenzielwerte '
+         'bedeutsam: mindestens 30 Prozent Besserung 42,4 gegen 23,6 '
+         'Prozent (p = 0,04), deutlich oder sehr deutlich gebessert 44,1 '
+         'gegen 23,6 Prozent (p = 0,02). Die Autoren vermuten selbst, die '
+         'gewaehlte Dosisstufe habe das Enzym nicht vollstaendig gehemmt. '
+         'Diese Lage ist der Eintrag wert, weil aus genau ihr '
+         'Erfolgsmeldungen gemacht werden - und weil das Weglassen der '
+         'Nebenzielwerte derselbe Fehler in die andere Richtung waere. '
+         'Eine Folgestudie, die es entschieden haette, gibt es nicht.', 0),
+        # Zaehlt 0 Stempel: eine Pruefung, die NICHTS geaendert hat. Sie
+        # gehoert trotzdem hierher - sonst steht im Protokoll nur, was
+        # gefunden wurde, und nie, wo nachgesehen und nichts gefunden
+        # wurde. Das ist derselbe Unterschied, um den sich die ganze Seite
+        # dreht: nie geprueft ist nicht dasselbe wie geprueft und leer.
+        ('Das Einsatzgebiet der MAGL-Liste gegen die ganze Wirkstoffklasse '
+         'geprueft (Register, Intervention "ABX-1431 OR Lu AG06466 OR '
+         'PF-06818883 OR ABD-1970 OR monoacylglycerol lipase inhibitor OR '
+         'MAGL", 24 Studien): Es fehlt KEINE Krankheit. Die zehn Eintraege '
+         'decken alle Pruefungen am Menschen zu reinen MAGL-Hemmern ab. '
+         'Einzeln abgeglichen: NCT03058562 und NCT03625453 (Tourette), '
+         'NCT03447756 (peripherer Nervenschmerz), NCT03138421 (zentraler '
+         'Schmerz), NCT04990219 (Spastik bei MS), NCT04974359 '
+         '(Fibromyalgie), NCT04597450 (PTBS), NCT05081518 (fokale '
+         'Epilepsie), NCT02875678 (funktionelle Dyspepsie), NCT02929264 '
+         '(Schmerzempfindlichkeit bei Gesunden), NCT07282574 (RO7268489, '
+         'fortschreitende MS). Die restlichen sind reine Phase-1-Arbeiten '
+         'an Gesunden ohne Krankheitsbezug (NCT05201092, NCT05219838, '
+         'NCT05177029, NCT05028673, NCT04419636, NCT04405323, NCT04713254, '
+         'NCT03020784) oder gehoeren zum Doppelhemmer BMS-986368 '
+         '(NCT07704840 Spastik nach Schlaganfall, NCT06782490 Spastik bei '
+         'MS, NCT06808984 Unruhe bei Alzheimer, NCT07700329, NCT05065541) '
+         '- der hemmt BEIDE Enzyme und hat auf dieser Seite seine eigene '
+         'Karte; in die MAGL-Liste gehoert er nicht, weil er sonst eine '
+         'reine MAGL-Hemmung behaupten wuerde, die dort nicht geprueft '
+         'wurde. Was die Pruefung STATT einer Krankheit gebracht hat: Die '
+         'PTBS-Studie NCT04597450 enthielt ein Schlaflabor und ist '
+         'unberichtet - zusammen mit den zwei heute eingetragenen '
+         'FAAH-Schlafpruefungen sind das drei Schlafmessungen am Menschen '
+         'ueber beide Enzyme, keine davon berichtet. Dass zu NCT04597450 '
+         'nichts vorliegt, ist einzeln geprueft: PubMed zu "Lu AG06466 OR '
+         'ABX-1431 OR lunistrelvir" liefert 16 Treffer, keiner ein Bericht '
+         'dieser Studie; der Wirkstoff heisst inzwischen elcubragistat und '
+         'hat unter diesem Namen eine Nagerarbeit (40494414, Heins u. a., '
+         'Neurochem Int 2025, DOI 10.1016/j.neuint.2025.106006).', 0),
+        ('Das Einsatzgebiet der CB2-Liste gegen die ganze Wirkstoffklasse '
+         'geprueft (Register, Intervention "lenabasum OR anabasum OR '
+         'JBT-101 OR olorinab OR APD371 OR S-777469 OR GW842166X OR '
+         'KHK6188 OR LY2828360 OR cannabinor OR CB2 agonist", 20 Studien). '
+         'Die laengste Liste der Seite hatte ZWEI Luecken. (1) ALZHEIMER: '
+         'NTRX-07, Forschungsname MDA7, kam auf der ganzen Seite NULLMAL '
+         'vor - dabei sind zwei Pruefungen am Menschen abgeschlossen, '
+         'NCT06194552 (Phase 1, 32, 05/2023) und NCT07058688 (Phase 2, 48, '
+         'sechs Orte, abgeschlossen am 15.02.2026). Berichtet ist nichts: '
+         'has_results false, und PubMed liefert zum klinischen Namen '
+         '"NTRX-07" GENAU EINEN Treffer, einen Leitartikel, der den Stoff '
+         'in einer Aufzaehlung nennt (37874082, Fillit u. a., J Prev '
+         'Alzheimers Dis 2023, DOI 10.14283/jpad.2023.102) - deshalb steht '
+         'er im Protokoll und nicht als Quelle auf der Seite, denn eine '
+         'Aufzaehlung ist kein Befund. Unter MDA7 gibt es Tierarbeiten '
+         '(24361916) und einen Rezeptorvergleich, der MDA7 ein ANDERES '
+         'Profil als den uebrigen CB2-Stoffen gibt (40430094) - darum sagt '
+         'das Scheitern der anderen ueber ihn nichts. (2) KNIEARTHROSE: '
+         'LY2828360, NCT01319929, Phase 2, 39 Menschen, Eli Lilly, '
+         'COMPLETED 09/2011, has_results false, kein Bericht in PubMed - '
+         'und doch weiss das Feld das Ergebnis, aus Nebensaetzen in '
+         'Tierarbeiten ANDERER Autoren: 29192123 ("lacked both toxicity '
+         'and efficacy in a clinical trial for osteoarthritis") und '
+         '41934268 ("failed in a clinical trial for osteoarthritis pain"). '
+         'Das ist ein Zustand, den diese Liste bisher nicht hatte: '
+         'geprueft, nie berichtet, Ergebnis trotzdem im Umlauf. Die Zeile '
+         'behauptet darum NICHT, das Ergebnis zu kennen, sondern dass '
+         'andere es zu kennen angeben. Abgeglichen und schon vorhanden: '
+         'NCT03813160 und NCT02466243 (Dermatomyositis), NCT03398837 und '
+         'NCT02465437 (systemische Sklerose), NCT03093402 (Lupus), '
+         'NCT02465450 und NCT03451045 (Mukoviszidose), NCT03155945 '
+         '(Morbus Crohn), NCT04043455 und NCT04655599 (Reizdarm), '
+         'NCT00703573 und NCT00697710 (Neurodermitis), NCT01544296 '
+         '(Guertelrose), NCT00444769 (Schmerz nach Weisheitszahn-OP). '
+         'Ohne Krankheitsbezug und darum nicht in der Liste: NCT00511524 '
+         '(PET an sechs Gesunden) sowie NCT00554762 und NCT00536497 (beide '
+         'WITHDRAWN, null Teilnehmende).', 2),
+        'Arterienverkalkung und Cannabinoide im Register '
+        '(ClinicalTrials.gov, Condition "atherosclerosis", Intervention '
+        'cannabinoid/cannabidiol/dronabinol/THC/cannabis): EIN Eintrag, und '
+        'der ist keine Behandlungsstudie - NCT05581368, Beobachtungsstudie, '
+        '100 Teilnehmende, Dauerkonsum von Cannabis als Exposition, '
+        'rekrutiert seit 12/2023 am London Health Sciences Centre. Eine '
+        'Pruefung eines CB2-Wirkstoffs gegen die Verkalkung steht dort '
+        'nicht. Dazu die zitierte Arbeit nachgelesen: 15815632 (Steffens '
+        'u. a., Nature 2005, DOI 10.1038/nature03389) ist eine Mausarbeit '
+        'am ApoE-Knockout-Modell; am Menschen wurde darin nur der '
+        'CB2-Rezeptor im Gewebe atherosklerotischer Plaques nachgewiesen, '
+        'und die Hemmung der Makrophagen-Wanderung in der Kulturschale. '
+        'Keine Gabe an Menschen. CB2_USE.athero steht damit auf "nie '
+        'geprueft" - nicht auf "gescheitert".',
+        'CB2 und rheumatoide Arthritis, zwei Abfragen unter EINEM Stempel. '
+        'Register (ClinicalTrials.gov, Wirkstoffsuche nach den selektiven '
+        'CB2-Wirkstoffen lenabasum/JBT-101, ajulemic acid, GW842166, '
+        'S-777469, HU-308, olorinab/APD371): 18 Studien, und keine einzige '
+        'zur rheumatoiden Arthritis - Dermatomyositis (NCT02466243, '
+        'NCT03813160), systemische Sklerose (NCT02465437, NCT03398837), '
+        'Mukoviszidose (NCT02465450, NCT03451045), Lupus (NCT03093402), '
+        'Kniearthrose (NCT00447486, NCT00479427), Zahnschmerz '
+        '(NCT00444769), Neurodermitis (NCT00703573, NCT00697710), Morbus '
+        'Crohn (NCT03155945), Reizdarm (NCT04043455, NCT04655599) und '
+        'Gesunde (NCT00511524, NCT00554762, NCT00536497). Zweite Abfrage, '
+        'Krankheit statt Stoff (rheumatoide Arthritis x Cannabinoide): '
+        'sechs Eintraege, davon fuenf zur Sache - Cannabis NCT04269993 '
+        '(abgebrochen nach 3 Teilnehmenden), Cannabichromen NCT07087938 '
+        '(zurueckgezogen), IHL-675A/CBD NCT05942911 (abgebrochen), CBG '
+        'NCT06513507 (Stand unbekannt), CBD NCT04911127 (abgeschlossen, '
+        'Phase 1, 67 Teilnehmende). Alles Pflanzenstoffe, kein selektiver '
+        'CB2-Wirkstoff. PubMed dazu ("CB2 receptor agonist rheumatoid '
+        'arthritis"): 7 Treffer, kein einziger eine Gabe an Menschen - '
+        'Uebersichten (25791728, 30920973, 34050525), Zellarbeiten an '
+        'Synovialzellen von Erkrankten (24440992, 31139184), Mausmodelle '
+        '(25601571, 34042520) und eine Genvariantenstudie (30032418). '
+        '30920973 (Lowin u. a., Curr Opin Rheumatol 2019, DOI '
+        '10.1097/BOR.0000000000000590) sagt es selbst: "systematic studies '
+        'regarding efficacy in RA are lacking" - und SCHLAEGT eine '
+        'Pruefung am Menschen erst vor. Die Verneinung der Zelle war also '
+        # Nachgetragen im Stundenlauf vom 04.12.2026, abends. Die
+        # ME/CFS-Nachschau weiter oben unter diesem Datum galt der
+        # Post-COVID-Bilanz. Hier sind es ZWEI eigene Abfragen fuer die
+        # Karte f-mecfs, und deshalb zwei eigene Eintraege: eine
+        # schlagwortbeschraenkte Literaturabfrage und eine Registerabfrage
+        # in zwei Suchweiten.
+        'ME/CFS, Literatur fuer die Karte f-mecfs. Freitext "(chronic fatigue syndrome OR myalgic encephalomyelitis) AND '
+        '(endocannabinoid OR anandamide OR cannabinoid receptor OR FAAH)": SECHS '
+        'Treffer. Schlagwortbeschraenkt ("Fatigue Syndrome, Chronic"[MeSH] x '
+        'Endocannabinoids/Receptors, Cannabinoid/Cannabinoids/Fatty Acid Amide '
+        'Hydrolases[MeSH]): ZWEI - 24977967 (Smith & Wagner, Neuro Endocrinol '
+        'Lett 2014, Mangel-These, ohne eigene Messung) und 33361830 (Kosiakova '
+        'u. a., Probl Radiac Med Radiobiol 2020, DOI 10.33145/2304-8336-2020-'
+        '25-75-89, Strahlenschaeden nach Tschernobyl, traegt das Schlagwort, '
+        'untersucht ME/CFS aber nicht). Die vier uebrigen treffen nur ueber das '
+        'Wort Fatigue im Text: 27296699 (Fibromyalgie-Uebersicht), 39241906 '
+        '(Maus, Golfkriegssyndrom), 34847610 (Tourette, MAGL-Hemmer, Muedigkeit '
+        'als Nebenwirkung) und 42299011 (Uebersicht 2026 zu Bildschirmmuedigkeit). '
+        'Die Karte sagte "ergibt keinen Treffer" und "drei Arbeiten" - beides '
+        'falsch. KEINE der sechs misst etwas an Menschen mit ME/CFS, die '
+        'Verneinung selbst bleibt also richtig',
+        'ME/CFS im Studienregister, fuer die Karte f-mecfs, in ZWEI Suchweiten. '
+        'Weit (Krankheitsbezeichnungen ohne Anfuehrungszeichen, also mit '
+        'Synonymausweitung, x Cannabinoid/Cannabidiol/Cannabis/PEA/OEA/'
+        'Anandamid/Nabilon/Dronabinol): ZWEI Eintraege - NCT05311852 (PEA mit '
+        'Luteolin bei Long COVID, randomisiert, 34 Teilnehmende, abgeschlossen) '
+        'und NCT01700725 (Nasenspuelung beim Golfkriegssyndrom, klarer '
+        'Fehltreffer). Streng (Diagnose in Anfuehrungszeichen): NULL. Die Karte '
+        'sagte, es sei nichts eingetragen - als Suchergebnis falsch. Keiner der '
+        'beiden Eintraege misst etwas an Menschen mit ME/CFS',
+        'richtig; falsch war ihre Markierung im Trichter.',
+        ('Das Einsatzgebiet der CB1-Liste gegen die ganze Blocker-Klasse '
+         'geprueft (Register, Intervention "rimonabant OR taranabant OR '
+         'otenabant OR ibipinabant OR surinabant OR drinabant OR AM4113 OR '
+         'nimacimab OR monlunabant OR INV-202 OR CRB-913 OR GFB-024", 72 '
+         'Studien). Der Fund ist mehr als ein fehlender Listeneintrag: '
+         'NCT00439634, Phase 2, 24 Wochen, 873 TEILNEHMENDE, AVE1625 '
+         'zusaetzlich zu Olanzapin, Risperidon/Paliperidon, Quetiapin oder '
+         'Aripiprazol, Zielgroesse die kognitive Stoerung bei '
+         'Schizophrenie, Sanofi, TERMINATED 09/2009, has_results false, '
+         'keine Arbeit in PubMed. Das ist die GROESSTE Pruefung dieses '
+         'Wirkstoffs am Menschen, und die Registernummer kam auf der Seite '
+         'nullmal vor. Damit waren zwei Bilanzsaetze der Seite zu eng '
+         '("Still geblieben ist diese Studie, nicht der Stoff" bzw. '
+         '"...also diese Alzheimer-Studie"): Es sind zwei stille Studien '
+         'dieses Stoffes. Dazu laut PubMed ("(surinabant OR AVE1625) AND '
+         'schizophrenia"): GENAU EIN Treffer, und er ist von der '
+         'Herstellerfirma selbst und im Tier - 21181124 (Black u. a., '
+         'Psychopharmacology 2011, DOI 10.1007/s00213-010-2124-0, '
+         'Autorenadresse Sanofi-Aventis), Gedaechtnis gebessert, Wirkung '
+         'der Antipsychotika unbeeintraechtigt, deren Starre und '
+         'Gewichtszunahme vermindert, gegen Positivsymptome unwirksam, '
+         'Schluss: koenne bei der kognitiven Stoerung der Schizophrenie '
+         'nuetzlich sein. Die Pruefung dieser Vermutung an 873 Menschen '
+         'ist unberichtet. AUSDRUECKLICH NICHT GEAENDERT: die Summe 3036 '
+         'und die vier Studien im Abschnitt "Ein ganzes Programm" - jene '
+         'Zaehlung gilt den RIMONABANT-Einsatzgebieten, AVE1625 ist ein '
+         'anderer Stoff, und eine groessere Zahl waere hier leichter zu '
+         'haben als eine richtige. Bewacht war das schon: Regel 6 rechnet '
+         'die Summe aus den vier <dt>-Zahlen NACH und besteht auf genau '
+         'vier davon - eine aufgeblaehte Summe waere also sofort rot '
+         'geworden. Ich habe das zuerst bestritten, weil ich nach der '
+         'Zeichenreihe "3036" in den Tests gesucht habe und keine fand; '
+         'die Regel enthaelt die Zahl aber nicht, sie rechnet sie. Neu '
+         'dazugekommen ist nur die VERSAGT-Zeile zum zu engen Bilanzsatz.', 2),
+    ],
     '29.11.2026': [
         'Die vier gescheiterten Lenabasum-Pruefungen der CB2-Liste im '
         'Register nachgezaehlt: NCT03398837 (systemische Sklerose, Phase 3, '
@@ -223,6 +744,131 @@ NACHGESEHEN = {
         'genannten ergeben 988. PubMed zur Lupus-Studie: weiter kein '
         'Aufsatz (lenabasum lupus: 4 Treffer, davon zwei Uebersichten von '
         'Burstein, eine Zellarbeit, keine Ergebnisarbeit)',
+        # EINE Registerabfrage, an vier Stellen zitiert - deshalb als Tupel
+        # mit Anzahl 4 gebucht und nicht als vier Eintraege.
+        ('CB1-Blocker im Register (Intervention rimonabant OR taranabant OR '
+         'surinabant OR otenabant OR ibipinabant): 62 Studien. Daraus die sechs '
+         'Krankheiten, die der Liste fehlten - Rauchstopp (ueber 8500 Menschen in '
+         'sechs Studien), Typ-2-Diabetes (mindestens neun Studien, viele mit '
+         'Abbruchdatum Anfang 2009), Alkohol (260, gescheitert), und die drei '
+         'spanischen Wiederbelebungen ohne jedes Ergebnis: Querschnittlaehmung '
+         '(NCT05398913 abgeschlossen mit 8, NCT07843108 laufend mit 8, NCT05622994 '
+         'mit 80 unbekannt), Schlaganfall (NCT07941479 und NCT07913763, je 80, '
+         'Beginn 30.11.2026) und Post-COVID (NCT07930637, 80, Beginn 06.11.2026)', 4),
+        'Antioxidans-Anspruch von CBD, und zwar der VERGLEICH mit Vitamin C '
+        'und E: PubMed "cannabidiol AND (ascorbic acid OR tocopherol) AND '
+        'antioxidant AND humans[MeSH Terms]" - 9 Treffer, und keiner misst die '
+        'drei Stoffe am MENSCHEN gegeneinander: Hautzellen in Kultur '
+        '(39647320), Neuroblastom-, Darmkrebs- und Parkinson-Zellmodelle '
+        '(36835247, 32752303, 22236282), Brustkrebs in Zelle und Maus '
+        '(20859676), Haltbarkeit von Hanfsamenoel (32601363), Stabilitaet in '
+        'Blutproben (28570781), zwei COVID-Uebersichten (34332377, 35773886). '
+        'Die Verneinung bleibt also stehen - aber nur fuer den Vergleich. Und '
+        'die Gegenprobe zur alten Fassung: 39025264 (nanoverkapselte '
+        'CBD-Creme, randomisiert, oxidativer DNA-Schaden an der Haut) wird von '
+        'der Abfrage, die auf der Seite steht ("cannabidiol AND oxidative '
+        'stress AND Randomized Controlled Trial[Publication Type]", 2 Treffer) '
+        'gar nicht gefunden - sie ist unter DNA Damage verschlagwortet, nicht '
+        'unter Oxidative Stress. Die Abfrage war nicht falsch, nur zu eng',
+        'CBN und Schlaf in PubMed ("cannabinol sleep randomized trial"): 13 '
+        'Treffer. Randomisiert am MENSCHEN sind drei - 41698831 (Schlaflabor, '
+        'eine Nacht je Variante, Hauptzielwert verfehlt; stand schon auf der '
+        'Seite), 37162192 (1793 Erwachsene, vier Wochen, sechs Zubereitungen '
+        'ohne Placeboarm: keine Zubereitung mit CBN besser als CBD allein) und '
+        '39980821 (20 Erwachsene, Mischpraeparat aus THC, CBN, CBD und '
+        'Terpenen gegen Placebo, besser - aber vier Stoffe zugleich). '
+        '43030286 (Nutrients 2026) zaehlt dieselben drei. Der Satz "erst in '
+        'einer kleinen Studie" war damit falsch; "belegt ist die '
+        'Schlafwirkung nicht" bleibt richtig - nur heisst der Zustand jetzt '
+        'geprueft und ohne gezeigten Nutzen. Zur HAUT bleibt es dabei: '
+        '"cannabinol epidermolysis bullosa" ergibt null Treffer, NCT04908215 '
+        'ist weiter unberichtet',
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 07:30 MEZ: Die beiden
+        # spanischen Studien selbst nachgesehen, weil ihr Zustandswort im
+        # Trichter geaendert wurde. Zwei neue Stempel, deshalb Anzahl 2.
+        ('Die beiden spanischen Rimonabant-Pruefungen, deren Zustand im '
+         'CB1-Trichter von "beginnt gerade" auf "laeuft an" geaendert wurde, '
+         'einzeln nachgesehen: NCT07913763 (RIMOSTROKE-1, chronischer '
+         'Schlaganfall, Phase 2, 80 geplant, Sinfatin S.L., sechs Zentren in '
+         'Spanien, Hauptzielwert Sechs-Minuten-Gehtest) steht auf '
+         'NOT_YET_RECRUITING, eingetragener Beginn 30.11.2026. NCT07930637 '
+         '(RIMOCOVID-1, Denkleistung bei Post-COVID, Phase 2, 80 geplant, vier '
+         'Zentren, Hauptzielwert Symbol Digit Modalities Test) steht ebenfalls '
+         'auf NOT_YET_RECRUITING, eingetragener Beginn 06.11.2026. Bei beiden '
+         'has_results = false. Keine der beiden ist gescheitert, keine hat ein '
+         'Ergebnis - das Kreuz im Trichter war also an beiden Stellen falsch', 2),
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 10:30 MEZ: Die
+        # Literaturabfrage zum zweiten CB1-Blocker der Alzheimer-Studie.
+        # EINE Abfrage, an zwei Stellen zitiert (Quellenkarte b-quellen und
+        # Labor, CB1_RUN block|alz) - deshalb als Tupel mit 2 gebucht.
+        ('AVE1625 alias Surinabant in PubMed ("surinabant OR AVE1625"): 21 '
+         'Treffer, darunter ZWEI randomisierte Arbeiten AM MENSCHEN - '
+         '22219220 (Tonstad & Aubin, J Psychopharmacol 2012, 810 Rauchende, '
+         'drei Dosisstufen gegen Placebo, Abstinenz unter Placebo numerisch '
+         'am besten; stand seit dem 06.11.2026 in der Quellenliste DIESER '
+         'Seite) und 23278647 (Klumpers u. a., Br J Clin Pharmacol 2013, 30 '
+         'gesunde Maenner, doppelblind mit Seitenwechsel, drei Mengen '
+         'Surinabant gegen Placebo und danach inhaliertes THC: die beiden '
+         'hoeheren Mengen hoben alle THC-Wirkungen zu 68 bis 91 Prozent auf, '
+         'die niedrigste nicht). Die Identitaet des Stoffes ueber '
+         'ClinicalTrials.gov geprueft: NCT00380302 nennt als Intervention '
+         'AVE1625, Sponsor Sanofi, 162 Teilnehmende, Phase 1/2, '
+         'abgeschlossen 07/2007, has_results = false. Zur ALZHEIMER-Studie '
+         'selbst ist also weiter nichts erschienen - aber "nur Arbeiten an '
+         'Tieren und an Zellen" war falsch, und zwar gegen die eigene '
+         'Quellenliste', 2),
+        # Nachgetragen im Stundenlauf vom 29.11.2026, 11:30 MEZ: die
+        # Literaturabfrage zum MAGL-Hemmer des Wirkstoff-Labors. EIN Stempel
+        # im Text, deshalb ein Eintrag.
+        'Lu AG06466 alias ABX-1431 in PubMed ("ABX-1431 OR Lu AG06466"): 16 '
+        'Treffer, darunter ZWEI randomisierte Arbeiten AM MENSCHEN - 34847610 '
+        '(Mueller-Vahl u. a., Pharmacopsychiatry 2022, Phase 1b, 20 Erwachsene '
+        'mit Tourette-Syndrom, Ueberkreuzversuch, Einzeldosis gegen Placebo: '
+        'zwei von drei Tic-Skalen, darunter der Total Tic Score der YGTSS, und '
+        'der Vorgefuehls-Drang signifikant gesenkt; Stoff "generally '
+        'well-tolerated") und 34117788 (dieselbe Gruppe, Mov Disord 2021, 49 '
+        'Erwachsene, zwoelf Wochen, acht Zentren: Unterschied in Woche 8 von '
+        '3,0 Punkten zugunsten von Placebo, p = 0,043, kein Hinweis auf eine '
+        'tic-unterdrueckende Wirkung; Stoff "generally safe"). Alles Weitere '
+        'ist vorklinisch oder fremd: die beiden Entdeckungsarbeiten (30067909, '
+        '30354159), Tier- und Zellarbeiten (37253145, 39400809, 36550099, '
+        '34822817, 40494414), Chemie, Rechenmodelle und Uebersichten '
+        '(36283077, 32322464, 35072346, 38413493, 42693315, 37561169) und eine '
+        'Tourette-Uebersicht (34708399). Die Laborzeile sagte "eine einzige '
+        'Pruefung am Menschen, und die fiel zugunsten von Placebo aus" - es '
+        'sind zwei, die kleinere fiel positiv aus, und BEIDE standen schon in '
+        'MAGL_USE.tourette. Der Satz widersprach also nicht der Literatur, '
+        'sondern der eigenen Liste zwei Absaetze weiter unten',
+    ],
+    '05.12.2026': [
+        ('Die Lancet-Psychiatry-Uebersicht ueber alle 54 randomisierten '
+         'Studien (41856154, Wilson u. a., DOI '
+         '10.1016/S2215-0366(26)00015-5) im Original nachgelesen, weil die '
+         'Bilanz-Karte ihren Satz "nicht gewirkt bei Angst, PTBS, '
+         'Psychosen und Magersucht" ohne Stichtag fuehrte. Die Suche lief '
+         'vom 01.01.1980 bis zum 13.05.2025, und eingeschlossen wurden nur '
+         'Arbeiten, in denen das Cannabinoid die HAUPTbehandlung der '
+         'Erkrankung war - daraus folgt auch das "zur Depression gar keine '
+         'randomisierte Studie". Die Magersucht-Pilotstudie, die die Seite '
+         'an anderer Stelle schon fuehrt (41906184, Sahota u. a., Int J '
+         'Eat Disord, DOI 10.1002/eat.70034), erschien elektronisch am '
+         '29.03.2026 - zehn Monate NACH dem Stichtag, die Uebersicht '
+         'konnte sie nicht kennen. Beide Saetze stimmten also, aber sie '
+         'standen in verschiedenen Reitern ohne das Datum, das sie '
+         'versoehnt. Stichtag jetzt an beiden Stellen. NICHT umgedreht: 32 '
+         'Teilnehmerinnen, drei Wochen, Hauptziel Vertraeglichkeit - das '
+         'widerlegt keine Meta-Analyse, und die Selbsteinschaetzung der '
+         'Autoren ("zu klein und zu kurz") bleibt die Einordnung.', 0),
+        ('Gegenprobe, ob die Depressions-Verneinung inzwischen veraltet '
+         'ist: PubMed nach randomisierten Studien zu Cannabidiol, THC, '
+         'Nabilon oder Dronabinol und Depression ab 2025, nach '
+         'Erscheinungsdatum sortiert - 54 Treffer, die drei neuesten '
+         'einzeln geprueft (41864773 koerperliche Aktivitaet und Affekt '
+         'bei Angst, 41906184 Magersucht, 42142029 Fibromyalgie). In '
+         'keiner ist die Depression die behandelte Erkrankung; sie ist '
+         'ueberall Nebenmessgroesse. Die Verneinung der Seite haelt also, '
+         'und sie ist richtig gebaut: Sie steht als Befund der Uebersicht '
+         'da, nicht als eigene Behauptung der Seite.', 0),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -237,6 +883,20 @@ def _soll(liste):
 # Gross-/Kleinschreibung: Ein Stempel am Satzanfang ("(Abgefragt am
 # 28.11.2026.)") ist derselbe Stempel wie einer mitten im Satz. Ohne
 # IGNORECASE zaehlte diese Regel ihn nicht und meldete "0 im Text".
+# --- Doppelte Datumsschluessel: lautlos toedlich ---------------------------
+# Am 29.11.2026 habe ich einen Schluessel '29.11.2026' angelegt, den ein
+# Stundenlauf eine Stunde vorher schon angelegt hatte. Python behaelt beim
+# Parsen eines Woerterbuchs den LETZTEN Eintrag und verwirft den frueheren
+# ohne ein Wort. Vier verbuchte Fundstellen waren damit weg, und die Regel
+# meldete einen Fehler, den es nicht gab - waehrend sie den echten Fehler
+# (den verlorenen Nachweis) nicht sehen konnte.
+_quelle = io.open(__file__, encoding='utf-8').read()
+for _tag in set(re.findall(r"\n    '(\d{1,2}\.\d{1,2}\.20\d\d)': \[", _quelle)):
+    _n = len(re.findall(r"\n    '%s': \[" % re.escape(_tag), _quelle))
+    if _n > 1:
+        pr.append('NACHGESEHEN hat den Schlüssel %s %dx – Python behält nur '
+                  'den letzten, alle früheren Nachweise sind verloren' % (_tag, _n))
+
 gefunden = sorted(set(re.findall(r'abgefragt am (\d{1,2}\.\d{1,2}\.20\d\d)',
                                  I, re.I)))
 for tag in gefunden:
@@ -322,6 +982,170 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die Karte k-tumor ("Tumorwachstum", Reiter Krebs) nannte
+    # am Menschen nur die Pilotstudie von 2006 (16804518, neun Patienten,
+    # THC in den Tumor, Phase 1) und schloss daraus, es liege KEINE
+    # kontrollierte Studie vor, die beim Menschen eine Verkleinerung von
+    # Tumoren oder ein laengeres Ueberleben zeige. Die Studie gibt es, und
+    # diese Seite fuehrt sie an drei anderen Stellen: 33623076, Twelves
+    # u. a., Br J Cancer 2021 (DOI 10.1038/s41416-021-01259-3), Phase 1b,
+    # zweiter Teil ausgelost, doppelblind, placebokontrolliert, 12 unter
+    # Nabiximols und 9 unter Scheinpraeparat bei wiederkehrendem
+    # Glioblastom. Nach sechs Monaten in beiden Gruppen 33 % ohne
+    # Fortschreiten; nach einem Jahr 83 % gegen 44 % am Leben (p = 0,042),
+    # bei zwei sehr fruehen Todesfaellen im Placebo-Arm, Vertraeglichkeit
+    # als Hauptziel und drei Autoren bei GW Research. Genannt war sie im
+    # Mythen-Check, auf der JNK-Karte und in der Quellenliste - nur die
+    # Karte, die daraus Bilanz zieht, kannte sie nicht. Keine Verneinung
+    # ueber die Welt, sondern eine gegen die eigene Quellenliste.
+    # Der zweite verbotene Satz ist der Schlusssatz derselben Karte: Er
+    # zaehlte auf, worauf sich "Cannabisoel heilt Krebs" stuetzt, und
+    # liess dieselbe Studie aus - eine Korrektur, die nur den Bilanzsatz
+    # trifft und diese Aufzaehlung stehen laesst, waere halb.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # referiert denselben Fehler ohne diesen Vorspann ("schloss, es liege
+    # ..."), schlaegt also nicht auf sich selbst an; beides ist durch
+    # Sabotage nachgeprueft - einmal mit wieder eingebauter alter Fassung,
+    # einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, es liege keine kontrollierte Studie vor',
+     u'k-tumor / Bilanz zum Tumorwachstum', 900, 900,
+     [u'keine kontrollierte Studie vor</b>, die zeigt',
+      u'Zellkulturen, M\u00e4use und eine Vertr\u00e4glichkeitsstudie an neun '
+      u'Menschen']),
+    # 05.12.2026: Die beta-Caryophyllen-Karte im Abschnitt "Ergaenzungsmittel
+    # im Check" (Reiter Medizin) sagte, wie viel davon im Koerper ankommt und
+    # ob daraus eine Wirkung auf Beschwerden folgt, sei "eine andere Frage -
+    # dazu fehlen Studien an Patienten". Der erste Teil stimmt, der zweite
+    # nicht: Es gibt eine Pruefung an Erkrankten - 31650795, randomisiert,
+    # doppelblind, placebokontrolliert, 66 Menschen mit
+    # Helicobacter-pylori-Infektion, acht Wochen, Hauptmasse verfehlt,
+    # Uebelkeit und Oberbauchschmerz gebessert, Interleukin-1beta gesunken
+    # (DOI 10.4166/kjg.2019.74.4.199). Dieselbe Seite fuehrt diese Pruefung
+    # auf der bcp-Stoffkarte an VIER Stellen, und am 04.12.2026 ist die
+    # gleichlautende Verneinung dort gefallen. Diese fuenfte Stelle hat die
+    # Korrektur nicht erreicht - obwohl die Karte im Satz darunter selbst auf
+    # das Stoff-Modell verweist. Keine Verneinung ueber die Welt, sondern eine
+    # gegen die eigene Quellenliste.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # zitiert den alten Wortlaut gross geschrieben ("Dazu fehlen ...") und
+    # referiert ihn sonst im Konjunktiv ("fehlten"), schlaegt also nicht auf
+    # sich selbst an; beides ist durch Sabotage nachgeprueft - einmal mit
+    # wieder eingebauter alter Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, dazu fehlten Studien an Patienten',
+     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 900,
+     [u'ist eine andere Frage \u2013 dazu fehlen Studien an Patienten',
+      u'dazu fehlen Studien an Patienten']),
+    # 04.12.2026: Der Bilanzsatz der Karte r-allo ("Der Platz neben dem
+    # Schalter") sagte, "der eine Anlauf als Arzneimittel" habe in Phase 2b
+    # seinen Hauptzielwert verfehlt, "eine Phase 3 hat es nie gegeben".
+    # Fuer AEF0117 stimmt das; fuer das allosterische Prinzip, von dem der
+    # Satz spricht, nicht. Zwei Absaetze weiter oben nennt dieselbe Karte
+    # ZYN002 als Arzneimittel-Anlauf des daempfenden Wegs, und das ist beim
+    # Fragilen-X-Syndrom in Phase 3 gepruefte Ware: 212 Kinder und
+    # Jugendliche, Hauptendpunkt in der Gesamtgruppe verfehlt [[36434514]].
+    # Das Wirkstoff-Labor fuehrt dazu zwei gescheiterte Phase-3-Studien, der
+    # CBD-Reiter nennt sie ebenfalls. Keine Verneinung ueber die Welt,
+    # sondern eine gegen die eigenen Daten - und damit genau der Fehlertyp,
+    # den diese Seite am haeufigsten bei sich findet.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # beschreibt denselben Fehler im Konjunktiv ("habe ... nie gegeben") und
+    # ohne diesen Vorspann, schlaegt also nicht auf sich selbst an.
+    (u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u201c',
+     'r-allo / Bilanz des allosterischen Prinzips', 900, 1600,
+     [u'Der eine Anlauf als Arzneimittel verfehlte in',
+      u'eine Phase 3 hat es nie gegeben']),
+    # 04.12.2026: CB2_USE.leber sagte als Einschraenkungstext nur 'Reine
+    # Tierdaten. Fuer eine Phase 2 braeuchte es erst Sicherheitsdaten am
+    # Menschen fuer diese Indikation.' - und stand damit unter einem Kreuz
+    # auf Phase 1, der Markierung fuer "am Menschen gescheitert". Der Satz
+    # sagt die Verneinung, aber nicht in den Worten, die der Trichter liest;
+    # genau daran lag der Fehler, und genau diese Formulierung bleibt
+    # deshalb verboten. Nachgesehen am 04.12.2026: 18 Registerstudien zu den
+    # selektiven CB2-Wirkstoffen, keine zu einer Lebererkrankung; null
+    # Eintraege fuer Leberversagen x Cannabinoide; in PubMed am Menschen nur
+    # synthetische Cannabinoide als URSACHE eines Organversagens.
+    # ANKER ist die Offenlegungszeile der Zelle. Sie steht nur dort - das
+    # Protokoll oben beschreibt denselben Fehler bewusst in anderen Worten
+    # ("ein Haekchen auf der Vorklinik"), damit es nicht auf sich selbst
+    # anschlaegt.
+    ('Bis zum 04.12.2026 trug die Vorklinik hier ein H\u00e4kchen',
+     'CB2 / akutes Leberversagen', 900, 900,
+     ['Reine Tierdaten. F\u00fcr eine Phase 2',
+      'erst Sicherheitsdaten am Menschen f\u00fcr diese Indikation']),
+    # 04.12.2026: Die Karte f-mecfs trug die Zahlen weiter, die am
+    # 28.11.2026 schon einmal richtiggestellt worden waren - und zwar in
+    # der Karte, die mit "Ausfuehrlich" ausdruecklich auf f-mecfs
+    # verweist. Dort stand "ergibt keinen Treffer", "finden sich drei
+    # Arbeiten" und "keine Studie mit einem Cannabinoid ... eingetragen",
+    # dazu eine Literatursuche mit Stand Oktober 2026. Nachgesehen am
+    # 04.12.2026: sechs Treffer im Freitext, zwei schlagwortbeschraenkt
+    # (24977967, 33361830), zwei Registereintraege bei weiter und keiner
+    # bei strenger Suche. Die Verneinung selbst bleibt richtig: Keine
+    # dieser Arbeiten und keiner dieser Eintraege MISST etwas an Menschen
+    # mit ME/CFS, ME/CFS bleibt im Zustand "nie geprueft".
+    # ANKER ist die Offenlegungszeile der Karte. Die verbotenen Saetze
+    # stehen im Indikativ; die Offenlegung zitiert sie im Konjunktiv
+    # ("ergebe", "faenden sich", "nichts ... eingetragen") und schlaegt
+    # deshalb nicht auf sich selbst an - derselbe Kniff wie bei S-777469.
+    ('Bis zum 04.12.2026 stand hier, diese Suche ergebe keinen Treffer',
+     'ME/CFS / Karte f-mecfs', 600, 2200,
+     ['ergibt keinen Treffer',
+      'finden sich drei Arbeiten',
+      'keine Studie mit einem Cannabinoid',
+      'Stand der Literatursuche: Oktober 2026']),
+    # 04.12.2026: CB2_USE.rheuma sagte 'Bisher Uebersichtsarbeit, keine
+    # Studienlage am Menschen' und 'Es gibt keine kontrollierte Studie am
+    # Menschen, auf die man eine Phase 3 stuetzen koennte' - und stand mit
+    # Stufe 2 da, also mit zwei Haekchen und einem roten Kreuz auf Phase 2.
+    # Die Aussage war richtig (18 Registerstudien zu selektiven
+    # CB2-Wirkstoffen, keine zur rheumatoiden Arthritis; in PubMed nur
+    # Uebersichten, Zellen von Erkrankten und Mausmodelle, abgefragt am
+    # 04.12.2026), die Markierung war es nicht. Verboten bleiben beide alten
+    # Formulierungen: Sie sagen die Verneinung in Worten, die der Trichter
+    # nicht liest - und genau daran lag der Fehler.
+    # ANKER ist die Offenlegungszeile der Zelle. Sie steht nur dort; das
+    # Protokoll oben beschreibt den Fehler bewusst in anderen Worten.
+    ('Bis zum 04.12.2026 setzte der Trichter hier zwei H\u00e4kchen',
+     'CB2 / rheumatoide Arthritis', 1100, 700,
+     ['Bisher \u00dcbersichtsarbeit, keine Studienlage am Menschen',
+      'auf die man eine Phase 3 st\u00fctzen k\u00f6nnte']),
+    # 04.12.2026: Im Wirkstoff-Labor stand unter "Verwandte Stoffe" beim
+    # Doppelhemmer "Bis vor kurzem: keinen. Diese Einstellung war die einzige
+    # im ganzen Labor, zu der es keinen einzigen Menschen gab". Das datierte
+    # die erste Gabe an einen Menschen auf die Phase-2-Studien ab Juni 2025.
+    # Im Register beginnt sie am 13.03.2020 (NCT05099822, 84 Teilnehmende,
+    # abgebrochen 2022 ohne genannten Grund); dazu NCT05065541 (PET, 32
+    # Gesunde, abgeschlossen 01/2024) und drei Phase-1-Untersuchungen von
+    # 2024 - fuenf beendete Studien, 212 Gesunde, kein Ergebnisbericht.
+    # Und das Bittere: Zwei Zellen weiter fuehrt dasselbe Labor die
+    # abgebrochene Erstanwendung und die PET-Studie seit dem 27.11.2026
+    # namentlich auf. Die Verneinung war also nicht gegen die Literatur
+    # falsch, sondern gegen die eigene Seite.
+    # ANKER ist die Offenlegungszeile der Karte, nicht eine Registernummer:
+    # NCT05099822 und NCT05065541 stehen jetzt an ZWEI Stellen des Labors,
+    # und genau so soll es sein - ein Fenster um sie herum laege unbestimmt.
+    ('Bis zum 04.12.2026 stand hier, diese Einstellung sei die einzige',
+     'Doppelhemmer / Erstanwendung', 2600, 900,
+     ['Bis vor kurzem: keinen',
+      'war die einzige im ganzen Labor, zu der es keinen einzigen Menschen gab',
+      'l\u00e4uft seit Juni 2025 in zwei gro\u00dfen Phase-2-Studien']),
+    # 04.12.2026: Die THCP-Karte sagte "Es gibt zu THCP keine einzige
+    # Studie am Menschen" - zwei Saetze unter ihrer eigenen Befragung von
+    # 229 Konsumierenden, in der unerwuenschte Wirkungen berichtet wurden
+    # [[41335500]]. Laut PubMed kommt 39906186 hinzu (Greer u. a., PCN Rep
+    # 2025, DOI 10.1002/pcn5.70060): Fallbericht, Psychose ueber 48
+    # Stunden und eine schwere Selbstverletzung nach einer einzelnen
+    # Einnahme eines THCP-Isolats. "Nie geprueft" bleibt richtig -
+    # verabreicht hat den Stoff niemand in einer Studie. "Keine einzige
+    # Studie am Menschen" war es nicht: Meldung und Einzelfall sind keine
+    # Studie, aber auch nicht nichts. Mitverboten ist der Satz "Das alles
+    # sind Produktanalysen" - er zog die Befragung an Menschen zu den
+    # Warenanalysen, und daran lag die Verwechslung.
+    # ANKER ist die dritte Zustandsmarke, NICHT [[39906186]]: der Beleg
+    # steht in der Karte und im Geschwisterfeld, und so soll es sein.
+    ('Berichtet, und ein Einzelfall</i>', 'THCP / Mensch', 1500, 700,
+     ['gibt zu THCP keine einzige Studie am Menschen',
+      'Das alles sind Produktanalysen']),
     ('NCT04908215', 'cbn.skin', 900, 300,
      ['keine Studie', 'nie geprüft', 'nicht geprüft']),
     # 27.11.2026: Hier stand "Es gibt keine Studie am Menschen, die einen
@@ -410,7 +1234,582 @@ VERSAGT = [
     ('Bis zum 29.11.2026 stand hier, sie stecke', 'Nebennierenfeld Körperkarte',
      400, 300,
      ['Zellen des Nebennierenmarks steckt die mit Abstand']),
+    # 29.11.2026, und das ist die vierte Sorte: eine Korrektur, die ihre
+    # eigene UEBERSCHRIFTZEILE nicht mitgenommen hat. Am 27.11.2026 fiel die
+    # Verneinung "keine einzige Studie" zum Antioxidans-Anspruch (39025264,
+    # Zeile oben in dieser Tabelle). Der Kartentext wurde richtiggestellt -
+    # die Unterzeile derselben Karte und das Kurzurteil im Mythen-Check
+    # sagten zwei Tage weiter "am Menschen nie geprueft". Zwei Zeilen, weil
+    # es zwei Stellen sind: Eine Korrektur, die nur eine davon trifft, ist
+    # keine. ANKER ist jeweils die NEUE Formulierung - verschwindet sie, meldet
+    # die Regel den fehlenden Beleg, und das ist hier das richtige Signal.
+    ('am Menschen ist er genau einmal geprüft worden, auf der Haut',
+     'Antioxidans-Überschriftzeile', 300, 300,
+     ['und ist am Menschen nie geprüft worden',
+      'vorbei – und ist am Menschen nie']),
+    ('Im Zellversuch gemessen, am Menschen nur auf der Haut',
+     'Antioxidans-Mythencheck', 150, 1900,
+     ['Im Zellversuch gemessen, am Menschen nie geprüft',
+      'Zweitens hat am Menschen niemand nachgemessen',
+      'am Menschen nie geprüft']),
+    # 29.11.2026, und das ist die fuenfte Sorte: eine Verneinung, die nicht
+    # null behauptete, sondern EINS. Die CBN-Karte sagte, die beworbene
+    # Schlafwirkung sei am Menschen "erst in einer kleinen Studie" geprueft,
+    # und die Belegbasis darunter "bisher eine kleine Schlaflabor-Studie mit
+    # je einer Nacht". Laut PubMed sind es drei randomisierte Studien, und
+    # die groesste (37162192, 1793 Erwachsene, vier Wochen) ist der
+    # schaerfste Befund GEGEN CBN, den die Seite hat: keine Zubereitung mit
+    # CBN besser als CBD allein. Eine Untertreibung veraltet genauso wie eine
+    # Verneinung - und sie ist gefaehrlicher, weil sie nicht nach einer
+    # Behauptung ueber die Welt klingt, sondern nach Vorsicht.
+    # ANKER ist jeweils die NEUE Formulierung; der verbotene Satz traegt
+    # keine Anfuehrungszeichen, die OFFENLEGUNG zitiert ihn mit - deshalb
+    # schlaegt sie nicht gegen sich selbst an.
+    ('Bis zum 29.11.2026 stand hier, die Schlafwirkung sei am Menschen',
+     'CBN-Schlaf / Stoffkarte', 1200, 1600,
+     ['erst in einer kleinen Studie geprüft',
+      'am Menschen nie geprüft']),
+    # Geschwisterstelle: die Belegbasis derselben Karte. Eine Korrektur, die
+    # nur den Kartentext trifft und die Belegbasis stehen laesst, ist keine.
+    ('Am Menschen drei randomisierte Studien, von einer Nacht bis vier Wochen',
+     'CBN-Schlaf / Belegbasis', 400, 700,
+     ['Am Menschen bisher eine kleine Schlaflabor-Studie',
+      'bisher eine kleine Schlaflabor-Studie mit je einer Nacht']),
+    # 29.11.2026, und das ist die sechste Sorte: eine EINLEITUNG, die ihrem
+    # eigenen Abschnitt widerspricht. Ueber der Cushing-Karte stand, den
+    # umgekehrten Fall habe "niemand entworfen" - waehrend dieselbe Karte
+    # zwei Abschnitte weiter unten die Studie beschreibt, die genau ihn
+    # entworfen hat: NCT02889224 (VISECA, Uniklinik Bordeaux, 40 Menschen in
+    # vier Gruppen, Cushing-Gruppe vor und nach heilender Operation,
+    # abgeschlossen 09/2013, has_results = false, keine Arbeit in PubMed).
+    # Der Satz machte aus "geprueft und nie berichtet" ein "nie geprueft" -
+    # also genau die Verwechslung, wegen der diese Karte sich das
+    # Belegzeichen verweigert und das im selben Atemzug erklaert. Die
+    # Registerabfrage dazu steht unter dem 27.11.2026 verbucht; der Fehler
+    # war keine veraltete Abfrage, sondern ein Satz, der nie zu den Daten
+    # unter ihm gepasst hat.
+    # ANKER ist die Offenlegung. Das Fenster reicht 900 Zeichen zurueck und
+    # deckt damit den Kartenanfang mit, in dem der verbotene Satz stand (583
+    # Zeichen vor dem Anker). Die Offenlegung zitiert ihn umgestellt - "habe
+    # niemand den umgekehrten Fall entworfen" -, deshalb schlaegt die Regel
+    # nicht gegen sich selbst an.
+    ('Bis zum 29.11.2026 stand über dieser Karte', 'Cushing-Einleitung',
+     900, 400,
+     ['niemand hat ihn entworfen',
+      'niemand habe ihn entworfen',
+      'nie entworfen']),
+    # 29.11.2026, und das ist die fuenfte Sorte in dieser Tabelle: keine
+    # Verneinung ueber die Welt, keine Zaehlung und kein erschlossener
+    # Zwischenschritt, sondern ein ZUSTANDSWORT, das es nicht gibt. Die
+    # Zellen block|schlaganfall und block|postcovid trugen
+    # 'angemeldet, beginnt gerade'. Der Trichter kennt vier Zustaende, und wer
+    # in keinen passt, bekommt das Kreuz - also stand ueber zwei Pruefungen,
+    # die am 29.11.2026 noch nicht am Rekrutieren waren (NCT07913763,
+    # NCT07930637, beide NOT_YET_RECRUITING, has_results false), ein Kreuz und
+    # "Hier waere Schluss". Der strukturelle Waechter dagegen steht in
+    # tests/vierstufen.py (Pruefung 5, Liste der erlaubten Zustandsworte);
+    # diese Zeile haelt nur die Formulierung selbst fest.
+    # ANKER ist die Offenlegung in der Zelle, nicht 'angemeldet': das Wort
+    # stuende sonst auch neben der richtigen Fassung.
+    # Das Fenster reicht weit genug nach hinten, um die NACHBARZELLE
+    # (Post-COVID) mitzufangen - die Geschwisterregel gilt auch hier.
+    ('Bis zum 29.11.2026 stand über dieser Zelle', 'CB1-Trichter: Zustandswort',
+     1300, 1700,
+     ['angemeldet, beginnt gerade']),
+    # 29.11.2026, und das ist die siebte Sorte: eine Verneinung ueber den
+    # STAND DES WISSENS, die sich auf eine einzelne Arbeit stuetzt. Die
+    # Flavonoid-Karte sagte, Kaempferol hemme FAAH im Reagenzglas bei
+    # 5 Mikromol, "die Arbeit hat das nicht geprueft" - gemeint war die
+    # FAAH-Arbeit selbst [[18552875]], und das stimmt - und schloss daraus
+    # "ob das reicht, weiss niemand". Der Schluss von "diese Arbeit hat es
+    # nicht gemessen" auf "niemand weiss es" ist derselbe Fehlertyp wie jede
+    # andere Verneinung dieser Tabelle, nur eine Ebene hoeher: nicht die Welt
+    # falsch dargestellt, sondern die eigene Belegbasis fuer die Welt genommen.
+    # Gemessen ist der Kaempferol-Spiegel im Blut am Menschen mindestens
+    # zweimal: 15164116 (Eur J Clin Nutr 2004, acht Erwachsene, Endivie,
+    # 0,1 Mikromol nach knapp sechs Stunden, vorherrschend als Glucuronid) und
+    # 11264903 (Free Radic Res 2001, achtzehn Freiwillige, acht Tassen Tee am
+    # Tag ueber drei Tage, 30 bis 45 Nanomol). Das ist 50- bis 170-mal weniger
+    # als die Hemmung braucht - die Verneinung fiel also nicht zugunsten des
+    # Stoffes, sondern gegen ihn, und genau deshalb war sie leicht zu
+    # uebersehen: Sie klang nach Vorsicht.
+    # ANKER ist die neue Zitatstelle [[15164116]], nicht die bloße Nummer -
+    # die steht auch in der Quellenliste, 491 000 Zeichen vor der Karte.
+    ('[[15164116]]', 'Flavonoide / Kaempferol-Menge', 1200, 1700,
+     ['Die Arbeit hat das nicht geprüft',
+      'ob das reicht, weiß niemand',
+      'die Menge nicht. Wer ein Flavonoid-Präparat']),
+    # 29.11.2026, und es ist die vierte Sorte in dieser Tabelle: keine
+    # Verneinung, keine Zaehlung ueber die Welt und kein erschlossener
+    # Schritt, sondern ein ZUSTAND, der in den falschen Topf gerechnet wurde.
+    # MAGL_DAMIT.msfortschritt sagte, am Berichten habe es "bei neun von zehn
+    # Gebieten dieses Wirkprinzips gefehlt". MAGL_USE hat zehn Gebiete, und
+    # die Zahl stimmt bei keiner Lesart:
+    #   - Berichtet ist genau EINES, das Tourette-Syndrom (34847610 und
+    #     34117788, Ergebnis zugunsten von Placebo). Es gehoert in den
+    #     Zustand "geprueft und gescheitert", nicht zu den Versaeumnissen -
+    #     das sagt der Kopfkommentar von MAGL_USE selbst.
+    #   - Das zehnte ist die laufende Studie SELBST (NCT07282574, begonnen
+    #     03/2026, Abschluss geplant 05/2028). Was noch laeuft, hat das
+    #     Berichten nicht versaeumt - und der Satz sagt zwei Teilsaetze
+    #     vorher "hier ist noch nichts schiefgegangen". Er widersprach sich
+    #     also innerhalb eines Satzes.
+    # Richtig sind ACHT der neun anderen Gebiete: nervenschmerz, msschmerz,
+    # spastik, ptbs, fibro, epilepsie, dyspepsie, hyperalgesie.
+    # Dieselbe Fehlerart wie bei der CB2-Bilanz oben - ein Uebersichtssatz
+    # zaehlt seine eigene Liste - nur verrechnet dieser zusaetzlich zwei der
+    # vier Zustaende, auf deren Unterschied diese Seite besteht.
+    # ANKER IST DIE OFFENLEGUNG, nicht [[34117788]]: die Nummer steht
+    # sechsmal auf der Seite, das Fenster laege dann irgendwo.
+    # KEIN FEHLALARM: die verbotenen Saetze tragen "dieses Wirkprinzips",
+    # die Offenlegung zitiert nur das Bruchstueck "neun von zehn Gebieten"
+    # und danach einen Gedankenstrich. Derselbe Trick wie bei S-777469.
+    ('Bis zum 29.11.2026 stand hier „neun von zehn Gebieten“',
+     'MAGL-Bilanz / laufende Studie', 700, 700,
+     ['bei neun von zehn Gebieten dieses Wirkprinzips gefehlt',
+      'neun von zehn Gebieten dieses Wirkprinzips']),
+    # 29.11.2026, und das ist die achte Sorte in dieser Tabelle: eine
+    # Verneinung ueber einen Stoff, DESSEN NAMEN DIE STELLE NICHT NANNTE.
+    # Zwei Stellen sagten zur vierten unberichteten Rimonabant-Studie
+    # (Alzheimer, NCT00380302), in der Fachliteratur finde man zu dem dort
+    # gepruefen zweiten CB1-Blocker nur Arbeiten an Tieren und an Zellen.
+    # Der Stoff ist AVE1625, spaeter Surinabant (ueber ClinicalTrials.gov
+    # geprueft: NCT00380302, Intervention AVE1625, Sanofi). Am Menschen ist
+    # er zweimal randomisiert gepruefT und veroeffentlicht: 22219220 (810
+    # Rauchende) und 23278647 (30 Gesunde, Gegenspieler von THC). Die ERSTE
+    # stand seit dem 06.11.2026 in der Quellenliste dieser Seite und wird im
+    # Mythen-Check Rauchstopp ausfuehrlich besprochen - die Seite
+    # widersprach sich also ueber ihre eigenen Daten.
+    # DAS LEHRREICHE: Moeglich war der Fehler, weil die Stelle nur 'ein
+    # zweiter CB1-Blocker derselben Firma' sagte. Eine Verneinung ueber
+    # einen unbenannten Stoff kann niemand nachschlagen - auch der Autor
+    # nicht. Deshalb verlangt die Kernpruefung unten den NAMEN.
+    # ANKER ist jeweils die Offenlegung; sie zitiert den verbotenen Satz im
+    # Konjunktiv ('finde man'), deshalb schlaegt die Regel nicht gegen sich
+    # selbst an - derselbe Trick wie bei S-777469.
+    ('Bis zum 29.11.2026 stand hier, in PubMed finde man',
+     'AVE1625 / Quellenkarte', 400, 400,
+     ['In PubMed findet man zu diesem Wirkstoff nur Arbeiten',
+      'findet man zu diesem Wirkstoff nur Arbeiten an Tieren']),
+    # Geschwisterstelle im Wirkstoff-Labor. Eine Korrektur, die nur die
+    # Quellenkarte trifft und die Laborzelle stehen laesst, ist keine.
+    ('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
+     'AVE1625 / CB1_RUN block|alz', 400, 400,
+     ['Zu diesem Wirkstoff findet man in der Fachliteratur nur Arbeiten',
+      'findet man in der Fachliteratur nur Arbeiten an Tieren']),
+    # 29.11.2026, und das ist die neunte Sorte in dieser Tabelle: eine
+    # Verneinung, die nicht null und nicht eins zu wenig behauptete, sondern
+    # die POSITIVE der beiden Arbeiten unterschlug. Die MAGL-Zeile des
+    # Wirkstoff-Labors (renderVerdict, Zweig LAB.ziel === 'magl') sagte,
+    # veroeffentlicht sei von Lu AG06466 / ABX-1431 "eine einzige Pruefung am
+    # Menschen, und die fiel zugunsten von Placebo aus", und nannte dazu nur
+    # 34117788. Laut PubMed ("ABX-1431 OR Lu AG06466": 16 Treffer) sind es
+    # ZWEI am Menschen, und die erste fiel positiv aus: 34847610
+    # (Pharmacopsychiatry 2022, Phase 1b, 20 Erwachsene mit Tourette-Syndrom,
+    # Ueberkreuzversuch, Einzeldosis gegen Placebo - zwei von drei Tic-Skalen
+    # und der Vorgefuehls-Drang signifikant gesenkt). Beide standen die ganze
+    # Zeit in MAGL_USE.tourette, also in DERSELBEN Liste - und bei der
+    # Einstellung "nur MAGL" sogar im selben Kasten, zwei Absaetze weiter
+    # unten. Das ist die Fehlerart der CB2-Bilanz und der FAAH-Bilanz: ein
+    # Uebersichtssatz zaehlt seine eigene Liste - nur verrechnet dieser nicht
+    # die Zahl, sondern die RICHTUNG, weil die unterschlagene Arbeit die
+    # einzige positive war.
+    # Mitgefallen ist der Nachsatz "Ob er verträglich ist, weiß niemand":
+    # Beide Berichte nennen den Stoff vertraeglich. Unberichtet ist die
+    # Studie, deren HAUPTZIELWERT die Vertraeglichkeit war
+    # (MAGL_USE.nervenschmerz) - das ist eine engere Aussage.
+    # ANKER IST DIE OFFENLEGUNG, nicht [[34847610]]: die Zitatstelle kommt
+    # auf der Seite fuenfmal vor, das Fenster laege dann irgendwo.
+    # KEIN FEHLALARM: die verbotenen Saetze tragen "ist von ihm" und
+    # "Ob er", die Offenlegung zitiert sie umgestellt ("veroeffentlicht sei
+    # eine einzige Pruefung") - derselbe Trick wie bei S-777469 und AVE1625.
+    ('Bis zum 29.11.2026 stand hier, veröffentlicht sei eine einzige Prüfung',
+     'MAGL-Laborzeile / zwei Arbeiten', 1100, 400,
+     ['Veröffentlicht ist von ihm eine einzige Prüfung am Menschen',
+      'eine einzige Prüfung am Menschen, und die fiel zugunsten',
+      'Ob er verträglich ist, weiß niemand']),
+    # 04.12.2026, und das ist wieder die erste Sorte dieser Tabelle - nur
+    # diesmal am wichtigsten Unterschied, den diese Seite macht. Der
+    # COVID-19-Reiter sagte an ZWEI Stellen, zu Cannabinoiden gegen COVID-19
+    # liege bis heute keine belastbare bzw. aussagekraeftige kontrollierte
+    # Pruefung am Menschen vor: im Mythen-Check ("Es gibt ein zugelassenes
+    # Cannabinoid gegen COVID-19") und in der Schlusskarte c-covid-fazit.
+    # Laut PubMed gibt es eine: 34619044 (CANDIDATE, Cannabis Cannabinoid Res
+    # 2022, randomisiert, parallel, doppelblind, placebokontrolliert, zwei
+    # Notaufnahmen in Ribeirao Preto, 105 zugeteilt, 91 ausgewertet, zwei
+    # Wochen CBD oder Scheinmittel zusaetzlich zur ueblichen Behandlung).
+    # Hauptzielwert verfehlt: 12 gegen 9 Tage bis zur Beschwerdefreiheit
+    # (nicht bedeutsam), nach vier Wochen 83,3 gegen 90,2 Prozent
+    # beschwerdefrei. Dazu 40170643 (Isr Med Assoc J 2025, doppelblind, zehn
+    # Teilnehmende, sieben gegen drei).
+    # DER FEHLERTYP: Aus "geprueft und gescheitert" war "nie geprueft"
+    # geworden - also genau die Verwechslung, auf deren Vermeidung diese
+    # Seite besteht, und sie fiel zugunsten der Idee aus: Eine gescheiterte
+    # Pruefung ist eine HAERTERE Aussage als eine fehlende, und der Reiter
+    # verschenkte sie. Dass die Bilanz des Reiters trotzdem stimmte, hat den
+    # Fehler gedeckt - die Schlussfolgerung war richtig, ihr Beleg nicht.
+    # ANKER ist jeweils die Offenlegung. Die verbotenen Muster tragen ihren
+    # alten Satzanfang ("- und bis heute", "Es liegt bis heute"), die
+    # Offenlegungen zitieren den Satz in Anfuehrungszeichen bzw. im
+    # Konjunktiv ("es liege") - derselbe Trick wie bei S-777469.
+    ('Bis zum 04.12.2026 stand hier „bis heute keine belastbare klinische '
+     'Studie', 'COVID-19 / Unterm Strich', 700, 700,
+     ['– und bis heute keine belastbare klinische Studie',
+      'Schlagzeilen – und bis heute keine']),
+    # Geschwisterstelle: das Kurzurteil im Mythen-Check desselben Reiters.
+    # Eine Korrektur, die nur die Schlusskarte trifft und das Kurzurteil
+    # stehen laesst, ist keine - genau so ist die Antioxidans-Korrektur vom
+    # 27.11.2026 zweimal halb geblieben.
+    ('Bis zum 04.12.2026 stand hier, es liege keine aussagekräftige',
+     'COVID-19 / Mythen-Check', 400, 700,
+     ['Es liegt bis heute keine aussagekräftige kontrollierte Studie',
+      'in keinem Land. Es liegt bis heute keine']),
+    # 04.12.2026, Geschwisterfehler zur COVID-Korrektur von heute, einen
+    # Reiter weiter. Im Mythen-Check des Post-COVID-Reiters begruendete der
+    # Satz "CBD hilft gegen die Entzuendung bei Long COVID" sein "nicht
+    # geprueft" damit, die COVID-Befunde zu CBD stammten aus Zellkultur und
+    # Mausversuchen. Laut PubMed ist CBD gegen den AKUTEN Verlauf
+    # randomisiert, doppelblind und placebokontrolliert geprueft worden
+    # (34619044, CANDIDATE, 105 zugeteilt, Hauptzielwert verfehlt) - und die
+    # dort angefuehrte Zell- und Mausarbeit (35050692) enthaelt selbst eine
+    # Auswertung von Krankenakten. Beides steht auf dem COVID-19-Reiter
+    # dieser Seite als eigene Tabellenzeile.
+    # DER FEHLERTYP: Nicht das Urteil war falsch, sondern seine Begruendung -
+    # und sie machte aus "geprueft und gescheitert" ein "nie geprueft".
+    # ANKER ist die Offenlegung; das verbotene Muster traegt den alten
+    # Indikativ ("stammen"), die Offenlegung den Konjunktiv ("stammten").
+    ('Bis zum 04.12.2026 stand hier, die COVID-Befunde zu CBD',
+     'Long COVID / Mythen-Check CBD', 300, 1300,
+     ['COVID-Befunde zu CBD stammen aus Zellkultur',
+      'eine einzige abgeschlossene Studie eingetragen']),
+    # Geschwisterstelle: dieselbe Registerzahl stand zwei Absaetze darueber
+    # in der Karte selbst. Eine Korrektur, die nur den Mythen-Check trifft,
+    # ist keine - genau so ist die Antioxidans-Korrektur vom 27.11.2026
+    # zweimal halb geblieben.
+    ('Bis zum 04.12.2026 stand hier, es sei eine einzige.',
+     'Long COVID / Registerzahl in der Karte', 500, 400,
+     ['eine einzige abgeschlossene Studie eingetragen',
+      'ist im Register ClinicalTrials.gov eine einzige']),
+    # 04.12.2026, und das ist wieder eine Behauptung gegen die EIGENEN Daten,
+    # keine gegen die Welt. Die Karte r-allo ("Der Platz neben dem Schalter")
+    # sagte zu den verstaerkenden Modulatoren: am Menschen nichts geprueft -
+    # das stimmt und steht weiter -, "koerpereigene" gebe es aber einen, "und
+    # zwar am CB2" (Pepcan-12). Zwei andere Karten derselben Seite fuehren
+    # seit Langem einen zweiten: Lipoxin A4 verstaerkt CB1 (bo-pepcan und
+    # e-aufloesung, bisher nur ueber die Uebersicht 26408156 und mit der
+    # Stufe "Hypothese"). Die Erstarbeit 23150578 (PNAS 2012, Zell- und
+    # Mausversuch) ist jetzt eingetragen und die Zahl im Satz berichtigt.
+    # ANKER ist die Offenlegung. Das verbotene Muster traegt den Indikativ
+    # ("gibt es, und zwar am CB2"), die Offenlegung den Konjunktiv ("gebe es
+    # einen Verstaerker, und zwar am CB2") - sonst wuerde die Regel die
+    # Korrektur selbst melden.
+    ('Bis zum 04.12.2026 stand hier, körpereigen gebe es',
+     'r-allo / koerpereigene Verstaerker', 2000, 400,
+     ['einen körpereigenen</button> gibt es',
+      'gibt es, und zwar am CB2']),
+    # 04.12.2026, und wieder eine Behauptung gegen die EIGENEN Daten.
+    # CB1_DAMIT_NIE['block'] erscheint im Wirkstoff-Labor unter "Damit es
+    # weiterginge", sobald man die vollstaendige CB1-Blockade im Gehirn auf
+    # eines der vier Krankheitsbilder richtet, zu denen es kein Programm
+    # gibt. Dort stand, nach Rimonabant habe NIEMAND ein neues
+    # Krankheitsbild damit begonnen und der erste Versuch habe das Feld
+    # geschlossen. Dieselbe Matrix fuehrt drei Zellen, die genau solche
+    # Programme zeigen (block|querschnitt, block|schlaganfall,
+    # block|postcovid), und der Zeitstrahl hat seit dem 21.11.2026 den
+    # Eintrag "Rimonabant kommt zurueck". Das war die letzte Stelle der
+    # Seite, die die Rueckkehr noch bestritt.
+    # ANKER ist die Offenlegung. Die verbotenen Muster tragen den Indikativ
+    # ("hat niemand ... begonnen"), die Offenlegung den Konjunktiv ("habe
+    # niemand ... begonnen") - sonst meldete die Regel die Korrektur selbst.
+    ('Bis zum 04.12.2026 stand hier, nach Rimonabant',
+     'CB1_DAMIT_NIE block / Rueckkehr von Rimonabant', 2000, 400,
+     ['hat niemand ein neues Krankheitsbild mit vollständiger '
+      'CB1-Blockade im Gehirn begonnen',
+      'Diese Zeile ist nicht leer, weil es schwer wäre',
+      'das Feld geschlossen hat.']),
+    # 04.12.2026: In der Karte ueber das Abklingen der Entzuendung stand
+    # als zweite der drei offenen Huerden, es muesse gezeigt werden, dass
+    # mehr Endocannabinoide im Menschen auch mehr Auflösungs-Botenstoffe
+    # bedeuten - und "Die Seite kennt kein einziges solches Ergebnis".
+    # Laut PubMed sind beide Stoffklassen am Menschen zweimal zugleich
+    # bestimmt worden (37149256 Morbus Crohn, 40565171 Rheuma/Arthrose),
+    # mit gegenlaeufigem Ergebnis. Die Huerde bleibt richtig, ihre
+    # Begruendung war falsch: Es fehlt der Eingriff, nicht die Messung.
+    # ANKER ist die Zitatstelle [[...]], nicht die Nummer - die steht
+    # auch in der Quellenliste, rund 766 000 Zeichen vor der Karte.
+    ('[[37149256]]', 'Auflösung am Menschen', 900, 1600,
+     ['Die Seite kennt kein einziges solches Ergebnis',
+      'kennt kein einziges solches Ergebnis',
+      'Dabei wäre es messbar: Anandamid']),
+    # 04.12.2026: In der Bilanzkarte des Post-COVID-Reiters stand als erste
+    # offene Aufgabe "Endocannabinoide bei Post-COVID- und ME/CFS-Betroffenen
+    # gegen GESUNDE Vergleichspersonen. Ohne diesen Schritt weiss niemand, ob
+    # dort ueberhaupt etwas veraendert ist." Fuer Post-COVID ist die Messung
+    # gemacht: 43131685 (EBioMedicine, online 03.12.2026), 65 Long COVID gegen
+    # 64 Genesene, gezieltes Endocannabinoid-Profil im Serum. Fuer ME/CFS bleibt
+    # die Verneinung richtig - sie hat jetzt ein Datum.
+    # ANKER ist die Zitatstelle [[...]], nicht die Nummer: die steht auch in der
+    # Quellenliste, rund 300 000 Zeichen vor der Karte.
+    ('[[43131685]]', 'Post-COVID-Messung', 2400, 600,
+     ['Ohne diesen Schritt weiß niemand',
+      'weiß niemand, ob dort überhaupt etwas verändert ist',
+      'gegen gesunde Vergleichspersonen']),
+    # 04.12.2026, und das ist die siebte Sorte in dieser Tabelle: nicht ein
+    # SATZ, der veraltet ist, sondern eine MARKIERUNG, die ihrem eigenen Satz
+    # widerspricht. Der Trichter des Wirkstoff-Labors setzte bei CB2 gegen
+    # COVID-19 ein rotes Kreuz und 'Hier waere Schluss' - die Marke fuer
+    # "am Menschen gescheitert" - ueber einen Text, der an drei Stellen sagt,
+    # der Vorschlag sei ueber eine Hypothese nie hinausgekommen (Beleg
+    # 32471272, Int J Mol Sci 2020, eine Uebersicht mit "we hypothesize" und
+    # ohne eigene Messung). Dazu ein Haekchen auf der Vorklinik, die es zu
+    # dieser Krankheit ebenso nicht gibt. Aus Zustand 1 wurde im Bild Zustand
+    # 3 - genau die Verwechslung, auf deren Vermeidung diese Seite besteht,
+    # und sie war im Quelltext nicht zu sehen, sondern erst am gerenderten
+    # Reiter. Die FARBE kann das nicht tragen: EV bildet 'n' (nicht
+    # untersucht) und 'x' (am Menschen gescheitert) beide auf --block ab.
+    # Deshalb haengt die Unterscheidung wie beim Still-Werden am
+    # Einschraenkungstext.
+    # ANKER ist der CODE-Zweig, nicht die Zeile selbst: die steht auch in der
+    # Offenlegung im Protokoll und in CB2_DAMIT.covid, das Fenster laege dann
+    # irgendwo. Die verbotenen Zeichenfolgen sind die ALTEN Codezeilen - sie
+    # zurueckzuschreiben heisst, das Kreuz wieder ueber "nie geprueft" zu
+    # setzen.
+    ("nie ? 'Hier hat nie jemand angefangen'", 'Trichter / nie geprueft',
+     900, 300,
+     ["still ? '?' : '\u2715'",
+      "still ? 'Hier wurde es still' : 'Hier w\u00e4re Schluss'",
+      'const done = i < stop, here = i === stop;']),
+    # 04.12.2026, und das ist wieder die Sorte ZAEHLUNG - nur zaehlte dieser
+    # Satz nicht die eigene Liste falsch, sondern DIE EIGENE LISTE STATT DER
+    # LITERATUR. Die Karte r-waisen (GPR3, GPR6, GPR12) sagte: "Am Menschen
+    # gibt es genau eine Messung, und sie ist von anderer Art" - gemeint war
+    # 41699832, die Hautmessung bei Schuppenflechte. Laut PubMed sind es
+    # mindestens drei: 19213921 (Science 2009) und 26468326 (Sci Transl Med
+    # 2015) haben GPR3 in menschlichem Hirngewebe gemessen, beide mit
+    # Alzheimer-Bezug, beide aelter und groesser als die Hautmessung. Die
+    # EINORDNUNG der Karte stimmte und bleibt: alle drei sind Ablesungen von
+    # Genen, keine Messung einer Wirkung. Falsch war die Zahl - und sie war
+    # auf dem vertrauten Weg entstanden: Der Satz zaehlte, was die Karte
+    # fuehrte, nicht, was es gibt. Das ist der Grund, warum ein "genau eins"
+    # auf dieser Seite dieselbe Vorsicht braucht wie ein "keine einzige".
+    # ANKER ist die neue Zitatstelle [[26468326]], nicht die bloße Nummer:
+    # die steht auch in der Quellenliste, 245 000 Zeichen vor der Karte.
+    # Das Fenster reicht weit genug nach hinten, um die zwei
+    # GESCHWISTERSTELLEN derselben Karte mitzufangen - die
+    # Unabhaengigkeitszeile und die Schlusszeile, die GPR3/Alzheimer zu den
+    # blossen Vorschlaegen rechnete.
+    # Das Fenster reicht 1200 Zeichen zurueck, nicht 900: Beim Sabotieren
+    # blieb die Regel stumm, weil der verbotene Satz 966 Zeichen VOR dem
+    # Anker beginnt - 66 Zeichen ausserhalb. Eine Regel, die den Satz, den
+    # sie bewacht, um 66 Zeichen verpasst, bewacht nichts.
+    ('[[26468326]]', 'Waisenrezeptoren / Zahl der Messungen am Menschen',
+     1200, 3600,
+     ['Am Menschen gibt es genau eine Messung',
+      'Unabh\u00e4ngig sind nur die Hautmessung und der Preprint',
+      'vorkommen \u2013 GPR3 und Alzheimer, GPR6 und Parkinson']),
+    # 04.12.2026: beta-Caryophyllen sagte an DREI Stellen derselben
+    # Karte, die Entzuendungsdaempfung sei am Menschen nicht untersucht:
+    # im Immunfeld, im Darmfeld und in der Belegbasis. Laut PubMed gibt
+    # es eine randomisierte, doppelblinde, placebokontrollierte Pruefung
+    # (31650795, 66 Menschen, Helicobacter pylori) - und sie ist am
+    # Entzuendungsgrad der Magenschleimhaut gescheitert. Das ist der
+    # Unterschied, auf den es hier ankommt: nicht "nie geprueft",
+    # sondern "geprueft und gescheitert". Die Wirkstufen bleiben.
+    # ANKER ist die Offenlegung, nicht [[31650795]]: die Nummer steht
+    # fuenfmal (Quellenliste plus vier Stellen der Karte), das Fenster
+    # laege dann irgendwo.
+    # Das Fenster reicht 4100 Zeichen NACH VORN, weil die drei
+    # Geschwisterstellen alle hinter der Offenlegung liegen: Immunfeld
+    # (+1000), Darmfeld (+1400) und Belegbasis (+3600). Es endet vor der
+    # naechsten Karte (PEA, +3963), damit kein fremder Satz mitfaengt.
+    ('Bis zum 04.12.2026 stand hier und in zwei Organfeldern',
+     'beta-Caryophyllen / Entzuendung am Menschen', 300, 4100,
+     ['Am Menschen fehlen Studien zu dieser Wirkung',
+      'Am Menschen fehlen Studien zu diesen Wirkungen',
+      'Am Menschen ist das nicht geprüft']),
+    # 04.12.2026: CB2_USE.athero sagte "kein einziger Wirksamkeitsnachweis
+    # am Menschen" - richtig, und der Trichter machte daraus zwei Haekchen
+    # (Vorklinik, Phase 1) und ein rotes Kreuz auf Phase 2. Aus "nie
+    # geprueft" wurde im Bild "an Gesunden bestanden und an Erkrankten
+    # gescheitert". Die Formulierung selbst war das Problem: Sie sagt, WAS
+    # fehlt, nicht WARUM - und "Nachweis fehlt" liest der Trichter wie ein
+    # Scheitern. Verboten ist sie darum hier.
+    # ANKER ist die Offenlegungszeile der Zelle, nicht [[15815632]]: Die
+    # Nummer steht auch in der Quellenliste und in der Mustersammlung der
+    # Organkarte, das Fenster laege dann irgendwo.
+    ('Bis zum 04.12.2026 setzte der Trichter hier ein H\u00e4kchen',
+     'CB2 / Arterienverkalkung', 700, 700,
+     ['kein einziger Wirksamkeitsnachweis am Menschen']),
 ]
+
+# --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
+# Die Zeile oben haelt die Markierung im Code fest. Diese Pruefung haelt die
+# DATENSEITE fest, und zwar als Geschwisterregel innerhalb einer Zelle.
+# Der Trichter liest den Zustand aus dem EINSCHRAENKUNGSTEXT (dem letzten
+# Feld der Zelle), der Leser liest ihn aus der BESCHREIBUNG (dem zweiten).
+# Gehen die beiden auseinander, steht wieder ein Kreuz ueber "nie geprueft" -
+# und zwar unbemerkt, weil die Beschreibung ja weiter das Richtige sagt.
+# Beim Sabotieren war genau das die Luecke: Ich hatte nur den
+# Einschraenkungstext auf "In Phase 1 gescheitert" geaendert, die
+# Beschreibung sagte weiter "nie geprueft", und die erste Fassung dieser
+# Regel blieb stumm. Eine Regel, die nur das eine von zwei Feldern ansieht,
+# prueft die Geschwisterstelle nicht.
+NIE_WORT = re.compile(u'nie gepr\u00fcft|nie hinausgekommen|nie versucht')
+_covid = re.search(r"\n covid:\[(.{0,1200}?)\],\n", I, re.S)
+if not _covid:
+    pr.append('Trichter: die Zelle CB2_USE.covid ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _covid.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.covid hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b, _e = bool(NIE_WORT.search(_beschreibung)), bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.covid sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoert dort auch kein offener Kreis '
+                      'hin. Zustand und Markierung von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.covid sagt "nie geprueft" nur in '
+                      '%s. Der Trichter liest den Einschraenkungstext, der '
+                      'Leser die Beschreibung - gehen die auseinander, steht '
+                      'das Kreuz wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+
+# 04.12.2026, zweite Zelle derselben Klasse: CB2_USE.athero. Dort war es
+# schwerer zu sehen als bei covid, weil der Trichter nicht nur ein Kreuz
+# setzte, sondern VORHER zwei Haekchen - auf die Vorklinik und auf Phase 1.
+# Ein Haekchen auf Phase 1 behauptet eine bestandene Pruefung an Gesunden.
+# Der eigene Text der Zelle sagte dazu "kein einziger Wirksamkeitsnachweis
+# am Menschen", die zitierte Arbeit (15815632) ist eine Mausarbeit, und im
+# Register steht zur Arterienverkalkung keine Behandlungsstudie, sondern
+# eine Beobachtung an Dauerkonsumierenden (abgefragt am 04.12.2026).
+# Geprueft wird wie bei covid die DATENSEITE in BEIDEN Feldern, nicht die
+# Farbe: Erst wenn Beschreibung und Einschraenkungstext dasselbe sagen,
+# stimmt das Bild mit dem Satz darunter ueberein.
+# Nachgezogen am 04.12.2026: CB2_USE.rheuma und .leber trugen dasselbe
+# Muster und sind beide einzeln nachgelesen - siehe unten.
+_athero = re.search(r"\n athero:\[(.{0,2600}?)\],\n", I, re.S)
+if not _athero:
+    pr.append('Trichter: die Zelle CB2_USE.athero ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _athero.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.athero hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b, _e = bool(NIE_WORT.search(_beschreibung)), bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.athero sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoeren dort auch keine Haekchen und '
+                      'kein Kreuz hin. Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.athero sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, stehen die '
+                      'Haekchen wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Und die Stufe darf nicht wieder auf Phase 2 rutschen: Ein Kreuz
+        # auf Phase 2 setzt zwei Haekchen davor, und das zweite behauptet
+        # eine bestandene Pruefung an Gesunden.
+        if not re.search(r"'--mid',0,1,", _athero.group(1)):
+            pr.append('Trichter: CB2_USE.athero haelt die Stufe nicht mehr auf '
+                      'Phase 1 - davor stehen dann Haekchen fuer Pruefungen am '
+                      'Menschen, die es nicht gibt')
+
+# 04.12.2026, dritte Zelle derselben Klasse: CB2_USE.rheuma. Sie war der
+# schwerste Fall der drei, weil Beschreibung UND Einschraenkungstext die
+# Verneinung sagten ('keine Studienlage am Menschen', 'Es gibt keine
+# kontrollierte Studie am Menschen') - nur eben nicht in den Worten, die
+# der Trichter liest. Angezeigt wurden deshalb zwei Haekchen (Vorklinik
+# und Phase 1) und ein rotes Kreuz auf Phase 2: geprueft an Gesunden,
+# gescheitert an Erkrankten - beides erfunden. Nachgesehen am 04.12.2026:
+# 18 Registerstudien zu den selektiven CB2-Wirkstoffen, keine zur
+# rheumatoiden Arthritis; in PubMed nur Uebersichten, Zellen von
+# Erkrankten und Mausmodelle. Die Verneinung stimmt, die Markierung
+# stimmte nicht. Geprueft wird wie bei covid und athero die DATENSEITE
+# in BEIDEN Feldern plus die Stufe.
+# Nachgezogen am 04.12.2026: CB2_USE.leber, die letzte Zelle dieser Klasse.
+_rheuma = re.search(r"\n rheuma:\[(.{0,2600}?)\],\n", I, re.S)
+if not _rheuma:
+    pr.append('Trichter: die Zelle CB2_USE.rheuma ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _rheuma.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.rheuma hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b = bool(NIE_WORT.search(_beschreibung))
+        _e = bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.rheuma sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoeren dort auch keine Haekchen '
+                      'und kein Kreuz hin. Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.rheuma sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, stehen die '
+                      'Haekchen wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Die Stufe darf nicht wieder auf Phase 2 rutschen: ein Kreuz dort
+        # setzt zwei Haekchen davor, und das zweite behauptet eine
+        # bestandene Pruefung an Gesunden, die es nicht gibt.
+        if not re.search(r"'--mid',0,1,", _rheuma.group(1)):
+            pr.append('Trichter: CB2_USE.rheuma haelt die Stufe nicht mehr '
+                      'auf Phase 1 - davor stehen dann Haekchen fuer '
+                      'Pruefungen am Menschen, die es nicht gibt')
+
+# 04.12.2026, vierte und letzte Zelle dieser Klasse: CB2_USE.leber. Hier war
+# der Fehler am leisesten, weil der Trichter nur EIN Haekchen setzte - auf die
+# Vorklinik, und die stimmt - und das Kreuz schon auf Phase 1. Ein Kreuz mit
+# "Hier waere Schluss" heisst auf dieser Seite "am Menschen gescheitert".
+# Gescheitert ist dort nichts: Die Zelle stuetzt sich auf 25749929, und das
+# ist laut PubMed ein Mausversuch (JWH-133 gegen Leberversagen durch
+# Galaktosamin/Endotoxin, dazu Zellarbeiten an Fresszellen).
+# Nachgesehen am 04.12.2026: 18 Registerstudien zu den selektiven
+# CB2-Wirkstoffen, keine zu einer Lebererkrankung; eine eigene Registerabfrage
+# Leberversagen x Cannabinoide ergibt null Eintraege; in PubMed am Menschen
+# nur der umgekehrte Fall (synthetische Cannabinoide als URSACHE des
+# Organversagens) und zwei Uebersichten. Die Verneinung stimmt, die
+# Markierung stimmte nicht.
+# Geprueft wird wie bei covid, athero und rheuma die DATENSEITE in BEIDEN
+# Feldern plus die Stufe - nicht die Farbe.
+# DAMIT IST DIE KLASSE GESCHLOSSEN: covid, athero, rheuma, leber.
+_leber = re.search(r"\n leber:\[(.{0,3000}?)\],\n", I, re.S)
+if not _leber:
+    pr.append('Trichter: die Zelle CB2_USE.leber ist nicht mehr zu finden')
+else:
+    _f = re.findall(r"'((?:[^'\\]|\\.)*)'", _leber.group(1))
+    if len(_f) < 3:
+        pr.append('Trichter: CB2_USE.leber hat nicht mehr die erwartete Form')
+    else:
+        _beschreibung, _einschr = _f[1], _f[-1]
+        _b = bool(NIE_WORT.search(_beschreibung))
+        _e = bool(NIE_WORT.search(_einschr))
+        if not _b and not _e:
+            pr.append('Trichter: CB2_USE.leber sagt nirgends mehr "nie '
+                      'geprueft" - dann gehoert dort auch kein Kreuz hin, '
+                      'denn der Beleg der Zelle ist eine Mausarbeit. '
+                      'Zustand von Hand nachziehen.')
+        elif _b != _e:
+            pr.append('Trichter: CB2_USE.leber sagt "nie geprueft" nur in '
+                      '%s. Gehen die beiden Felder auseinander, steht das '
+                      'Kreuz wieder ueber dem eigenen Satz.'
+                      % ('der Beschreibung' if _b else 'dem Einschraenkungstext'))
+        # Die Stufe bleibt auf Phase 1. Rutscht sie auf Phase 2, setzt der
+        # Trichter ein Haekchen auf Phase 1 - und behauptet damit eine
+        # bestandene Pruefung an Gesunden, die es zu dieser Indikation nicht
+        # gibt.
+        if not re.search(r"'--mid',0,1,", _leber.group(1)):
+            pr.append('Trichter: CB2_USE.leber haelt die Stufe nicht mehr '
+                      'auf Phase 1 - davor stuende dann ein Haekchen fuer '
+                      'eine Pruefung am Menschen, die es nicht gibt')
+
+# Und die Regel selbst muss allgemein bleiben: ein Muster, das nur ein
+# einziges Wort kennt, faellt beim naechsten Satz wieder durch.
+_r = re.search(r"const nie = /([^/]+)/\.test\(why\)", I)
+if not _r:
+    pr.append('Trichter: die Erkennung des Zustands "nie geprueft" ist weg')
+elif len(_r.group(1).split('|')) < 2:
+    pr.append('Trichter: die Erkennung kennt nur ein Muster - zu eng')
 for beleg, wer, vor_, nach_, boese in VERSAGT:
     n = I.count(beleg)
     if n == 0:
@@ -477,6 +1876,20 @@ kern('sie braucht eine Ausnahme', 'FAAH-Bilanz', 400, 2000, [
     ('schärfer', 'die Einordnung, dass das Muster dadurch härter wird'),
     ('[[30528676]]', 'der Beleg der Ausnahme')])
 
+# Und die Bilanz der r-allo-Karte muss den zweiten Anlauf weiter nennen -
+# sonst faellt sie in die Verneinung zurueck, die am 04.12.2026 gefallen ist.
+kern(u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u201c',
+     'r-allo / Bilanz', 500, 2200, [
+    (u'Beides stimmt f\xfcr AEF0117 und nur f\xfcr ihn',
+     'die Einschraenkung, fuer welchen Stoff der alte Satz stimmte'),
+    (u'Anl\xe4ufe als Arzneimittel gab es aber zwei',
+     'dass es zwei Arzneimittel-Anlaeufe gab'),
+    (u'bis in die Phase 3 gekommen',
+     'dass der daempfende Weg die Phase 3 erreicht hat'),
+    (u'nicht erreicht',
+     'dass dieser Hauptendpunkt verfehlt wurde - gescheitert, nicht ungeprueft'),
+    (u'[[36434514]]', 'der Beleg der Phase 3')], flach=True)
+
 # Und die ME/CFS-Stelle muss die Maus als Maus benennen.
 kern('Bis zum 28.11.2026 stand hier als Begründung', 'ME/CFS', 400, 2600, [
     ('Mausmodell des Golfkriegs-Syndroms', 'dass es ein Mausmodell ist'),
@@ -511,9 +1924,144 @@ kern('[[25180977]]', 'S-777469 / Neurodermitis', 1200, 600, [
      'die Trennung von Verarbeitung und Wirkung'),
     ('abgefragt am 28.11.2026', 'das Datum der Literaturabfrage')], flach=True)
 
+# Und die COVID-19-Stelle muss tragen, worauf es ankommt: Die Pruefung ist
+# GESCHEITERT, und das ist die haertere Aussage. Faellt der Zustand weg, liest
+# die neue Tabellenzeile wie ein Wirksamkeitsnachweis - der umgekehrte Fehler,
+# und ein schlimmerer als die alte zu strenge Verneinung.
+kern('[[34619044]] Eine zweite, doppelblinde Prüfung', 'COVID-19 / Tabellenzeile',
+     1400, 700, [
+    ('randomisiert und doppelblind', 'dass die Prüfung randomisiert war'),
+    ('änderte sich nicht', 'dass der Hauptzielwert verfehlt wurde'),
+    ('zehn Teilnehmende', 'die Größe der zweiten Prüfung'),
+    ('zu klein', 'die Einordnung der zweiten Prüfung'),
+    ('abgefragt am 04.12.2026', 'das Datum der Literaturabfrage')],
+     flach=True)
+
+# Und die THCP-Stelle muss die drei Zustaende auseinanderhalten. Faellt die
+# Einordnung des Fallberichts weg, liest die Stelle wie "am Menschen geprueft"
+# - der umgekehrte Fehler, und ein schlimmerer als die alte Verneinung: Ein
+# Fallbericht ueber einen schweren Schaden klingt nach Befund.
+kern('Berichtet, und ein Einzelfall</i>', 'THCP / Mensch', 900, 700, [
+    ('Nie geprüft', 'die erste Zustandsmarke'),
+    ('Gemeldet, nicht gemessen', 'die zweite Zustandsmarke'),
+    ('kontrollierten Prüfung verabreicht',
+     'dass niemand den Stoff in einer Prüfung verabreicht hat'),
+    ('Fallbericht belegt keine Ursache und ist keine Studie',
+     'die Einordnung des Fallberichts'),
+    ('abgefragt am 23.11.2026', 'das Datum der Registerabfrage'),
+    ('PubMed, abgefragt am 04.12.2026',
+     'das Datum der Literaturabfrage')], flach=True)
+
 # Und der CB2-Uebersichtssatz muss seine vier Pruefungen MIT Zahlen nennen,
 # damit die Summe nachrechenbar bleibt - sonst ist die naechste falsche Summe
 # wieder nur von Hand zu finden.
+# Und die AVE1625-Stelle muss drei Dinge behalten: den NAMEN des Stoffes
+# (ohne ihn war die Verneinung nicht nachschlagbar - das war die eigentliche
+# Ursache), beide Arbeiten am Menschen, und die Trennung, auf der diese Seite
+# besteht: still geblieben ist die Studie, nicht der Wirkstoff. Faellt der
+# letzte Teil weg, liest die Zeile wie 'der Stoff ist ausgewertet' - der
+# umgekehrte Fehler.
+# Und die MAGL-Laborzeile muss beide Arbeiten behalten UND einordnen. Faellt
+# die positive weg, ist die alte Verneinung zurueck; faellt die negative weg,
+# liest die Zeile wie ein Wirksamkeitsbeleg - der umgekehrte Fehler. Dazu die
+# Trennung, auf der diese Seite besteht: vertraeglich war der Stoff in beiden
+# Berichten, unberichtet ist die Studie, die genau das zum Hauptzielwert hatte.
+kern('Bis zum 29.11.2026 stand hier, veröffentlicht sei eine einzige Prüfung',
+     'MAGL-Laborzeile / zwei Arbeiten', 1300, 400, [
+    ('zwei Prüfungen am Menschen', 'dass es zwei Arbeiten sind'),
+    ('[[34847610]]', 'die positive Einzeldosis-Arbeit, die unterschlagen war'),
+    ('[[34117788]]', 'die negative Zwölf-Wochen-Arbeit'),
+    ('tic-unterdrückende Wirkung', 'dass die groessere keine Wirkung fand'),
+    ('Hauptzielwert die Verträglichkeit selbst war',
+     'dass unberichtet nur die Vertraeglichkeits-Studie ist'),
+    ('abgefragt am 29.11.2026', 'das Datum der Literaturabfrage')], flach=True)
+
+kern('Bis zum 29.11.2026 stand hier, in PubMed finde man',
+     'AVE1625 / Quellenkarte', 500, 1500, [
+    ('Surinabant', 'der Name des Stoffes, der an beiden Stellen fehlte'),
+    ('AVE1625', 'die Registerbezeichnung, unter der er dort gefuehrt wird'),
+    ('[[22219220]]', 'die Rauchstopp-Studie, die diese Seite selbst schon führte'),
+    ('[[23278647]]', 'die zweite randomisierte Arbeit am Menschen'),
+    ('nicht der Wirkstoff',
+     'die Trennung: still geblieben ist die Studie, nicht der Stoff'),
+    ('abgefragt am 29.11.2026', 'das Datum der Literaturabfrage')],
+    flach=True)
+
+# Dasselbe fuer die Laborzelle - mit dem Zusatz, dass sie ihren Zustand
+# behalten muss: cb1Still liest 'kein Ergebnis' aus der Kurzmarke, und die
+# Alzheimer-Studie ist weiter unberichtet. Wuerde die Korrektur die Zelle
+# auf 'gescheitert' oder 'berichtet' schieben, waere aus einem richtigen
+# Satz ein falscher Zustand geworden.
+# Das Fenster reicht nur 400 Zeichen zurueck, und zwar notgedrungen: Die
+# NACHBARZELLE block|essen traegt dieselbe Kurzmarke 'abgeschlossen, kein
+# Ergebnis' und steht 690 Zeichen vor dem Anker. Mit einem weiteren Fenster
+# war die Zustandspruefung stumm - in der Sabotage habe ich die Kurzmarke
+# dieser Zelle entfernt, und der Test lief gruen weiter, weil er die des
+# Nachbarn fand. Eine Pruefung, die der Nachbar erfuellt, prueft nichts.
+# 04.12.2026: Die AVE1625-Bilanz schloss an zwei Stellen mit "Still
+# geblieben ist diese Studie, nicht der Stoff" - gemeint war die
+# Alzheimer-Pruefung an 162 Menschen. Es sind ZWEI stille Studien dieses
+# Stoffes: NCT00439634, 873 Teilnehmende, kognitive Stoerung bei
+# Schizophrenie, 24 Wochen zusaetzlich zu einem von vier Antipsychotika,
+# abgebrochen 09/2009, ohne Ergebnisbericht und ohne Arbeit - die GROESSTE
+# Pruefung dieses Stoffes am Menschen, und sie kam auf der Seite nullmal
+# vor. Der Satz war richtig gegen die eigene Datenlage und falsch gegen die
+# Literatur: genau die Bauart, die hier am schnellsten altert.
+# Das MUSS hier stehen und nicht in VERSAGT: VERSAGT fuehrt Wendungen, die
+# NICHT wieder auftauchen duerfen; hier geht es um Angaben, die stehen
+# BLEIBEN muessen. Ich hatte die Zeile zuerst in VERSAGT gesetzt, und sie
+# meldete prompt, die neuen Angaben stuenden "wieder neben einer Studie,
+# die es gibt" - eine Regel mit vertauschter Richtung.
+# Fenster: Der entfernteste Pflichtteil endet 498 Zeichen hinter dem Anker,
+# darum 700 - genug Luft, ohne in die Nachbarkarte zu reichen.
+kern('Bis zum 04.12.2026 stand hier „diese Alzheimer-Studie“',
+     'AVE1625 / zwei stille Studien', 300, 700, [
+    ('873', 'die Teilnehmerzahl der groesseren stillen Studie'),
+    ('NCT00439634', 'ihre Registernummer'),
+    ('kognitive Störung bei Schizophrenie', 'ihr Einsatzgebiet'),
+    ('September 2009', 'ihr Abbruch'),
+    ('nicht zu den 3036 oben addiert',
+     'die Begruendung, warum sie NICHT in die Rimonabant-Summe gehoert')])
+
+# 04.12.2026: Das Fenster nach hinten von 900 auf 1100 gesetzt. Die
+# Korrektur am Bilanzsatz machte den Text laenger, und die Kurzmarke begann
+# danach 889 Zeichen hinter dem Anker - sie ist 28 Zeichen lang, lag also
+# mit ihrem Ende knapp AUSSERHALB eines 900er-Fensters und wurde mitten
+# durchgeschnitten. Der Test meldete darum, die Kurzmarke fehle, obwohl sie
+# dasteht. Ein Fenster muss das Gesuchte GANZ enthalten; nach vorn bleibt
+# es bei 400, weil die Nachbarzelle block|essen dieselbe Kurzmarke 690
+# Zeichen vorher traegt und eine Pruefung, die der Nachbar erfuellt, nichts
+# prueft. Naechste gleichlautende Marke dahinter: weiter als 6000 Zeichen.
+kern('Bis zum 29.11.2026 stand hier, zu diesem Wirkstoff finde man',
+     'AVE1625 / CB1_RUN block|alz', 400, 1100, [
+    ('AVE1625, später Surinabant genannt', 'der Name des Stoffes'),
+    ('[[22219220]]', 'die Rauchstopp-Studie'),
+    ('[[23278647]]', 'die zweite Arbeit am Menschen'),
+    ('nicht der Stoff', 'die Trennung von Studie und Wirkstoff'),
+    ("abgeschlossen, kein Ergebnis'",
+     'die Kurzmarke, aus der cb1Still den stillen Zustand liest')],
+    flach=True)
+
+# Und die Rimonabant-Zeile darf nicht ins andere Extrem kippen: Dass neu
+# begonnen wurde, ist KEIN Befund. Fallen der Satz ueber das fehlende
+# Ergebnis oder der Registerstand weg, liest die Zelle wie eine Ankuendigung
+# - und aus "nie begonnen" waere "wirkt wohl" geworden, also derselbe
+# Fehler in die andere Richtung. Der wahre Rest des alten Satzes muss
+# ausserdem stehen bleiben: kein Unternehmen hat den Weg wieder auf ein
+# haeufiges Krankheitsbild gerichtet.
+kern('Bis zum 04.12.2026 stand hier, nach Rimonabant',
+     'CB1_DAMIT_NIE block / Rueckkehr von Rimonabant', 2000, 400, [
+    ('Ergebnisse gibt es aus keiner',
+     'dass aus keiner der neuen Studien ein Ergebnis vorliegt'),
+    ('abgefragt am 04.12.2026', 'das Datum der Registerabfrage'),
+    ('kein Unternehmen',
+     'der wahre Rest des alten Satzes - niemand hat den Weg wieder '
+     'auf ein haeufiges Krankheitsbild gerichtet'),
+    ('NCT07930637', 'mindestens eine nachpruefbare Registernummer'),
+    ('nicht, weil nirgends neu begonnen worden wäre',
+     'die Unterscheidung von "nie begonnen" und "ohne Ergebnis"')],
+    flach=True)
+
 kern('Bis zum 29.11.2026 stand hier „drei dieser Prüfungen“', 'CB2-Bilanz',
      900, 900, [
     ('systemischer Lupus (109)', 'die vierte Prüfung mit ihrer Teilnehmerzahl'),

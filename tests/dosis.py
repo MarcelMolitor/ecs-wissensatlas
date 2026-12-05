@@ -50,7 +50,37 @@ AUSNAHMEN = re.compile(
 # Das Kopfprotokoll beschreibt Regelbrueche und zitiert die Zahlen dabei. Es ist
 # Entwicklungsdokumentation, nicht Seitentext - die Zitate muessen stehen bleiben.
 protokoll = re.search(r'ENTWICKLUNGSPROTOKOLL|Kopfprotokoll', S)
-UMFANG = 200000   # das Protokoll steht im Kopf der Datei
+# GEMESSEN STATT GESCHAETZT, 04.12.2026: Die feste 200 000 war richtig
+# gemeint - sie soll das Arbeitsprotokoll im Dateikopf wegschneiden, das
+# die eigenen Fehler der Seite WOERTLICH zitiert, Dosisangaben und
+# Registernummern eingeschlossen. Heute nachgemessen: Das Protokoll endet
+# bei Zeichen 173 638. Es blieben 26 KB Luft - und das Protokoll waechst
+# mit JEDEM Stundenlauf, weil jede Korrektur sich dort selbst eintraegt.
+# Sobald es die 200 000 ueberschreitet, lesen alle sechs Waechter es
+# wieder mit, lautlos, und die zwei bekannten Fehlerarten kommen zurueck:
+# ein Waechter, den das Zitat des alten Fehlers befriedigt, und ein Anker,
+# der zweimal vorkommt. Eine Zahl, die von einer wachsenden Datei abhaengt,
+# ist keine Grenze, sondern eine Verabredung mit der Zukunft. Darum wird
+# das Ende jetzt gemessen.
+# 04.12.2026, zweite Fassung: Vorher wurde das Protokoll daran erkannt,
+# dass die erste Kommentarmarke der Datei VOR Zeichen 2000 steht. Marcel
+# hat heute Abend Kopfdaten eingefuegt (lang, description) und damit 554
+# dieser 2000 Zeichen verbraucht. Der Test waere irgendwann an einer
+# voellig harmlosen Aenderung rot geworden - nachts, ohne dass jemand
+# nachsehen kann. Ein Schwellenwert, den fremde Arbeit aufbraucht, ist
+# keine Erkennung. Jetzt wird das Protokoll an seiner eigenen
+# UEBERSCHRIFT erkannt; die steht da, wo sie steht, egal wie viel davor
+# noch hinzukommt.
+_K = S.find('<!-- Verbesserungslog')
+_KE = S.find('-->', _K) if _K >= 0 else -1
+if _K < 0 or _KE < 0:
+    raise SystemExit('FEHLER: Arbeitsprotokoll im Kopf nicht gefunden - '
+                     'ohne es laufen alle Pruefungen gegen die eigenen '
+                     'Fehlerzitate der Seite')
+if _KE - _K < 50000:
+    raise SystemExit('FEHLER: Das Kopfprotokoll ist auf %d Zeichen '
+                     'geschrumpft - wurde es gekuerzt?' % (_KE - _K))
+UMFANG = _KE + 3
 
 probleme = []
 for m in re.finditer(EINHEIT, S):

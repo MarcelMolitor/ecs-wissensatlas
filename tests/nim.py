@@ -16,6 +16,16 @@ geht: dass die Beleglage MAGER ist und das auch dasteht. Es gibt keine
 Primaerpublikation; wuerde jemand die Karte spaeter "aufwerten", waere das die
 erste Zeile, die verschwindet. Ebenso der Satz, dass die laufende Studie das
 Psyche-Problem konstruktionsgemaess nicht beantworten kann.
+
+ERGAENZT am 04.12.2026: Die Karte darf diese Verneinung nur MIT DATUM
+tragen. Sie hatte zwei Abfragen im selben Absatz - die Registerabfrage
+war datiert ("An diesem Tag dort nachgesehen"), die Literaturabfrage
+nicht. Eine undatierte Verneinung ist die fragilste Aussage dieser
+Seite: Sie wird falsch, ohne dass sich auf der Seite etwas aendert, und
+bei genau diesem Stoff wird sie es, sobald die laufende Phase 2
+veroeffentlicht wird. Der Stempel ist der einzige Hinweis darauf, wie
+alt die Auskunft ist. Nachgesehen und verbucht in
+verneinungen.py NACHGESEHEN['04.12.2026'].
 Faellt gegen vor-nim.html durch."""
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -63,6 +73,24 @@ if ev and ev.group(1)=='x':
 if 'mager' not in O: F.append('Die duenne Beleglage ist nicht als solche benannt')
 if 'keine einzige Arbeit' not in O and 'keine Arbeit' not in O:
     F.append('Dass es keine Primaerpublikation gibt, steht nicht da')
+# ... und diese Verneinung braucht ein Datum, sonst ist sie nicht
+# nachpruefbar. Form, nicht Inhalt: geprueft wird, DASS ein Stempel
+# dasteht - verneinungen.py prueft, dass er verbucht ist.
+# NICHT ueber die ganze Karte suchen: Die Organfelder tragen eigene
+# Registerstempel (15.11. und 21.11.2026). Gegen die alte Fassung waere
+# so eine Regel gruen geblieben, obwohl der Stempel fehlte, den sie
+# meint. Gefenstert wird darum genau der Absatz der Literaturaussage:
+# von der Verneinung bis zur Ueberschrift der laufenden Studie.
+_a = O.find('keine einzige Arbeit')
+if _a < 0: _a = O.find('keine Arbeit')
+_b = O.find('<b>Die laufende Studie', _a if _a >= 0 else 0)
+_abs = O[_a:_b] if (_a >= 0 and _b > _a) else ''
+if not _abs:
+    F.append('Der Absatz der Literaturaussage ist nicht mehr auffindbar '
+             '(Verneinung bis "Die laufende Studie")')
+elif not re.search(r'abgefragt am \d{1,2}\.\d{1,2}\.20\d\d', _abs, re.I):
+    F.append('Die Literatur-Verneinung steht ohne Datum da - wann wurde '
+             'in der Fachliteratur nachgesehen?')
 if '[[42618986]]' not in O: F.append('Der einzige Beleg fehlt')
 if 'nicht widerlegen' not in O and 'nicht beantworten' not in O:
     F.append('Dass die laufende Studie das Psyche-Problem nicht beantworten kann, fehlt')

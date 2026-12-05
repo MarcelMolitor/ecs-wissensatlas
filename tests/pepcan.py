@@ -15,6 +15,17 @@ Zwei Dinge soll dieser Test auf Dauer halten:
 2. DIE DREI ZEIGER. Die Karte widerspricht b-chemie und praezisiert r-allo.
    Beide Stellen muessen auf sie zurueckverweisen, sonst steht die Regel ohne
    ihre Ausnahme da - das war genau der Zustand, den diese Runde behoben hat.
+
+GEAENDERT AM 04.12.2026, und zwar an einer Pruefung, die eine inhaltlich
+FALSCHE Formulierung festhielt: Der Rueckverweis von r-allo wurde ueber den
+Linktext "einen koerpereigenen" geprueft. Genau dieser Satz war falsch - er
+sagte, koerpereigen gebe es EINEN verstaerkenden Modulator, "und zwar am CB2",
+waehrend bo-pepcan und e-aufloesung einen zweiten fuehren: Lipoxin A4 an CB1
+(26408156, Erstarbeit 23150578). Ein Test, der einen Linktext abfragt, haelt
+die Formulierung fest statt des Verweises. Geprueft wird jetzt der Verweis
+selbst - das Ziel bo-pepcan im Markup - und zusaetzlich, dass r-allo den
+zweiten koerpereigenen Verstaerker nennt. Das ist strenger als vorher, nicht
+schwaecher: Der Linktext darf sich aendern, das Ziel nicht.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -143,8 +154,13 @@ async def main():
         await pg.click('#tabs button:has-text("Rezeptoren")')
         await pg.wait_for_timeout(520)
         al = await pg.inner_text('#r-allo')
-        if 'einen körpereigenen' not in al:
+        zeiger = await pg.eval_on_selector_all(
+            '#r-allo button[data-card="bo-pepcan"]', 'e => e.length')
+        if not zeiger:
             probleme.append('r-allo verweist nicht auf bo-pepcan')
+        if 'Lipoxin A4' not in al:
+            probleme.append('r-allo nennt den zweiten koerpereigenen '
+                            'Verstaerker (Lipoxin A4 an CB1) nicht mehr')
         if 'kein einziger positiver Modulator hat je eine Studie erreicht' not in al:
             probleme.append('r-allo hat seine eigene Aussage verloren')
 
