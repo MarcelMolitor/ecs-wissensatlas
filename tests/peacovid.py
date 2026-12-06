@@ -5,12 +5,31 @@ DIE FRAGE WAR: Wie haben sich OEA und PEA nach Corona veraendert? DIE ANTWORT
 HAT ZWEI HAELFTEN, und die erste ist ein NEIN - genau deshalb gehoert sie auf
 die Seite, denn die Frage ist naheliegend und wird oft gestellt.
 
-(a) Die PEGEL von OEA und PEA nach COVID sind NICHT gemessen. Die Messungen am
-    Menschen betreffen die klassischen Endocannabinoide 2-AG und Anandamid,
-    waehrend der akuten Erkrankung: [[37713293]] (stand schon da) und
-    [[36851787]] (neu, 200 Patienten gegen 35 Gesunde). OEA und PEA sind keine
-    klassischen Endocannabinoide - sie binden CB1 und CB2 nicht - und waren
-    dort nicht die gemessene Groesse.
+(a) Die PEGEL von OEA und PEA nach COVID sind gemessen - einmal, klein, an
+    Genesenen. Die beiden GROESSEREN Erhebungen betreffen die klassischen
+    Endocannabinoide 2-AG und Anandamid, waehrend der akuten Erkrankung:
+    [[37713293]] und [[36851787]] (200 Patienten gegen 35 Gesunde). OEA und
+    PEA sind keine klassischen Endocannabinoide - sie binden CB1 und CB2
+    nicht - und waren dort nicht die gemessene Groesse.
+
+    GEAENDERT AM 05.12.2026, und zwar ein Kernsatz in MUSS - was dieser Test
+    sonst nicht erlaubt. Der Grund: Er hielt eine inhaltlich FALSCHE
+    Formulierung fest. Festgenagelt war 'keine Messung am Menschen
+    auffindbar'. Laut PubMed gibt es die Messung, und sie bestimmt PEA und
+    OEA eigens mit: 39174572 (Velasco u. a., Sci Rep 2024, DOI
+    10.1038/s41598-024-70172-5) - 18 Gesunde (Proben von vor Juni 2019), 30
+    Erkrankte sechs bis zehn Tage nach Symptombeginn, 16 beschwerdefrei
+    Genesene 30 bis 60 Tage nach dem positiven Test; massenspektrometrisch
+    Anandamid, 2-AG, PEA und OEA. Bei den Genesenen lag PEA niedriger als
+    bei den Gesunden (nach Alter und Geschlecht gerechnet etwa auf der
+    Haelfte), Anandamid niedriger als bei den akut Erkrankten; OEA
+    unveraendert, aber mit CRP korreliert; 2-AG in beiden Patientengruppen
+    erhoeht. Der Test hat also keine Verneinung bewacht, sondern eine
+    Ueberziehung konserviert. Neu verlangt sind die Offenlegungszeile und
+    die vier gemessenen Stoffe; neu VERBOTEN sind die alte
+    Ueberschriftzeile und jede Ausweitung auf Post-COVID-Betroffene - die
+    16 waren genesen und beschwerdefrei. Die alte Fassung steht ab jetzt in
+    tests/verneinungen.py in VERSAGT, damit sie nicht zurueckkommt.
 
 (b) Gemessen ist PEA als MITTEL: [[36084236]] waehrend der Erkrankung (stand
     seit demselben Tag auf der Seite, aber NUR im Interleukin-Reiter - der
@@ -44,9 +63,14 @@ EXE = _CHROME
 SEITE = sys.argv[1] if len(sys.argv) > 1 else 'file://' + HIER + '/page.html'
 QUELLE = HIER + '/page.html'   # 15.11.: war die Arbeitsdatei, nicht der Pruefling
 
-NEU = ['36851787', '37189728', '36676175']
+NEU = ['36851787', '37189728', '36676175', '39174572']
 MUSS = [
-    'keine Messung am Menschen auffindbar',   # die ehrliche erste Haelfte
+    # 05.12.2026: Hier stand 'keine Messung am Menschen auffindbar' als
+    # Kernaussage. Der Satz ist falsch (siehe Dateikopf), und ein Test darf
+    # keine falsche Formulierung konservieren. An seine Stelle treten die
+    # Offenlegung und der Befund, der ihn widerlegt.
+    'Bis zum 05.12.2026 stand hier',
+    'Anandamid, 2-AG, PEA und OEA',
     'keine klassischen Endocannabinoide',
     'für den Riechverlust wirksam',
     'für die Riechverzerrung kaum',
@@ -60,6 +84,26 @@ VERBOTEN = [
     'PEA senkt die Entzündung nach COVID',  # Wirkung als Tatsache
     'PEA-Spiegel sinken nach',            # behauptete Pegelaenderung
     'PEA hilft gegen Long COVID',
+    # 05.12.2026: Die eine Messung gibt es, aber sie ist klein und an
+    # GENESENEN gemacht. Die Karte darf daraus keine Aussage ueber
+    # Post-COVID-Betroffene machen.
+    'bei Post-COVID-Betroffenen gemessen',
+]
+# WARUM EINE ZWEITE VERBOTSLISTE, gegen den QUELLTEXT statt gegen den
+# gerenderten Text: Die Ueberschriftzeilen dieser Karte stehen in <dt> und
+# werden per CSS in Grossbuchstaben gesetzt. inner_text() gibt die
+# UMGEWANDELTE Form zurueck - 'Die Pegel sind nicht gemessen' kommt dort
+# also nie vor, auch wenn es im Quelltext steht. Beim Sabotieren am
+# 05.12.2026 habe ich genau das gebaut, und die Regel blieb stumm. Eine
+# Ueberschrift prueft man deshalb am Quelltext.
+# Der zweite Eintrag traegt bewusst das Wort 'entwickeln' mit: Die
+# Offenlegungszeile der Karte enthaelt denselben Satz im Konjunktiv ('dazu
+# SEI keine Messung...'), und ohne diesen Vorspann wuerde die Regel auf die
+# Offenlegung selbst anschlagen.
+VERBOTEN_QUELLE = [
+    '<dt>Die Pegel sind nicht gemessen</dt>',
+    'entwickeln, dazu ist keine Messung am Menschen auffindbar',
+    'ist nicht belegt \u2013 dazu ist keine Messung auffindbar',
 ]
 
 
@@ -71,6 +115,9 @@ async def main():
             probleme.append('Beleg %s fehlt im Verzeichnis' % p)
         if ('[[%s]]' % p) not in S:
             probleme.append('Beleg %s wird nicht benutzt' % p)
+    for v in VERBOTEN_QUELLE:
+        if v in S[200000:]:
+            probleme.append('alte Fassung steht wieder im Quelltext: %s' % v)
 
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=EXE, args=['--no-sandbox'])

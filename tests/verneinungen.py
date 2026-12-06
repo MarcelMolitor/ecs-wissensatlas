@@ -39,6 +39,22 @@ Ueberziehung konserviert - und das ist die eine Lage, in der ein Test
 nachgeben muss. Der neue Kernsatz sagt, was stimmt: Verabreicht hat den Stoff
 niemand in einer kontrollierten Pruefung. Die alte Formulierung steht ab
 jetzt in VERSAGT, damit sie nicht zurueckkommt.
+
+NEUE ZEILE AM 05.12.2026 in VERSAGT: die Karte "Und was ist mit PEA und
+OEA?" sagte, zu den PEA- und OEA-Spiegeln nach COVID-19 sei keine Messung am
+Menschen auffindbar. Es gibt eine, und sie bestimmt beide Stoffe eigens mit
+(39174572). Bewacht sind alle drei Fundstellen derselben Verneinung:
+Ueberschriftzeile, Textsatz, Schlusssatz.
+
+GEAENDERT AM 05.12.2026, und zwar nur ein ANKER - kein Kernsatz und keine
+verbotene Formulierung. Die Zeile "Post-COVID-Messung" in VERSAGT hing an
+der Zitatstelle [[43131685]], die genau einmal vorkam. Seit heute zitiert
+eine zweite Karte dieselbe Arbeit - richtig so -, und der Anker war
+mehrdeutig. Die Regel hat das selbst gemeldet. Neuer Anker ist die
+Offenlegungszeile der Karte; die verbotenen Saetze sind unveraendert, und
+das Fenster deckt jetzt mehr ab als vorher. MERKEN: Eine Nummer ist als
+Anker nur so lange eindeutig, wie die Seite sie nur einmal zitiert - und
+eine gute Seite zitiert eine gute Arbeit mehrfach.
 """
 import io
 import os
@@ -869,6 +885,94 @@ NACHGESEHEN = {
          'ueberall Nebenmessgroesse. Die Verneinung der Seite haelt also, '
          'und sie ist richtig gebaut: Sie steht als Befund der Uebersicht '
          'da, nicht als eigene Behauptung der Seite.', 0),
+        ('T-Zell-Untergruppen bei Cannabiskonsumierenden in PubMed, '
+         'weil die Immunzell-Karte sagte, dazu gebe es EINE Arbeit aus '
+         '2002 und sonst nichts - "die Frage ist nicht gestellt '
+         'worden". Gestellt ist sie dreimal: 29471387 (Manuzak u. a., '
+         'Clin Infect Dis 2018, DOI 10.1093/cid/cix1116) - 198 Menschen '
+         'mit HIV unter Therapie, Konsum am THC-Abbauprodukt im Blut '
+         'gemessen und vierstufig eingeteilt, bei der staerksten Stufe '
+         'seltener aktivierte CD4- und CD8-Zellen (HLA-DR+CD38+), '
+         'seltener mittlere und nicht-klassische Monozyten, seltener '
+         'IL-23- und TNF-alpha-abgebende Zellen. 37606598 (Falcinelli '
+         'u. a., J Infect Dis 2023, DOI 10.1093/infdis/jiad364) - '
+         'zweite Gruppe mit HIV unter Therapie gegen passend '
+         'ausgewaehlte Nichtkonsumierende, mehr unerfahrene und weniger '
+         'Effektor-, erschoepfte und gealterte T-Zellen, HIV-gerichtete '
+         'Antwort und eingebautes Virus-Erbgut unveraendert. 33310155 '
+         '(Andersen u. a., J Psychosom Res 2021, DOI '
+         '10.1016/j.jpsychores.2020.110326) - 62 junge Erwachsene, '
+         'AUSSERHALB von HIV, bei Rauchenden deutlich mehr GPR15 auf '
+         'den Helferzellen, Tabak und Cannabis zugleich gemessen. Alle '
+         'drei sind Querschnitt ohne Zuteilung, keine prueft CB2. NICHT '
+         'gefallen ist der Absatz darueber: Die T-Zell-ZAHLEN bleiben '
+         'in den meisten klinischen Studien unveraendert - hier sind '
+         'Untergruppen und Aktivierungszustaende gezaehlt, eine andere '
+         'Messung. Belegstufe bleibt schwach.', 1),
+        ('Endocannabinoide bei Post-COVID-Betroffenen in PubMed, weil '
+         'die Fatigue-Karte "Was bei Post-COVID nicht gemessen wurde" '
+         'sagte, es gebe KEINE Arbeit, die das gegen Gesunde gemessen '
+         'haette. Suche (endocannabinoid ODER anandamide ODER '
+         '2-arachidonoylglycerol) x (long COVID ODER post-COVID ODER '
+         'post-acute COVID-19 syndrome): 11 Treffer, alle elf '
+         'durchgesehen. GENAU EINER misst Endocannabinoide bei '
+         'Betroffenen: 43131685 (Dunstan u. a., EBioMedicine 2026, DOI '
+         '10.1016/j.ebiom.2026.106591) - Fall-Kontroll-Vergleich, 65 '
+         'Menschen mit Long COVID gegen 64 von COVID-19 Genesene, nach '
+         'Alter, Geschlecht und BMI zusammengestellt, Serum und Urin '
+         'per NMR plus GEZIELTE Steroid- UND Endocannabinoid-Messung, '
+         'dazu NfL und GFAP. Berichtet ist im Abstract nur die '
+         'Trennung der Gruppen (AUC 0,808) und was sie traegt: mehr '
+         'GlycA, weniger Cortisol und Cortison, Verschiebungen im '
+         'Aminosaeurestoffwechsel. WAS DER ENDOCANNABINOID-TEIL ERGAB, '
+         'STEHT DORT NICHT - der Zustand ist also "geprueft und nicht '
+         'berichtet", nicht "nie geprueft". Diese Arbeit stand schon '
+         'in der Quellenliste der Seite und seit dem 04.12.2026 in der '
+         'Bilanzkarte desselben Reiters; nur diese Karte kannte sie '
+         'nicht. Die zehn anderen Treffer, einzeln nachgesehen und '
+         'keiner eine solche Messung: 40480300 (Basu u. a., Am J Med '
+         'Sci 2025, DOI 10.1016/j.amjms.2025.06.003) misst AEA und '
+         '2-AG, aber bei AKUTER COVID-19-Pneumonie mit Atemversagen, '
+         'nicht nach der Infektion; 39651728, 38542177, 38202234, '
+         '36831374, 36455453, 35893119, 36530177, 33769552 und '
+         '35382075 sind Uebersichten und Vorschlagsarbeiten ohne '
+         'eigene Messung an Betroffenen. Die Verneinung zu ME/CFS ist '
+         'davon nicht beruehrt und behaelt ihr Datum vom 04.12.2026.', 1),
+        ('Die letzte grosse UNDATIERTE Klassenverneinung der Seite geprueft: '
+         '"kein einziger positiver Modulator hat je eine Studie erreicht". '
+         'Register, Intervention "allosteric modulator OR ZCZ011 OR GAT211 '
+         'OR GAT229 OR Ec21a OR CB1 PAM OR CB2 PAM OR ZYN002 OR nimacimab '
+         'OR ART27.13": 40 Studien, darunter KEIN positiver Modulator eines '
+         'Cannabinoid-Rezeptors. Die 40 betreffen allosterische Modulatoren '
+         'anderer Rezeptoren (mGluR2/3, mGluR5, Muskarin-M1, Nikotin-Alpha7, '
+         'NMDA); die einzigen Cannabinoid-Eintraege sind ZYN002 und '
+         'Nimacimab, beide auf der Seite schon gefuehrt. Die Aussage steht '
+         'also - sie traegt jetzt nur ihr Datum. Ein undatierter Satz ueber '
+         'die ganze Welt ist auf dieser Seite ein Versprechen ohne Deckung, '
+         'auch wenn er stimmt.', 1),
+        ('IRRTUM VON MIR, festgehalten, weil er beinahe eine RICHTIGE Stelle '
+         'beschaedigt haette: Ich hielt Nimacimab fuer einen zweiten '
+         'gepruefen MODULATOR und damit den Satz "Als Arzneimittel geprueft '
+         'wurde dieser Weg einmal: ZYN002" fuer zu eng. Nachgelesen: Die '
+         'Uebersicht, die die Seite bei Nimacimab selbst zitiert (42618986, '
+         'Talebloo u. a., Expert Opin Investig Drugs 2026, DOI '
+         '10.1080/13543784.2026.2713043), fuehrt ihn unter den peripheren '
+         'CB1-ANTAGONISTEN und nennt ihn "an antibody-based approach"; eine '
+         'zweite Uebersicht (33595385, Rohbeck u. a., Physiology 2021, DOI '
+         '10.1152/physiol.00029.2020) listet monoklonale Antikoerper '
+         'ausdruecklich GETRENNT von negativen und positiven allosterischen '
+         'Modulatoren. Die Seite beschreibt ihn richtig als blockierenden '
+         'Antikoerper. Haette ich meiner Vermutung geglaubt, waere das der '
+         'erste Fehler dieser Reihe gewesen, den nicht die Seite hatte, '
+         'sondern ich eingebaut haette. Die zweite Uebersicht ist neu als '
+         'Quelle aufgenommen.', 0),
+        ('Noch ein Fehler von mir, gefunden von der Browserpruefung und '
+         'nicht vom Nachdenken: Der neue Satz stand NICHT in einem '
+         'cite()-Aufruf, und darum blieben "[[" plus PMID plus "]]" als '
+         'Text in der Karte stehen, fuer jeden Leser sichtbar. In der '
+         'Quelldatei sieht eine solche Klammer genauso aus wie jede andere; '
+         'nur das Rendern zeigt den Unterschied. Der geprueffte Teil liegt '
+         'jetzt in seinem eigenen cite().', 0),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -982,6 +1086,58 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 05.12.2026: Die Karte c-covid-pea ("Und was ist mit PEA und OEA?",
+    # Reiter COVID-19) trug die Ueberschriftzeile "Die Pegel sind nicht
+    # gemessen" und sagte im Text, wie sich die PEA- und OEA-Spiegel nach
+    # einer Erkrankung entwickeln, dazu sei keine Messung am Menschen
+    # auffindbar; der Schlusssatz derselben Karte wiederholte das. Es gibt
+    # eine, und sie bestimmt PEA und OEA eigens mit: 39174572 (Velasco
+    # u. a., Sci Rep 2024, DOI 10.1038/s41598-024-70172-5) - 18 Gesunde,
+    # 30 akut Erkrankte und 16 beschwerdefrei Genesene 30 bis 60 Tage nach
+    # dem positiven Test, massenspektrometrisch Anandamid, 2-AG, PEA und
+    # OEA. Bei den Genesenen lag PEA niedriger als bei den Gesunden (nach
+    # Alter und Geschlecht gerechnet etwa auf der Haelfte).
+    # VERBOTEN SIND BEIDE HAELFTEN - Textsatz und Schlusssatz - plus die
+    # Ueberschriftzeile, denn eine Korrektur, die nur eine davon trifft,
+    # waere halb; genau dieser Fehlertyp ist der haeufigste dieser Seite.
+    # ANKER ist die Offenlegungszeile der Karte. Das Fenster reicht bis in
+    # den Schlusssatz, damit es alle drei Fundstellen deckt - gemessen,
+    # nicht geschaetzt: der Schlusssatz liegt 2740 Zeichen hinter dem Anker,
+    # das Kartenende 3542. Mit 1900 war das Fenster zu kurz, und die
+    # Sabotage des Schlusssatzes schlug nicht an. Eine Zahl, die man nicht
+    # nachmisst, macht eine Regel halb. Der
+    # Protokolleintrag referiert denselben Fehler, liegt aber 300 000
+    # Zeichen vor der Karte und damit ausserhalb des Fensters; beides ist
+    # durch Sabotage nachgeprueft - einmal mit wieder eingebauter alter
+    # Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, wie sich ihre Spiegel',
+     u'COVID-19 / "Und was ist mit PEA und OEA?"', 800, 3000,
+     [u'dazu ist keine Messung am Menschen auffindbar',
+      u'ist nicht belegt \u2013 dazu ist keine Messung auffindbar',
+      u'<dt>Die Pegel sind nicht gemessen</dt>']),
+    # 05.12.2026: Die Karte zu den Immunzellen (Reiter Immunsystem, Abschnitt
+    # "Was am Menschen wirklich gemessen ist") sagte, eine Abfrage nach
+    # T-Zell-Untergruppen bei Cannabiskonsumierenden liefere in PubMed EINE
+    # einzige Arbeit aus dem Jahr 2002, es gebe keine neuere Erhebung, und
+    # "die Frage ist nicht gestellt worden". Laut PubMed ist sie dreimal
+    # gestellt: 29471387 (198 Menschen mit HIV unter Therapie, Konsum am
+    # THC-Abbauprodukt gemessen, seltener aktivierte CD4- und CD8-Zellen),
+    # 37606598 (zweite HIV-Gruppe gegen passende Nichtkonsumierende, mehr
+    # unerfahrene und weniger erschoepfte T-Zellen) und 33310155 (62 junge
+    # Erwachsene ausserhalb von HIV, mehr GPR15 auf den Helferzellen). Zwei
+    # der drei sind juenger als 2017, und die Verneinung stand UNDATIERT da -
+    # genau die Bauart, die altert, ohne dass jemand sie anfasst. Verboten
+    # sind deshalb beide Haelften: die Zahlbehauptung und der Schlusssatz,
+    # denn eine Korrektur, die nur die eine trifft, waere halb.
+    # ANKER ist die Offenlegungszeile der Karte. Der Protokolleintrag oben
+    # referiert denselben Fehler im Konjunktiv ("liefere", "es gebe") und
+    # ohne diesen Vorspann, schlaegt also nicht auf sich selbst an; beides
+    # ist durch Sabotage nachgeprueft - einmal mit wieder eingebauter alter
+    # Fassung, einmal mit entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, eine Abfrage nach',
+     u'Immunzellen / "Was am Menschen wirklich gemessen ist"', 900, 900,
+     [u'eine einzige Arbeit, aus dem Jahr 2002',
+      u'Die Frage ist nicht beantwortet \u2013 sie ist nicht gestellt worden']),
     # 05.12.2026: Die Karte k-tumor ("Tumorwachstum", Reiter Krebs) nannte
     # am Menschen nur die Pilotstudie von 2006 (16804518, neun Patienten,
     # THC in den Tumor, Phase 1) und schloss daraus, es liege KEINE
@@ -1548,9 +1704,24 @@ VERSAGT = [
     # gemacht: 43131685 (EBioMedicine, online 03.12.2026), 65 Long COVID gegen
     # 64 Genesene, gezieltes Endocannabinoid-Profil im Serum. Fuer ME/CFS bleibt
     # die Verneinung richtig - sie hat jetzt ein Datum.
-    # ANKER ist die Zitatstelle [[...]], nicht die Nummer: die steht auch in der
-    # Quellenliste, rund 300 000 Zeichen vor der Karte.
-    ('[[43131685]]', 'Post-COVID-Messung', 2400, 600,
+    # ANKER UMGESTELLT am 05.12.2026, und zwar weil der alte seine
+    # Eindeutigkeit verloren hat: Er war die Zitatstelle [[43131685]], und
+    # die stand genau einmal - in dieser Karte. Seit heute zitiert die
+    # Fatigue-Karte zur Post-COVID-Messung dieselbe Arbeit, voellig zu
+    # recht, und damit stand der Anker zweimal. Die Regel hat das selbst
+    # gemeldet ('das Fenster liegt dann irgendwo') und hatte recht: Ein
+    # Anker, den eine zweite Karte mitbenutzt, ist kein Anker mehr. Der
+    # neue ist die Offenlegungszeile DIESER Karte - sie kommt einmal vor
+    # und gehoert nur ihr. NICHT ABGESCHWAECHT: Die drei verbotenen Saetze
+    # bleiben Wort fuer Wort dieselben, und das Fenster deckt jetzt die
+    # GANZE Karte ab (Kartenanfang 1386 Zeichen vor dem Anker, Kartenende
+    # 1942 danach). Das alte Fenster lag um die Zitatstelle, also 824
+    # Zeichen weiter vorn, und endete 224 Zeichen VOR der
+    # Offenlegungszeile - alles, was hinter ihr steht, war ungedeckt.
+    # Nachgeprueft durch Sabotage: alle drei Saetze einzeln wieder
+    # eingebaut, jeder schlaegt an; dazu einmal mit entferntem Anker.
+    ('Bis zum 04.12.2026 stand hier, ohne diese Messung wisse niemand',
+     'Post-COVID-Messung', 1400, 1900,
      ['Ohne diesen Schritt weiß niemand',
       'weiß niemand, ob dort überhaupt etwas verändert ist',
       'gegen gesunde Vergleichspersonen']),
@@ -1640,6 +1811,36 @@ VERSAGT = [
     ('Bis zum 04.12.2026 setzte der Trichter hier ein H\u00e4kchen',
      'CB2 / Arterienverkalkung', 700, 700,
      ['kein einziger Wirksamkeitsnachweis am Menschen']),
+    # 05.12.2026: Die Fatigue-Karte "Was bei Post-COVID nicht gemessen
+    # wurde" sagte, fuer die Zeit nach der Infektion fehle, was bei akutem
+    # COVID-19 gut untersucht ist: Es gebe KEINE Arbeit, die bei
+    # Post-COVID-Betroffenen Endocannabinoide gegen Gesunde gemessen haette,
+    # und ob das System dort ueberhaupt veraendert sei, sei damit offen.
+    # Genau dieser Satz ist am 04.12.2026 in der Bilanzkarte f-bilanz
+    # DESSELBEN Reiters richtiggestellt worden - diese Karte blieb stehen.
+    # Es gibt die Messung: 43131685 (Dunstan u. a., EBioMedicine 2026, DOI
+    # 10.1016/j.ebiom.2026.106591), 65 Menschen mit Long COVID gegen 64 von
+    # COVID-19 Genesene, Serum und Urin per NMR plus gezielte Steroid- und
+    # Endocannabinoid-Messung. Sie stand schon in der Quellenliste dieser
+    # Seite: keine fehlende Quelle, sondern eine fehlende Zuordnung.
+    # VERBOTEN SIND BEIDE HAELFTEN - der Satz und die UEBERSCHRIFT. Die
+    # Ueberschrift behauptete dasselbe in drei Worten und haette eine
+    # Korrektur, die nur den Satz trifft, lautlos ueberlebt; genau so ist
+    # dieser Fehler ueberhaupt entstanden. Die Ueberschrift liegt 360
+    # Zeichen VOR dem Anker, deshalb reicht das Fenster 400 nach vorn.
+    # ANKER ist die Offenlegungszeile der Karte, nicht [[43131685]]: die
+    # Nummer steht zweimal (Quellenliste und Karte), das Fenster laege dann
+    # irgendwo. Der Protokolleintrag oben referiert denselben Fehler im
+    # Konjunktiv und ohne diesen Vorspann, schlaegt also nicht auf sich
+    # selbst an; beides ist durch Sabotage nachgeprueft - je einmal mit
+    # wieder eingebautem Satz, wieder eingebauter Ueberschrift und
+    # entferntem Anker.
+    (u'Bis zum 05.12.2026 stand hier, es gebe keine Arbeit',
+     u'f-postlücke / Post-COVID: Endocannabinoide gegen Vergleichsgruppe',
+     400, 1700,
+     [u'Es gibt keine Arbeit, die bei Post-COVID-Betroffenen '
+      u'Endocannabinoide gegen Gesunde gemessen h\u00e4tte',
+      u'Was bei Post-COVID nicht gemessen wurde']),
 ]
 
 # --- 2b) Der dritte Zustand des Trichters, inhaltlich --------------------
