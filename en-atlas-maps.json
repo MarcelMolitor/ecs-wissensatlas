@@ -1,0 +1,601 @@
+{
+  "source": {
+    "path": "index.html",
+    "blob": "d8dc28717651215231aa29a47703db7f756f7467"
+  },
+  "organs": [
+    {
+      "id": "brain",
+      "name": "Brain",
+      "sources": [
+        "2308954",
+        "7556170",
+        "11279497",
+        "7689702"
+      ],
+      "x": 200,
+      "y": 34,
+      "lx": 300,
+      "ly": 40,
+      "anchor": "start"
+    },
+    {
+      "id": "spinal",
+      "name": "Spinal cord",
+      "sources": [
+        "7556170",
+        "9472392",
+        "30422266",
+        "37648266",
+        "23273106"
+      ],
+      "x": 200,
+      "y": 98,
+      "lx": 300,
+      "ly": 100,
+      "anchor": "start"
+    },
+    {
+      "id": "lung",
+      "name": "Lung",
+      "sources": [
+        "7556170",
+        "35609784",
+        "36115751",
+        "39984952"
+      ],
+      "x": 176,
+      "y": 166,
+      "lx": 96,
+      "ly": 160,
+      "anchor": "end"
+    },
+    {
+      "id": "heart",
+      "name": "Heart & vessels",
+      "sources": [
+        "7556170",
+        "39800612",
+        "40686207",
+        "32752884",
+        "41638249"
+      ],
+      "x": 216,
+      "y": 182,
+      "lx": 300,
+      "ly": 178,
+      "anchor": "start"
+    },
+    {
+      "id": "liver",
+      "name": "Liver",
+      "sources": [
+        "16715087",
+        "28441459",
+        "39286879",
+        "42115075"
+      ],
+      "x": 178,
+      "y": 230,
+      "lx": 96,
+      "ly": 226,
+      "anchor": "end"
+    },
+    {
+      "id": "immune",
+      "name": "Immune system",
+      "sources": [
+        "7556170",
+        "7689702",
+        "11448490"
+      ],
+      "x": 226,
+      "y": 228,
+      "lx": 300,
+      "ly": 206,
+      "anchor": "start"
+    },
+    {
+      "id": "gut",
+      "name": "Digestive tract",
+      "sources": [
+        "16403786",
+        "20664638",
+        "27133395",
+        "33863856"
+      ],
+      "x": 204,
+      "y": 278,
+      "lx": 300,
+      "ly": 284,
+      "anchor": "start"
+    },
+    {
+      "id": "fat",
+      "name": "Adipose tissue",
+      "sources": [
+        "17284627",
+        "7556170",
+        "16186383",
+        "16684820",
+        "16570103",
+        "22087859"
+      ],
+      "x": 170,
+      "y": 304,
+      "lx": 96,
+      "ly": 302,
+      "anchor": "end"
+    },
+    {
+      "id": "skin",
+      "name": "Skin",
+      "sources": [
+        "17556587",
+        "42287607"
+      ],
+      "x": 116,
+      "y": 232,
+      "lx": 84,
+      "ly": 244,
+      "anchor": "end"
+    },
+    {
+      "id": "auge",
+      "name": "Eye",
+      "sources": [
+        "32607093",
+        "39474241",
+        "40838892",
+        "39630463",
+        "32852544",
+        "20805210",
+        "42524865",
+        "885679"
+      ],
+      "x": 186,
+      "y": 58,
+      "lx": 96,
+      "ly": 48,
+      "anchor": "end"
+    },
+    {
+      "id": "mund",
+      "name": "Mouth & saliva",
+      "sources": [
+        "35986066",
+        "40908802",
+        "42757244"
+      ],
+      "x": 200,
+      "y": 76,
+      "lx": 96,
+      "ly": 90,
+      "anchor": "end"
+    },
+    {
+      "id": "ohr",
+      "name": "Hearing",
+      "sources": [
+        "33364406",
+        "37254263",
+        "42312243"
+      ],
+      "x": 226,
+      "y": 56,
+      "lx": 300,
+      "ly": 70,
+      "anchor": "start"
+    },
+    {
+      "id": "brust",
+      "name": "Breast & milk",
+      "sources": [
+        "30150212",
+        "33469174",
+        "29630019",
+        "42512209"
+      ],
+      "x": 178,
+      "y": 196,
+      "lx": 96,
+      "ly": 196,
+      "anchor": "end"
+    },
+    {
+      "id": "eso",
+      "name": "Oesophagus",
+      "sources": [
+        "19068079",
+        "20425477"
+      ],
+      "x": 200,
+      "y": 140,
+      "lx": 300,
+      "ly": 140,
+      "anchor": "start"
+    },
+    {
+      "id": "nebenniere",
+      "name": "Adrenal gland",
+      "sources": [
+        "7556170",
+        "25839900",
+        "41713623",
+        "28842619"
+      ],
+      "x": 246,
+      "y": 244,
+      "lx": 300,
+      "ly": 232,
+      "anchor": "start"
+    },
+    {
+      "id": "niere",
+      "name": "Kidney",
+      "sources": [
+        "7556170",
+        "21810593",
+        "36949158",
+        "29399721",
+        "41866124"
+      ],
+      "x": 230,
+      "y": 252,
+      "lx": 300,
+      "ly": 256,
+      "anchor": "start"
+    },
+    {
+      "id": "pankreas",
+      "name": "Pancreas",
+      "sources": [
+        "7556170",
+        "18092149",
+        "21564460",
+        "42115075"
+      ],
+      "x": 186,
+      "y": 254,
+      "lx": 96,
+      "ly": 272,
+      "anchor": "end"
+    },
+    {
+      "id": "muskel",
+      "name": "Skeletal muscle",
+      "sources": [
+        "7556170",
+        "18716045",
+        "41869774"
+      ],
+      "x": 172,
+      "y": 400,
+      "lx": 96,
+      "ly": 400,
+      "anchor": "end"
+    },
+    {
+      "id": "repro",
+      "name": "Reproductive organs",
+      "sources": [
+        "7556170",
+        "12505702",
+        "27568210",
+        "10084956"
+      ],
+      "x": 200,
+      "y": 352,
+      "lx": 96,
+      "ly": 352,
+      "anchor": "end"
+    },
+    {
+      "id": "blase",
+      "name": "Bladder",
+      "sources": [
+        "19237176",
+        "26224382",
+        "20829244",
+        "32027882"
+      ],
+      "x": 200,
+      "y": 330,
+      "lx": 300,
+      "ly": 330,
+      "anchor": "start"
+    },
+    {
+      "id": "nerv",
+      "name": "Peripheral nerves",
+      "sources": [
+        "17558404",
+        "42085369",
+        "39016024",
+        "31793418",
+        "42219163"
+      ],
+      "x": 292,
+      "y": 306,
+      "lx": 300,
+      "ly": 306,
+      "anchor": "start"
+    },
+    {
+      "id": "gelenk",
+      "name": "Joints",
+      "sources": [
+        "18416822",
+        "25115332",
+        "24440992",
+        "18799087"
+      ],
+      "x": 233,
+      "y": 470,
+      "lx": 300,
+      "ly": 470,
+      "anchor": "start"
+    },
+    {
+      "id": "bone",
+      "name": "Bone",
+      "sources": [
+        "19805329",
+        "16204352",
+        "26055357",
+        "41658673"
+      ],
+      "x": 167,
+      "y": 452,
+      "lx": 96,
+      "ly": 452,
+      "anchor": "end"
+    }
+  ],
+  "brain": [
+    {
+      "id": "cortex",
+      "name": "Cerebral cortex",
+      "sources": [
+        "2308954",
+        "9472392"
+      ],
+      "density": 2,
+      "shape": "<path class=\"rshape\" d=\"M 58 148 C 46 100, 80 50, 138 40 C 196 30, 256 42, 292 74 C 322 100, 332 138, 312 164 C 300 182, 280 192, 258 193 C 252 210, 228 216, 202 212 C 178 208, 162 198, 154 190 L 118 190 C 84 190, 66 174, 58 148 Z\"/>",
+      "uneven": true
+    },
+    {
+      "id": "cingulate",
+      "name": "Cingulate gyrus",
+      "sources": [
+        "2308954",
+        "23273106",
+        "30296558",
+        "30422266",
+        "18077184"
+      ],
+      "density": 2,
+      "shape": "<path class=\"rshape\" d=\"M 126 96 C 156 60, 232 60, 262 104 L 253 109 C 228 74, 160 74, 135 102 Z\"/>",
+      "uneven": false
+    },
+    {
+      "id": "prefrontal",
+      "name": "Prefrontal cortex",
+      "sources": [
+        "9472392",
+        "42463794",
+        "27001846"
+      ],
+      "density": 2,
+      "shape": "<path class=\"rshape\" d=\"M 64 146 C 54 108, 82 62, 128 48 C 124 76, 112 98, 104 122 C 98 140, 84 152, 64 146 Z\"/>",
+      "uneven": false
+    },
+    {
+      "id": "striatum",
+      "name": "Basal ganglia",
+      "sources": [
+        "2308954",
+        "9472392"
+      ],
+      "density": 3,
+      "shape": "<ellipse class=\"rshape\" cx=\"150\" cy=\"120\" rx=\"34\" ry=\"22\" transform=\"rotate(-14 150 120)\"/>",
+      "uneven": true
+    },
+    {
+      "id": "pallidum",
+      "name": "Globus pallidus",
+      "sources": [
+        "2308954",
+        "9472392",
+        "10828533"
+      ],
+      "density": 3,
+      "shape": "<ellipse class=\"rshape\" cx=\"164\" cy=\"130\" rx=\"10\" ry=\"6\" transform=\"rotate(-14 164 130)\"/>",
+      "uneven": false
+    },
+    {
+      "id": "accumbens",
+      "name": "Nucleus accumbens",
+      "sources": [
+        "2308954",
+        "26504214",
+        "19103437"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"132\" cy=\"157\" rx=\"14\" ry=\"11\"/>",
+      "uneven": false
+    },
+    {
+      "id": "thalamus",
+      "name": "Thalamus",
+      "sources": [
+        "2308954",
+        "9472392",
+        "26514581",
+        "42818673"
+      ],
+      "density": 1,
+      "shape": "<ellipse class=\"rshape\" cx=\"202\" cy=\"134\" rx=\"24\" ry=\"17\"/>",
+      "uneven": true
+    },
+    {
+      "id": "insula",
+      "name": "Insular cortex",
+      "sources": [
+        "2308954",
+        "22066583",
+        "26514581",
+        "31828232"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"160\" cy=\"152\" rx=\"12\" ry=\"8\"/>",
+      "uneven": false
+    },
+    {
+      "id": "hypothalamus",
+      "name": "Hypothalamus",
+      "sources": [
+        "2308954",
+        "11298451",
+        "25707796",
+        "26468265",
+        "41038215",
+        "16239276",
+        "21849561",
+        "12832507"
+      ],
+      "density": 1,
+      "shape": "<ellipse class=\"rshape\" cx=\"186\" cy=\"162\" rx=\"13\" ry=\"9\"/>",
+      "uneven": false
+    },
+    {
+      "id": "amygdala",
+      "name": "Amygdala",
+      "sources": [
+        "9472392",
+        "2308954",
+        "12152079",
+        "19103437",
+        "25731744",
+        "27001846",
+        "25740517",
+        "42772587",
+        "40382500"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"178\" cy=\"186\" rx=\"13\" ry=\"10\"/>",
+      "uneven": false
+    },
+    {
+      "id": "olf",
+      "name": "Olfactory bulb",
+      "sources": [
+        "24509429",
+        "32316252",
+        "24802974"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"98\" cy=\"197\" rx=\"13\" ry=\"4.5\"/>",
+      "uneven": false
+    },
+    {
+      "id": "entorhinal",
+      "name": "Entorhinal cortex",
+      "sources": [
+        "9472392"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"193\" cy=\"199\" rx=\"13\" ry=\"5.5\" transform=\"rotate(10 193 199)\"/>",
+      "uneven": false
+    },
+    {
+      "id": "hippocampus",
+      "name": "Hippocampus",
+      "sources": [
+        "2308954",
+        "21747398",
+        "11279497",
+        "20159446"
+      ],
+      "density": 3,
+      "shape": "<ellipse class=\"rshape\" cx=\"210\" cy=\"184\" rx=\"22\" ry=\"10\" transform=\"rotate(10 210 184)\"/>",
+      "uneven": false
+    },
+    {
+      "id": "cerebellum",
+      "name": "Cerebellum",
+      "sources": [
+        "2308954",
+        "9472392",
+        "33497784",
+        "19447120",
+        "20159446",
+        "12055133",
+        "11298451"
+      ],
+      "density": 3,
+      "shape": "<path class=\"rshape\" d=\"M 250 190 C 292 184, 334 200, 338 221 C 341 242, 314 254, 284 252 C 259 250, 245 236, 247 213 Z\"/>",
+      "uneven": true
+    },
+    {
+      "id": "brainstem",
+      "name": "Brainstem",
+      "sources": [
+        "2308954",
+        "9472392"
+      ],
+      "density": 1,
+      "shape": "<path class=\"rshape\" d=\"M 206 196 C 202 220, 202 246, 206 272 C 208 284, 226 284, 228 272 C 232 246, 232 220, 230 196 Z\"/>",
+      "uneven": true
+    },
+    {
+      "id": "brech",
+      "name": "Vomiting centre",
+      "sources": [
+        "9472392",
+        "11606489",
+        "11440936",
+        "18227491"
+      ],
+      "density": 2,
+      "shape": "<ellipse class=\"rshape\" cx=\"224\" cy=\"256\" rx=\"5\" ry=\"7\"/>",
+      "uneven": false
+    },
+    {
+      "id": "nigra",
+      "name": "Substantia nigra",
+      "sources": [
+        "9472392",
+        "2308954"
+      ],
+      "density": 3,
+      "shape": "<ellipse class=\"rshape\" cx=\"210\" cy=\"215\" rx=\"4.5\" ry=\"3.5\"/>",
+      "uneven": false
+    },
+    {
+      "id": "vta",
+      "name": "Ventral tegmental area",
+      "sources": [
+        "9472392",
+        "27853201"
+      ],
+      "density": 0,
+      "shape": "<circle class=\"rshape\" cx=\"217\" cy=\"209\" r=\"3.5\"/>",
+      "uneven": false
+    },
+    {
+      "id": "pag",
+      "name": "Periaqueductal grey",
+      "sources": [
+        "9472392",
+        "15973410",
+        "16129456",
+        "31734950"
+      ],
+      "density": 0,
+      "shape": "<circle class=\"rshape\" cx=\"224\" cy=\"203\" r=\"5\"/>",
+      "uneven": false
+    }
+  ],
+  "silhouette": "M200 100 C175 100 150 104 138 112 C124 120 118 140 114 170 L102 270 C100 290 96 300 94 312 C92 322 102 326 106 316 L126 236 L134 190 L142 300 C144 330 146 350 150 370 L156 520 C156 534 178 534 178 520 L190 390 L200 380 L210 390 L222 520 C222 534 244 534 244 520 L250 370 C254 350 256 330 258 300 L266 190 L274 236 L294 316 C298 326 308 322 306 312 C304 300 300 290 298 270 L286 170 C282 140 276 120 262 112 C250 104 225 100 200 100 Z"
+}
