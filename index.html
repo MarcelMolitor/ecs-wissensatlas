@@ -1136,6 +1136,23 @@ td code{font-family:var(--f-mono);font-size:13px;color:var(--cb1)}
 .lab-ctl small{color:var(--muted);font-size:12px}
 .lab-view{display:grid;gap:10px;min-width:0}
 .lab-view canvas{display:block;width:100%}
+/* Reiter Einsatzgebiete (12.12.2026) */
+.eg-tools{display:grid;gap:10px;margin:4px 0 14px}
+.eg-weg{display:flex;flex-wrap:wrap;gap:6px}
+.eg-legende{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.eg-legende b{font-family:var(--f-mono);font-weight:700}
+.eg-list{display:grid;gap:10px}
+.eg-row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.eg-row h4{margin:0 0 6px;font-family:var(--f-display);font-size:16.5px;line-height:1.25}
+.eg-ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.eg-li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 10px;font-size:13.5px;align-items:baseline}
+.eg-li .eg-w{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eg-li .eg-b{min-width:0}
+.eg-li .eg-l{color:var(--muted)}
+.eg-li .eg-z{display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.eg-li .eg-m{font-family:var(--f-mono);font-weight:700;color:var(--c)}
+.eg-leer{color:var(--muted);font-size:14px}
+@media (max-width:520px){.eg-li{grid-template-columns:minmax(0,1fr)}}
 .lab-note{font-size:12.5px;color:var(--muted)}
 .lab-presets{display:grid;gap:6px;margin:2px 0 16px}
 .lab-ctl-l{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -3196,6 +3213,7 @@ const NEU = [
   ['Korrektur','<b>Vier Wirkstufen standen über ihrem eigenen Text – und der Skala fehlte ein Zustand.</b> Die Regel der Körperkarte sagt: Befunde nur aus Tier- oder Zellversuch erreichen höchstens „schwach“. Geprüft wurde sie bisher an einer Namensliste, nicht an allen 173 Organfeldern. Beim Nachzählen trugen vier eine zu hohe Stufe: CBDA am Darm über einem reinen Tierversuch, CBDV im Gehirn über einem Humanergebnis, das <i>nicht</i> besser war als Placebo, Metamizol am Rückenmark (dieselbe Schieflage wie bei Paracetamol, der dort längst korrigiert war) und AEF0117 im Gehirn, dessen eigener Text sagt, am Menschen sei nicht das Gehirn geprüft worden. Bei ZYN002 steht das Gehirn jetzt auf „nicht untersucht“, denn dort ist es eine Annahme des Herstellers. CBD im Gehirn behält seine Stufe, nennt jetzt aber die Humanbelege, auf denen sie beruht – vorher stützte sich die Stufe auf den Tierversuch, während die besten Belege ungenannt blieben. Dabei zeigte sich eine Lücke in der Skala selbst: Für „geprüft und nichts gefunden“ gab es keine ehrliche Stufe – „nicht untersucht“ wäre falsch, „schwache Wirkung“ auch. Es gibt jetzt <b>„Geprüft, keine Wirkung“</b>. Das erste Feld, das sie braucht, ist die Niere unter Monlunabant.'],
   ['Korrektur','<b>Ein Satz von mir, ein paar Stunden alt und falsch.</b> Im MAGL-Teil des Wirkstoff-Labors stand: „In den Prüfungen am Menschen war er verträglich – nur wirksam war er nicht.“ Das widerspricht den eigenen Daten der Seite zwei Klicks weiter. Von zehn Gebieten ist genau eines veröffentlicht und gescheitert; vier wurden geprüft und nie berichtet, vier nach einer, drei oder vier Personen abgebrochen. Die Seite schreibt selbst, drei Teilnehmerinnen trügen keine Aussage – weder über die Wirkung noch über die Verträglichkeit –, und die eine Studie, deren Hauptzielwert die Verträglichkeit <i>war</i>, wurde nie berichtet. Gefunden hat den Satz nicht ich, sondern ein Dauertest, der etwas Anderes prüfte.'],
   ['Geändert','<b>Die absoluteste Verneinung dieser Seite stand ohne Datum da – sie stimmt, und jetzt steht dabei, wann jemand nachgesehen hat.</b> Auf der Nimacimab-Karte steht, es gebe zu diesem CB1-Antikörper keine einzige Arbeit mit eigenen Ergebnissen, erwähnt werde er genau einmal. Die Karte datierte ihre Registerabfrage, ihre Literaturabfrage aber nicht – auf derselben Karte, im selben Absatz. Nachgesehen am 04.12.2026: Die Suche nach dem Stoffnamen in der medizinischen Fachliteratur liefert genau einen Treffer, die Übersicht von 2026, die schon dastand; die beiden früheren Namen des Antikörpers, Namacizumab und RYI-018, liefern keinen. Die Aussage bleibt also Wort für Wort stehen – geändert ist allein, dass sie nachprüfbar wird. Verneinungen altern, ohne dass sich auf der Seite etwas ändert; eine undatierte ist deshalb keine Angabe, sondern ein Versprechen. Der Wächter der Karte verlangt den Stempel von jetzt an mit.'],
+  ['Neu','<b>Ein eigener Reiter „Einsatzgebiete“: alle Krankheiten an einer Stelle.</b> Bisher standen die Krankheiten, bei denen ein Ansatz über dieses System versucht wurde, an zwei Orten – in der Medizin-Tabelle und, nach Angriffspunkt getrennt, in den vier Auswahllisten des Wirkstoff-Labors. Wer wissen wollte, was es zu einer bestimmten Krankheit insgesamt gibt, musste fünf Listen durchgehen. Der neue Reiter unter Praxis ordnet alles nach Krankheit, lässt sich durchsuchen und nach Weg filtern und führt jeden Eintrag zurück an seine Stelle. Er hat keine eigenen Daten und keine eigenen Aussagen: Er liest dieselben Einträge und zeigt ihren Stand mit denselben Regeln wie der Trichter im Labor – geprüft und gescheitert, geprüft und nie berichtet, läuft noch, nie angefangen.'],
   ['Neu','<b>Zwei Krankheiten, die im CB2-Einsatzgebiet fehlten – und bei einer davon kannte die Seite den Wirkstoff überhaupt nicht.</b> Die CB2-Liste war mit vierzehn Einträgen die längste und hatte trotzdem Lücken. Die erste ist <b>Alzheimer</b>: Ein CB2-Aktivator, der auf dieser Seite bis heute nullmal vorkam, ist am Menschen zweimal geprüft worden – zuletzt in Phase 2 an 48 Menschen an sechs Orten, abgeschlossen im Februar 2026. Berichtet ist nichts, und in der Fachliteratur gibt es zu seinem klinischen Namen genau einen Treffer: einen Leitartikel, der ihn in einer Aufzählung nennt. Dazu kommt ein Befund, der die Zeile ehrlicher macht, als sie sonst wäre – der Stoff verhält sich am Rezeptor messbar anders als die übrigen Stoffe dieser Liste. Aus dem Scheitern der anderen folgt für ihn also nichts, und sein eigenes Ergebnis kennt niemand. Die zweite ist die <b>Kniearthrose</b>, und sie bringt einen Zustand mit, den diese Liste noch nicht kannte: 39 Menschen, placebokontrolliert, abgeschlossen im September 2011, nie veröffentlicht, keine Registerergebnisse – und doch weiß das Feld, wie es ausging. Spätere Tierarbeiten anderer Autoren erwähnen im ersten Satz, der Stoff habe weder geschadet noch geholfen. Ein Nein, das seit Jahren weitergegeben wird von Leuten, die es nicht nachlesen können, weil es keine Quelle gibt. Dieser Eintrag behauptet darum nicht, das Ergebnis zu kennen – er sagt, dass andere es zu kennen angeben, und das ist ein Unterschied, auf den es hier ankommt.'],
   ['Neu','<b>Fünf Krankheiten, die im FAAH-Einsatzgebiet fehlten – und die kürzeste Liste der Seite zeigt jetzt, was sie eigentlich zeigen soll.</b> Nach dem CB1-Einsatzgebiet war die FAAH-Liste mit neun Krankheiten die kürzeste. Eine Abfrage über die <b>ganze Wirkstoffklasse</b> statt über einzelne Stoffe – sieben Hemmer, 33 Studien – brachte fünf weitere, alle am Menschen geprüft. Vier von ihnen stehen allein im Register, weil nie jemand berichtet hat, was herauskam: der Nervenschmerz nach Querschnittlähmung (25 Menschen, 2015 abgeschlossen, in PubMed existiert zu diesem Stoff nur die erste Gabe an 51 Gesunde), zweimal <b>Schlaf</b> mit Schlaflaborwerten als Zielgröße statt als Nebenbefund, der Krebsschmerz (nach fünf Teilnehmenden abgebrochen) und das Tourette-Syndrom, das im Fließtext dieser Seite schon richtig stand. Die Schlaf-Lücke ist die unangenehmste: Schlaf ist das, was Menschen mit diesem System am stärksten verbinden – es gibt am Menschen gemessene Schlaflaborwerte unter einem FAAH-Hemmer, und niemand weiß, was sie zeigen. Die fünfte ist der lehrreichste Eintrag der Liste: Bei der sozialen Angststörung, 149 Teilnehmende über zwölf Wochen, wurde der Hauptzielwert <b>verfehlt</b> – und zwei Nebenzielwerte waren bedeutsam. Aus genau dieser Lage werden Erfolgsmeldungen gemacht; die Nebenzielwerte weglassen wäre derselbe Fehler in die andere Richtung. Die Autoren vermuten selbst, die Dosisstufe habe das Enzym nicht vollständig gehemmt – und die Studie, die das geklärt hätte, gibt es nicht. Von vierzehn Krankheiten tragen jetzt sechs ein veröffentlichtes Ergebnis und acht keines. Ein Vergleich lohnt sich zum Schluss: Tourette steht in beiden Enzymlisten. Beim anderen Enzym ist es der einzige Eintrag mit einem veröffentlichten Ergebnis, bei diesem sind es fünf Teilnehmende.'],
   ['Neu','<b>Sechs Krankheiten, die im CB1-Einsatzgebiet fehlten – darunter die zwei größten Programme, die es je gab.</b> Die Auswahlliste im Wirkstoff-Labor führte zwölf Krankheiten; im Studienregister stehen zu den CB1-Blockern 62 Studien. Es fehlte vor allem der <i>Rauchstopp</i>, nach dem Übergewicht das größte Programm überhaupt – über 8500 Menschen in sechs Studien. Und dieser Eintrag ist der einzige der ganzen Liste mit einem Zustand, den es sonst nirgends gibt: <b>Es hat gewirkt und wurde trotzdem beendet.</b> Nach einem Jahr war die Chance aufzuhören etwa anderthalbmal so groß wie unter dem Scheinmittel, der Rückfallschutz ebenfalls besser. Aufgehört wurde nicht, weil es nicht wirkte, sondern weil derselbe Stoff am Übergewicht Depressionen und Suizidalität auslöste. Dasselbe Bild beim <i>Typ-2-Diabetes</i>: Der Langzeitzucker sank messbar, und auffällig viele dieser Phase-3-Studien tragen im Register ein Abbruchdatum von Anfang 2009 – dem Zeitpunkt der Marktrücknahme. Bei der <i>Alkoholabhängigkeit</i> dagegen wurde es wirklich geprüft und verfehlte sein Ziel, an 260 Menschen nach dem Entzug. Der eigentliche Fund steckt aber in den letzten drei: <i>Querschnittlähmung, Schlaganfall und Post-COVID</i>. Siebzehn Jahre nach der Marktrücknahme gibt ein einzelner spanischer Auftraggeber denselben Stoff wieder Menschen – drei Richtungen, die mit Gewicht nichts zu tun haben, zwei davon beginnen in diesen Tagen. Veröffentlicht ist zu keiner ein Ergebnis. Das ist die einzige Stelle dieser Seite, an der dieser Weg nach vorn zeigt, und sie zeigt dorthin ohne jede Zahl.'],
@@ -4802,6 +4820,7 @@ KNOW.splice(KNOW.findIndex(k => k.id === 'anwendung') + 1, 0,
   ['Warum THC das Gedächtnis trifft','Gut belegt','Im Hippocampus, der Gedächtniszentrale, sitzen besonders viele CB1-Rezeptoren. Dämpft THC dort die Glutamat- und GABA-Signale dauerhaft statt nur kurz, leidet das Kurzzeitgedächtnis. [[2308954]][[11279497]]']
  ].map(([t, ev2, txt]) => `<article class="card"><h3>${t}</h3><span class="sub">${ev2}</span><p>${cite(txt)}</p></article>`).join('')}</div>
  <div class="st-note" style="--c:var(--mid);margin-top:14px"><b>Einordnung:</b> Der Mechanismus zwischen Oxytocin und Anandamid stammt aus Tierversuchen. Beim Menschen ist nicht belegt, dass etwa ein Oxytocin-Nasenspray über Anandamid wirkt. Umgekehrt heißt das auch: Aus diesen Befunden lässt sich keine Anwendung ableiten.</div>`},
+ {id:'einsatz', t:'Einsatzgebiete', html:einsatzHTML, init:einsatzInit},
  {id:'labor', t:'Wirkstoff-Labor', html:labHTML, init:labInit},
  {id:'wikipedia', t:'Wikipedia', html:() => { const G = [
   ['Das System', [['de','Endocannabinoid-System','Der Überblicksartikel zum gesamten System.'],['de','Cannabinoid','Was Cannabinoide sind: körpereigene, pflanzliche und synthetische.'],['de','Synapse','Die Kontaktstelle zwischen zwei Nervenzellen.']]],
@@ -5226,7 +5245,7 @@ KNOW.splice(KNOW.findIndex(k => k.id === 'studien') + 1, 0, {id:'schluessel', t:
 let curTab = 'botenstoffe';
 const GROUPS = [
  ['Grundlagen', ['botenstoffe', 'rezeptoren', 'enzyme', 'nachbarn', 'gehirn', 'lebensphasen', 'gene', 'herkunft', 'glossar']],
- ['Praxis', ['anwendung', 'schmerzkrebs', 'wechsel', 'einfluss', 'essen', 'entzuendung', 'interleukine', 'covid', 'fatigue', 'mythen']],
+ ['Praxis', ['anwendung', 'einsatz', 'schmerzkrebs', 'wechsel', 'einfluss', 'essen', 'entzuendung', 'interleukine', 'covid', 'fatigue', 'mythen']],
  ['Bilanz', ['bilanz', 'wider']],
  ['Vertiefen', ['studien', 'schluessel', 'klinisch', 'wikipedia', 'labor', 'weg', 'geschichte']]
 ];
@@ -5971,6 +5990,145 @@ const PHASES = [
  ['Phase 3','Viele Erkrankte','Hilft er besser als das, was es schon gibt?'],
  ['Zulassung','Behörde','Dürfen Ärztinnen und Ärzte ihn verschreiben?']
 ];
+/* 12.12.2026: Reiter "Einsatzgebiete". Er hat KEINE eigenen Daten.
+   Er liest die Tabelle "Zugelassen, erforscht, gescheitert" aus dem Reiter
+   Medizin (Karte m-tab) und die vier Einsatzgebietslisten des Wirkstoff-
+   Labors (LAB_USE, MAGL_USE, CB2_USE, CB1_USE mit CB1_RUN) und ordnet alles
+   nach Krankheit. Kommt dort ein Eintrag dazu, steht er hier von selbst.
+   Der Zustand jedes Labor-Eintrags wird mit DENSELBEN Regeln bestimmt wie
+   im Trichter (labRun, labRunCB1): Fragezeichen fuer still, Kreis fuer nie
+   angefangen, Pfeil fuer laeuft, sonst Kreuz. Laufen die zwei auseinander,
+   stuende hier ein Kreuz, wo im Labor ein Fragezeichen steht - genau der
+   Fehler, gegen den die Seite die vier Zustaende eingefuehrt hat.
+   EG_GRUPPE fasst nur Bezeichnungen derselben Krankheit unter einen Namen.
+   Was dort nicht steht, bekommt eine eigene Zeile unter seinem Namen. */
+const EG_GRUPPE = {
+ 'Spastik bei Multipler Sklerose':'Multiple Sklerose', 'Spastik bei MS':'Multiple Sklerose', 'Zentraler Schmerz bei MS':'Multiple Sklerose', 'Fortschreitende MS':'Multiple Sklerose',
+ 'Schwere Epilepsien (Dravet, Lennox-Gastaut, Tuberöse Sklerose)':'Epilepsie', 'Fokale Epilepsie':'Epilepsie',
+ 'Kognitive Störung bei Schizophrenie':'Schizophrenie',
+ 'Unruhe bei Demenz':'Alzheimer und Demenz', 'Alzheimer-Krankheit':'Alzheimer und Demenz', 'Alzheimer und leichte kognitive Störung':'Alzheimer und Demenz',
+ 'Bauchschmerz bei Reizdarm':'Reizdarmsyndrom', 'Reizdarmsyndrom (Bauchschmerz)':'Reizdarmsyndrom',
+ 'Albträume bei PTBS':'Posttraumatische Belastungsstörung (PTBS)', 'PTSD':'Posttraumatische Belastungsstörung (PTBS)', 'Posttraumatische Belastungsstörung':'Posttraumatische Belastungsstörung (PTBS)',
+ 'Tics bei Tourette':'Tourette-Syndrom',
+ 'Autistische Merkmale':'Autismus',
+ 'Cannabisentzug':'Sucht und Abhängigkeit', 'Cannabis-Abhängigkeit':'Sucht und Abhängigkeit', 'Alkoholabhängigkeit':'Sucht und Abhängigkeit', 'Kokainabhängigkeit':'Sucht und Abhängigkeit', 'Rauchstopp':'Sucht und Abhängigkeit',
+ 'Angst':'Angststörungen', 'Soziale Angststörung':'Angststörungen',
+ 'Depression mit Angst':'Depression', 'Depression im Alter':'Depression',
+ 'Schmerz (Arthrose)':'Arthrose', 'Kniearthrose':'Arthrose',
+ 'Nervenschmerz (peripher)':'Nervenschmerz', 'Nervenschmerz nach Gürtelrose':'Nervenschmerz',
+ 'Querschnittlähmung (Gehen)':'Querschnittlähmung', 'Nervenschmerz nach Querschnittlähmung':'Querschnittlähmung',
+ 'Übelkeit bei Chemotherapie':'Krebs und Chemotherapie', 'Appetitverlust bei Krebs':'Krebs und Chemotherapie', 'Auszehrung bei Krebs (Kachexie)':'Krebs und Chemotherapie', 'Krebsschmerz':'Krebs und Chemotherapie',
+ 'Typ-2-Diabetes':'Diabetes und Folgen', 'Vorstufe des Diabetes':'Diabetes und Folgen', 'Diabetische Nierenerkrankung':'Diabetes und Folgen',
+ 'Herz-Kreislauf-Ereignisse':'Herz und Gefäße', 'Gefäßablagerungen':'Herz und Gefäße', 'Arterienverkalkung':'Herz und Gefäße',
+ 'Schlafstörungen':'Schlaf und Schlafstörungen', 'Schlaf (bei Gesunden)':'Schlaf und Schlafstörungen',
+ 'Fettleberentzündung':'Lebererkrankungen', 'Akutes Leberversagen':'Lebererkrankungen',
+ 'Akuter Migräneanfall':'Migräne',
+ 'Schmerz':'Akuter Zahnschmerz'
+};
+const EG_WEG = {med:'Medizin', cb1:'CB1', cb2:'CB2', faah:'FAAH', magl:'MAGL'};
+const EG = {q:'', weg:'alle'};
+/* Zustand wie im Trichter fuer FAAH, MAGL und CB2 (labRun, Zweig ohne
+   Sondereinstellung). */
+function egZustandUse(u, cb2){
+ const stop = u[5], why = u[6] || '';
+ const col0 = cb2 ? (u[3] === '--block' ? '--block' : '--mid') : (u[3] === '--ok' ? '--mid' : u[3]);
+ const still = /nie berichtet|kein Ergebnis|keine Ergebnisse|ohne Ergebnis/.test(why);
+ const nie = /nie geprüft|nie hinausgekommen|nie versucht/.test(why);
+ const ph = PHASES[stop] ? PHASES[stop][0] : '';
+ if (still) return {m:'?', c:nie ? '--weak' : col0, t:'still geworden: ' + ph};
+ if (nie) return {m:'○', c:'--weak', t:'hier hat nie jemand angefangen'};
+ return {m:'✕', c:col0, t:'Schluss: ' + ph};
+}
+function egEintraege(){
+ const E = [];
+ /* Medizin: aus dem Reiter selbst gelesen, damit es nur EINE Tabelle gibt. */
+ const k = KNOW.find(x => x.id === 'anwendung');
+ if (k){
+  const tp = document.createElement('template'); tp.innerHTML = k.html();
+  const h = tp.content.getElementById('m-tab');
+  const tb = h && h.nextElementSibling ? h.nextElementSibling.querySelector('tbody') : null;
+  if (tb) [...tb.rows].forEach(r => {
+   const td = r.cells; if (td.length < 3) return;
+   const ev0 = td[2].querySelector('.ev');
+   E.push({label:td[0].textContent.trim(), weg:'med', ans:td[1].innerHTML, z:null, ev:ev0 ? ev0.outerHTML : '', go:''});
+  });
+ }
+ Object.entries(LAB_USE).forEach(([id, u]) => E.push({label:u[0], weg:'faah', ans:'FAAH-Hemmer', z:egZustandUse(u, false), go:'faah:' + id}));
+ Object.entries(MAGL_USE).forEach(([id, u]) => E.push({label:u[0], weg:'magl', ans:'MAGL-Hemmer', z:egZustandUse(u, false), go:'magl:' + id}));
+ Object.entries(CB2_USE).forEach(([id, u]) => E.push({label:u[0], weg:'cb2', ans:'CB2-Wirkstoff', z:egZustandUse(u, true), go:'cb2:' + id}));
+ /* CB1: wie labRunCB1 - nur angefasste Felder; eine Krankheit ohne jedes
+    angefasste Feld bekommt einen Eintrag "nie versucht". */
+ Object.entries(CB1_USE).forEach(([uk, uv]) => {
+  const runs = Object.keys(CB1_HOW).filter(hk => CB1_RUN[hk + '|' + uk]);
+  if (!runs.length){ E.push({label:uv[0], weg:'cb1', ans:'CB1, kein Weg', z:{m:'○', c:'--weak', t:'nie versucht'}, go:'cb1:block|' + uk}); return; }
+  runs.forEach(hk => {
+   const r = CB1_RUN[hk + '|' + uk];
+   const still = cb1Still(r), laeuft = cb1Laeuft(r), ph = PHASES[r[0]] ? PHASES[r[0]][0] : '';
+   E.push({label:uv[0], weg:'cb1', ans:'CB1, ' + CB1_HOW[hk][0], z:{m:still ? '?' : laeuft ? '→' : '✕', c:r[1], t:ph + ' · ' + r[3]}, go:'cb1:' + hk + '|' + uk});
+  });
+ });
+ E.forEach(e => { e.grp = EG_GRUPPE[e.label] || e.label; });
+ return E;
+}
+function einsatzHTML(){
+ const E = egEintraege();
+ const G = {};
+ E.forEach(e => (G[e.grp] = G[e.grp] || []).push(e));
+ const namen = Object.keys(G).sort((a, b) => a.localeCompare(b, 'de'));
+ const nWeg = w => E.filter(e => e.weg === w).length;
+ const li = e => `<li class="eg-li" data-weg="${e.weg}"><span class="eg-w">${EG_WEG[e.weg]}</span><span class="eg-b">${
+  e.label !== e.grp ? `<span class="eg-l">${esc(e.label)}:</span> ` : ''}${e.ans} <span class="eg-z">${
+  e.z ? `<span class="eg-m" style="--c:var(${e.z.c})" aria-hidden="true">${e.z.m}</span><span>${esc(e.z.t)}</span>` : e.ev}${
+  e.weg === 'med' ? ' <button type="button" class="xlink" data-tab="anwendung" data-card="m-tab">zur Tabelle</button>'
+   : ` <button type="button" class="xlink" data-eg="${e.go}">im Labor ansehen</button>`}</span></span></li>`;
+ return `<p class="intro">Alle Krankheiten und Beschwerden, bei denen diese Seite einen Behandlungsversuch über das Endocannabinoid-System führt – an einer Stelle, nach Krankheit geordnet. Die Einträge stammen aus der Tabelle <button type="button" class="xlink" data-tab="anwendung" data-card="m-tab">Zugelassen, erforscht, gescheitert</button> und aus den Einsatzgebieten des <button type="button" class="xlink" data-tab="labor">Wirkstoff-Labors</button>. Diese Übersicht hat keine eigenen Daten: Ändert sich dort etwas, ändert es sich hier mit. Ein Eintrag heißt nur, dass ein Ansatz versucht oder erwogen wurde – nicht, dass er hilft. Sie ersetzt keine ärztliche Beratung.</p>
+ <p class="eg-legende">Medizin-Einträge tragen ihre Belegstufe. Labor-Einträge tragen dieselben Zeichen wie der Trichter im Labor: <b style="color:var(--block)">✕</b> hier war Schluss · <b style="color:var(--mid)">?</b> geprüft, aber nie berichtet · <b style="color:var(--mid)">→</b> läuft noch · <b style="color:var(--weak)">○</b> nie angefangen. Wo das System bei einer Krankheit nur verändert ist, ohne dass je ein Mittel geprüft wurde, steht <button type="button" class="xlink" data-tab="anwendung" data-card="m-verbindung">die andere Liste</button>.</p>
+ <div class="eg-tools">
+  <input class="st-q" id="egQ" type="search" aria-label="Krankheit in dieser Liste suchen" placeholder="Krankheit suchen, z. B. Schmerz, Angst, MS" autocomplete="off" value="${esc(EG.q)}">
+  <div class="eg-weg" role="group" aria-label="Nach Weg filtern">${[['alle', 'Alle Wege', E.length], ...Object.keys(EG_WEG).map(w => [w, EG_WEG[w], nWeg(w)])].map(([w, t, n]) =>
+   `<button type="button" class="chip" data-egw="${w}" aria-pressed="${EG.weg === w}">${t} <small>${n}</small></button>`).join('')}</div>
+  <p class="sub" id="egN" aria-live="polite"></p>
+ </div>
+ <div class="eg-list" id="egList">${namen.map(n => `<section class="eg-row" data-name="${esc((n + ' ' + G[n].map(e => e.label).join(' ')).toLowerCase())}"><h4>${esc(n)}</h4><ul class="eg-ul">${G[n].map(li).join('')}</ul></section>`).join('')}</div>
+ <p class="eg-leer" id="egLeer" hidden>Keine Krankheit in dieser Liste passt zu dieser Suche. Die Suche oben auf der Seite durchsucht alle Reiter.</p>`;
+}
+function egFilter(){
+ const q = EG.q.trim().toLowerCase();
+ let nR = 0, nE = 0;
+ document.querySelectorAll('#egList .eg-row').forEach(row => {
+  let sicht = 0;
+  row.querySelectorAll('.eg-li').forEach(l => { const an = EG.weg === 'alle' || l.dataset.weg === EG.weg; l.hidden = !an; if (an) sicht++; });
+  const zeig = sicht > 0 && (!q || row.dataset.name.includes(q));
+  row.hidden = !zeig;
+  if (zeig){ nR++; nE += sicht; }
+ });
+ const n = $('egN'); if (n) n.textContent = `${nR} Krankheitsbilder · ${nE} Einträge`;
+ const l = $('egLeer'); if (l) l.hidden = nR > 0;
+}
+function einsatzInit(){
+ const q = $('egQ');
+ q && q.addEventListener('input', () => { EG.q = q.value; egFilter(); });
+ $('tabpanel').querySelectorAll('[data-egw]').forEach(b => b.addEventListener('click', () => {
+  EG.weg = b.dataset.egw;
+  $('tabpanel').querySelectorAll('[data-egw]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  egFilter();
+ }));
+ $('egList') && $('egList').addEventListener('click', e => {
+  const b = e.target.closest('[data-eg]'); if (!b) return;
+  const [w, id] = b.dataset.eg.split(':');
+  /* Die Sondereinstellungen zuruecksetzen, damit der Trichter genau den
+     Zustand zeigt, der hier steht. */
+  Object.assign(LAB, {sel:'selektiv', zns:'zns', cb2sel:'rein'});
+  if (w === 'cb1'){ const [hk, uk] = id.split('|'); Object.assign(LAB, {mode:'cb1', cb1how:hk, cb1use:uk}); }
+  else if (w === 'cb2') Object.assign(LAB, {mode:'cb2', cb2use:id});
+  else if (w === 'magl') Object.assign(LAB, {mode:'faah', ziel:'magl', maglUse:id});
+  else Object.assign(LAB, {mode:'faah', ziel:'faah', use:id});
+  showTab('labor');
+  const h = document.getElementById('labRun');
+  if (h) h.scrollIntoView({behavior: smooth(), block:'center'});
+ });
+ egFilter();
+}
 function labRun(){
   const box = $('labRun'); if (!box) return;
   if (LAB.mode === 'cb1') return labRunCB1(box);
