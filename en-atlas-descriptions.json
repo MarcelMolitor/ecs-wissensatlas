@@ -1,0 +1,1321 @@
+{
+  "source": {
+    "path": "index.html",
+    "blob": "d8dc28717651215231aa29a47703db7f756f7467"
+  },
+  "entries": [
+    {
+      "id": "aea",
+      "description": "Sometimes called the body's ‘bliss molecule’, anandamide is produced on demand, acts as a brake at the synapse and is rapidly broken down by FAAH.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "22776900"
+          ]
+        },
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "11698030"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "11704633",
+            "12397089"
+          ]
+        },
+        "fat": {
+          "level": 1,
+          "sources": [
+            "42831899"
+          ]
+        },
+        "pankreas": {
+          "level": 1,
+          "sources": [
+            "41869774"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "9931142"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "7556170",
+            "42269804"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "42287607",
+            "17567570"
+          ]
+        },
+        "repro": {
+          "level": 1,
+          "sources": [
+            "27568210"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2ag",
+      "description": "The second major messenger of the system, much more abundant than anandamide in the brain. It is a full agonist at CB1 and CB2 and is broken down by MAGL in the sending neuron.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "20159446"
+          ]
+        },
+        "immune": {
+          "level": 2,
+          "sources": [
+            "12711605",
+            "17110113"
+          ]
+        },
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "22924700"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "12055133",
+            "19371345"
+          ]
+        },
+        "bone": {
+          "level": 1,
+          "sources": [
+            "16407142"
+          ]
+        },
+        "fat": {
+          "level": 1,
+          "sources": [
+            "42831899"
+          ]
+        },
+        "muskel": {
+          "level": 1,
+          "sources": [
+            "18716045",
+            "41869774"
+          ]
+        },
+        "pankreas": {
+          "level": 1,
+          "sources": [
+            "18092149"
+          ]
+        }
+      }
+    },
+    {
+      "id": "thc",
+      "description": "The main intoxicating compound of cannabis. It mimics anandamide but remains at receptors much longer and reaches synapses broadly.",
+      "organs": {
+        "bone": {
+          "level": 1,
+          "sources": [
+            "41658673"
+          ]
+        },
+        "eso": {
+          "level": 2,
+          "sources": [
+            "19068079"
+          ]
+        },
+        "brust": {
+          "level": 2,
+          "sources": [
+            "30150212",
+            "33469174",
+            "29630019"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "42287607",
+            "17567570"
+          ]
+        },
+        "nerv": {
+          "level": 1,
+          "sources": [
+            "17558404",
+            "42085369"
+          ]
+        },
+        "mund": {
+          "level": 2,
+          "sources": [
+            "35986066",
+            "40908802"
+          ]
+        },
+        "ohr": {
+          "level": 1,
+          "sources": [
+            "33364406",
+            "37254263",
+            "42312243"
+          ]
+        },
+        "brain": {
+          "level": 3,
+          "sources": [
+            "42242480",
+            "42557458"
+          ]
+        },
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "41481837"
+          ]
+        },
+        "heart": {
+          "level": 2,
+          "sources": [
+            "42660566"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "42231518"
+          ]
+        },
+        "lung": {
+          "level": 1,
+          "sources": [
+            "35609784",
+            "31298945",
+            "36115751"
+          ]
+        },
+        "auge": {
+          "level": 2,
+          "sources": [
+            "42069343"
+          ]
+        },
+        "fat": {
+          "level": 1,
+          "sources": [
+            "19681888"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42623982"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "39921765"
+          ]
+        },
+        "repro": {
+          "level": 1,
+          "sources": [
+            "15562018",
+            "30726923"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbd",
+      "description": "Non-intoxicating. CBD binds poorly to CB1 and CB2, modestly slows anandamide breakdown according to the original atlas, and acts at several other targets.",
+      "organs": {
+        "brust": {
+          "level": 1,
+          "sources": [
+            "33469174",
+            "30150212"
+          ]
+        },
+        "nerv": {
+          "level": 1,
+          "sources": [
+            "39016024",
+            "31793418"
+          ]
+        },
+        "brain": {
+          "level": 2,
+          "sources": [
+            "22832859",
+            "28538134",
+            "42380607"
+          ]
+        },
+        "liver": {
+          "level": 2,
+          "sources": [
+            "42185726",
+            "42623982"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "11606325",
+            "42248695"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "41825697"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "34331010",
+            "38572744"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "41459647",
+            "42867607"
+          ]
+        },
+        "bone": {
+          "level": 1,
+          "sources": [
+            "19805329",
+            "41658673"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "42873665",
+            "42321899"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zyn",
+      "description": "Synthetic CBD formulated as a skin gel. This transdermal approach has been studied in fragile X syndrome, a common inherited cause of intellectual disability.",
+      "organs": {
+        "brain": {
+          "level": 0,
+          "sources": [
+            "36624400",
+            "36434514"
+          ]
+        },
+        "skin": {
+          "level": 2,
+          "sources": [
+            "41254489"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbda",
+      "description": "Cannabidiolic acid is the form found in the living plant. Drying and heating convert it to CBD; the compound produced by the plant is not necessarily the compound found in the finished product.",
+      "organs": {
+        "gut": {
+          "level": 1,
+          "sources": [
+            "34115951"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "34115951",
+            "42627619",
+            "42419121"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "cbc",
+      "description": "Cannabichromene is the fourth most abundant constituent in many varieties, yet among the least studied major cannabinoids. It is non-intoxicating and has little action at CB1 and CB2 according to the original atlas.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42464425"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pet",
+      "description": "Perrottetinene occurs in liverworts of the genus Radula, unrelated to cannabis. The two plant groups independently developed a similar type of cannabinoid.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "30397641"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "30397641"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "30397641"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bcp",
+      "description": "An aromatic compound found in pepper, cloves, oregano and hops. The original atlas describes selective CB2 activation on immune cells rather than activation of brain CB1.",
+      "organs": {
+        "immune": {
+          "level": 1,
+          "sources": [
+            "18574142",
+            "42702873",
+            "42966535",
+            "31650795"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "21356367",
+            "31650795",
+            "42708292"
+          ]
+        },
+        "bone": {
+          "level": 1,
+          "sources": [
+            "35920089",
+            "28026135"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "31841509"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "42753475"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "42149199",
+            "42966535"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42702873"
+          ]
+        },
+        "lung": {
+          "level": 1,
+          "sources": [
+            "42732653"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pea",
+      "description": "Palmitoylethanolamide is related to anandamide. FAAH also breaks it down; its occupation of the enzyme may temporarily spare anandamide.",
+      "organs": {
+        "immune": {
+          "level": 1,
+          "sources": [
+            "15465922"
+          ]
+        },
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "41664677"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "42431383"
+          ]
+        },
+        "muskel": {
+          "level": 1,
+          "sources": [
+            "42661049"
+          ]
+        },
+        "auge": {
+          "level": 1,
+          "sources": [
+            "42986498"
+          ]
+        }
+      }
+    },
+    {
+      "id": "oea",
+      "description": "Oleoylethanolamide is closely related to PEA and is produced in the small intestine when fat arrives. It is a satiety signal and illustrates that ECS-related compounds need not act through cannabinoid receptors.",
+      "organs": {
+        "gut": {
+          "level": 3,
+          "sources": [
+            "12955147",
+            "39379951",
+            "42528740",
+            "41924306",
+            "42320473"
+          ]
+        },
+        "liver": {
+          "level": 2,
+          "sources": [
+            "32217148"
+          ]
+        },
+        "fat": {
+          "level": 2,
+          "sources": [
+            "32217148"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "12955147"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "15465922"
+          ]
+        }
+      }
+    },
+    {
+      "id": "inh",
+      "description": "FAAH inhibitors block FAAH. Anandamide accumulates where it is being produced. One example in the original atlas is PF-04457845.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "42772587"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "42275159"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "20029375"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "15465922",
+            "30528676",
+            "42269804"
+          ]
+        },
+        "gelenk": {
+          "level": 1,
+          "sources": [
+            "22727500"
+          ]
+        }
+      }
+    },
+    {
+      "id": "magl",
+      "description": "These inhibitors block MAGL, the enzyme that breaks down 2-AG. The messenger accumulates where it is produced. Elcubragistat (ABX-1431, Lu AG06466) is an advanced research example in the original atlas.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "34847610",
+            "34117788",
+            "42798153"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "32322464"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "42269804"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "37253145"
+          ]
+        },
+        "pankreas": {
+          "level": 1,
+          "sources": [
+            "42153289"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "description": "Rimonabant occupies CB1 without activating it, removing the endogenous inhibitory signal in the model.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "18022033"
+          ]
+        },
+        "fat": {
+          "level": 2,
+          "sources": [
+            "19112166"
+          ]
+        },
+        "liver": {
+          "level": 2,
+          "sources": [
+            "19112166"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "18227491"
+          ]
+        },
+        "pankreas": {
+          "level": 2,
+          "sources": [
+            "18227491"
+          ]
+        },
+        "muskel": {
+          "level": 1,
+          "sources": [
+            "18716045"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbg",
+      "description": "Cannabigerol is a chemical precursor to THC and CBD in the plant. It activates cannabinoid receptors weakly and is described as non-intoxicating.",
+      "organs": {
+        "gut": {
+          "level": 1,
+          "sources": [
+            "23415610"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "42883319"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "41230096"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "36769042",
+            "35056807"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "39003387",
+            "42575778"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbn",
+      "description": "Cannabinol forms as THC ages in air and light. Its CB1 activation is considerably weaker than that of THC.",
+      "organs": {
+        "brain": {
+          "level": 2,
+          "sources": [
+            "41698831"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "39722474",
+            "42663925"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "39275884",
+            "42466383"
+          ]
+        },
+        "skin": {
+          "level": 0,
+          "sources": [
+            "42466383"
+          ]
+        }
+      }
+    },
+    {
+      "id": "thcv",
+      "description": "Tetrahydrocannabivarin resembles THC but at lower amounts can occupy CB1 without activating it, acting more like an antagonist in the original model.",
+      "organs": {
+        "brain": {
+          "level": 2,
+          "sources": [
+            "42708292"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "19378378"
+          ]
+        },
+        "fat": {
+          "level": 1,
+          "sources": [
+            "27573936"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "42151379"
+          ]
+        }
+      }
+    },
+    {
+      "id": "thcp",
+      "description": "Tetrahydrocannabiphorol resembles THC but has a seven-carbon rather than five-carbon side chain. It occurs in trace amounts in the plant; commercial material may be semisynthetic.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "31889124"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cbdv",
+      "description": "Cannabidivarin is a smaller relative of CBD. It is non-intoxicating and acts mainly through other ion channels rather than directly through cannabinoid receptors.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "22970845",
+            "33998885",
+            "41934896"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "33998885",
+            "41934896"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "42421050",
+            "41478536"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mtz",
+      "description": "Metamizole is a commonly prescribed analgesic in Germany. The original atlas compares its metabolism with paracetamol: arachidonic acid conjugates are formed that act through CB1 in experimental models.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "25557763"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "25557763",
+            "41751257"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "22172309"
+          ]
+        },
+        "immune": {
+          "level": 0,
+          "sources": [
+            "25557763"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prop",
+      "description": "Propofol is used to induce anaesthesia, primarily through GABA receptors. The original atlas describes a possible contribution from the endocannabinoid system.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "12839875",
+            "42110069",
+            "42543567"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42810868",
+            "41791719"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lena",
+      "description": "A selective CB2 agonist developed to dampen inflammation and prevent tissue scarring, without targeting CB1. Intended mechanisms do not establish clinical efficacy.",
+      "organs": {
+        "immune": {
+          "level": 1,
+          "sources": [
+            "41544891",
+            "37098795",
+            "40425421"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "37098795",
+            "42329448",
+            "35490744",
+            "41544891"
+          ]
+        },
+        "lung": {
+          "level": 1,
+          "sources": [
+            "40425421"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "16715087"
+          ]
+        }
+      }
+    },
+    {
+      "id": "olo",
+      "description": "A CB2 agonist designed to remain largely outside the brain. It was developed to reduce abdominal pain in irritable bowel syndrome and inflammatory bowel disease.",
+      "organs": {
+        "gut": {
+          "level": 3,
+          "sources": [
+            "33863856",
+            "36740814"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "33863856",
+            "41205725"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "33863856"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nab",
+      "description": "A laboratory-produced THC-like molecule that acts as a partial agonist at CB1 and CB2.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "42210342"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "26103030"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "1204278",
+            "22260337"
+          ]
+        },
+        "auge": {
+          "level": 1,
+          "sources": [
+            "39474241"
+          ]
+        },
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "41429020",
+            "42773786"
+          ]
+        },
+        "skin": {
+          "level": 1,
+          "sources": [
+            "42889824"
+          ]
+        },
+        "pankreas": {
+          "level": 1,
+          "sources": [
+            "41869774"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42942824"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dro",
+      "description": "The same active compound as plant-derived THC, in purified oral form. Oral administration has slower onset, longer duration and greater variability; an active liver metabolite contributes to its effects.",
+      "organs": {
+        "gut": {
+          "level": 3,
+          "sources": [
+            "11440936",
+            "7730690"
+          ]
+        },
+        "brain": {
+          "level": 3,
+          "sources": [
+            "42557458",
+            "41350162",
+            "42315374",
+            "24105610"
+          ]
+        },
+        "liver": {
+          "level": 2,
+          "sources": [
+            "16237477"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "41481837",
+            "41967982",
+            "42050177"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "11440936"
+          ]
+        },
+        "auge": {
+          "level": 1,
+          "sources": [
+            "40772417"
+          ]
+        },
+        "fat": {
+          "level": 1,
+          "sources": [
+            "16237477"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nbx",
+      "description": "A plant-derived oromucosal spray containing THC and CBD in an approximately equal ratio, authorised for multiple sclerosis spasticity in the setting described in the original atlas.",
+      "organs": {
+        "spinal": {
+          "level": 3,
+          "sources": [
+            "21362108"
+          ]
+        },
+        "brain": {
+          "level": 2,
+          "sources": [
+            "42506315",
+            "41617600"
+          ]
+        },
+        "blase": {
+          "level": 2,
+          "sources": [
+            "42506315",
+            "20829244"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "42514343"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "42942824"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "39921765"
+          ]
+        },
+        "auge": {
+          "level": 1,
+          "sources": [
+            "39474241",
+            "40838892"
+          ]
+        },
+        "gelenk": {
+          "level": 1,
+          "sources": [
+            "42831900"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ver",
+      "description": "A full extract of a specified cannabis variety (DKJ127), formulated as an oral oil. THC is the main compound, alongside small amounts of CBG and CBD and other plant constituents. Unlike dronabinol, it is a whole-plant extract.",
+      "organs": {
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "41023483",
+            "41028525"
+          ]
+        },
+        "brain": {
+          "level": 2,
+          "sources": [
+            "41023483"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "41023483",
+            "41028525"
+          ]
+        },
+        "liver": {
+          "level": 1,
+          "sources": [
+            "16237477"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flos",
+      "description": "Dried cannabis flowers supplied by prescription in the setting described by the original atlas. Unlike dronabinol or VER-01, they are not a uniform active ingredient: THC and CBD content varies by variety.",
+      "organs": {
+        "spinal": {
+          "level": 2,
+          "sources": [
+            "26362106",
+            "29513392"
+          ]
+        },
+        "brain": {
+          "level": 3,
+          "sources": [
+            "33890261",
+            "35302633"
+          ]
+        },
+        "lung": {
+          "level": 1,
+          "sources": [
+            "16237477"
+          ]
+        },
+        "heart": {
+          "level": 1,
+          "sources": [
+            "42660566"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nim",
+      "description": "An antibody targeting CB1, designed to act outside the brain rather than cross the blood–brain barrier.",
+      "organs": {
+        "fat": {
+          "level": 1,
+          "sources": [
+            "42618986"
+          ]
+        },
+        "gut": {
+          "level": 0,
+          "sources": []
+        },
+        "brain": {
+          "level": 0,
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "mon",
+      "description": "A CB1 blocker developed for obesity, designed to act predominantly outside the brain to avoid the problems associated with rimonabant.",
+      "organs": {
+        "fat": {
+          "level": 2,
+          "sources": [
+            "41038215"
+          ]
+        },
+        "liver": {
+          "level": 0,
+          "sources": [
+            "18716045"
+          ]
+        },
+        "gut": {
+          "level": 2,
+          "sources": [
+            "41866124"
+          ]
+        },
+        "pankreas": {
+          "level": 0,
+          "sources": [
+            "41038215"
+          ]
+        },
+        "niere": {
+          "level": 0,
+          "sources": [
+            "41866124"
+          ]
+        },
+        "muskel": {
+          "level": 0,
+          "sources": [
+            "18716045"
+          ]
+        },
+        "brain": {
+          "level": 1,
+          "sources": [
+            "41038215",
+            "41877358"
+          ]
+        }
+      }
+    },
+    {
+      "id": "aef",
+      "description": "AEF0117 is designed not to block CB1 binding itself but to inhibit a particular intracellular signalling pathway after THC binds. The approach is modelled on an endogenous compound.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "42909990",
+            "37291212"
+          ]
+        }
+      }
+    },
+    {
+      "id": "apap",
+      "description": "A widely used analgesic whose mechanism is not fully understood. The original atlas describes an ECS-related contribution involving the formation of AM404 in the nervous system.",
+      "organs": {
+        "brain": {
+          "level": 1,
+          "sources": [
+            "31734950",
+            "18485596"
+          ]
+        },
+        "spinal": {
+          "level": 1,
+          "sources": [
+            "15987694"
+          ]
+        },
+        "liver": {
+          "level": 0,
+          "sources": [
+            "37918853"
+          ]
+        },
+        "immune": {
+          "level": 1,
+          "sources": [
+            "17196940"
+          ]
+        },
+        "repro": {
+          "level": 1,
+          "sources": [
+            "35259261"
+          ]
+        }
+      }
+    },
+    {
+      "id": "syn",
+      "description": "Laboratory-made drugs such as those sold as Spice. Unlike THC, some strongly activate CB1 as full agonists, with no corresponding partial-agonist ceiling in the original model.",
+      "organs": {
+        "brain": {
+          "level": 3,
+          "sources": [
+            "42521376",
+            "41627129"
+          ]
+        },
+        "heart": {
+          "level": 3,
+          "sources": [
+            "42521376",
+            "41627129",
+            "42477142"
+          ]
+        },
+        "gut": {
+          "level": 1,
+          "sources": [
+            "28457767"
+          ]
+        },
+        "lung": {
+          "level": 1,
+          "sources": []
+        }
+      }
+    }
+  ]
+}
