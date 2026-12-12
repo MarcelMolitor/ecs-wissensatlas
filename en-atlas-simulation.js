@@ -61,6 +61,7 @@ function size(){
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
   ctx.setTransform(dpr * w / W, 0, 0, dpr * w / W, 0, 0);
   FONT = Math.round(Math.min(22, Math.max(12, 10.5 * W / Math.max(w, 1))));
+  if(sim){if(cur.sim.scene==='cb2')drawCB2();else drawSyn()}
 }
 new ResizeObserver(size).observe($('canvasWrap'));
 
@@ -313,9 +314,12 @@ const translatedSteps={"aea":["The receiving neuron is excited as glutamate arri
 let stepIndex=0;
 function renderSteps(){const list=translatedSteps[cur.id]||[];const out=$('atlas-step-text');if(!out)return;const prev=$('atlas-step-prev'),next=$('atlas-step-next');out.replaceChildren();if(!list.length){out.textContent='English step-by-step translation pending.';prev.disabled=true;next.disabled=true;$('atlas-step-count').textContent='';return}stepIndex=Math.max(0,Math.min(stepIndex,list.length-1));$('atlas-step-count').textContent='Step '+(stepIndex+1)+' / '+list.length;const parts=list[stepIndex].split(/(\[\[\d+\]\])/g);for(const p of parts){const m=p.match(/^\[\[(\d+)\]\]$/);if(m){const a=document.createElement('a');a.href='https://pubmed.ncbi.nlm.nih.gov/'+m[1]+'/';a.textContent='PubMed '+m[1];out.append(a)}else out.append(document.createTextNode(p))}prev.disabled=stepIndex===0;next.disabled=stepIndex===list.length-1;}
 const toggle=$('atlas-sim-toggle'),reset=$('atlas-sim-reset'),select=$('atlas-sim-substance');
-function choose(id){if(!configs[id])return;cur={id,sim:configs[id]};select.value=id;stepIndex=0;renderSteps();resetSim();$('atlas-sim-scene').textContent=cur.sim.scene==='cb2'?'CB2 immune-cell model':'CB1 synapse model';if(cur.sim.scene==='cb2')drawCB2();else drawSyn()}
+function refreshControls(){const amount=$('atlas-model-amount'),gene=$('atlas-model-genotype');if(amount){amount.disabled=!(cur.sim.extra||cur.sim.scene==='cb2');amount.value=String(doseIdx)}if(gene){gene.disabled=!cur.sim.gen;gene.value=genotype}}
+function redraw(){if(cur.sim.scene==='cb2')drawCB2();else drawSyn()}
+function choose(id){if(!configs[id])return;cur={id,sim:configs[id]};select.value=id;stepIndex=0;renderSteps();refreshControls();resetSim();$('atlas-sim-scene').textContent=cur.sim.scene==='cb2'?'CB2 immune-cell model':'CB1 synapse model';if(cur.sim.scene==='cb2')drawCB2();else drawSyn()}
 function label(){toggle.textContent=running?'Pause':'Play';toggle.setAttribute('aria-pressed',String(running))}
 select.addEventListener('change',()=>choose(select.value));toggle.addEventListener('click',()=>{running=!running;label()});reset.addEventListener('click',()=>choose(cur.id));document.querySelectorAll('.atlas-chip').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.id)));
 $('atlas-step-prev').addEventListener('click',()=>{stepIndex--;renderSteps()});$('atlas-step-next').addEventListener('click',()=>{stepIndex++;renderSteps()});
+const amount=$('atlas-model-amount'),gene=$('atlas-model-genotype');if(amount)amount.addEventListener('change',()=>{doseIdx=Number(amount.value);resetSim();redraw()});if(gene)gene.addEventListener('change',()=>{genotype=gene.value;resetSim();redraw()});
 size();choose('aea');label();let last=0;function frame(t){const dt=last?Math.min(.04,(t-last)/1000):0;last=t;if(running&&!document.hidden){if(cur.sim.scene==='cb2'){stepCB2(dt);drawCB2()}else{stepSyn(dt);drawSyn()}}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 })();
