@@ -1,0 +1,206 @@
+{
+  "source": {
+    "path": "index.html",
+    "blob": "d8dc28717651215231aa29a47703db7f756f7467"
+  },
+  "entries": [
+    {
+      "id": "aea",
+      "group": "Endogenous",
+      "name": "Anandamide",
+      "color": "--endo"
+    },
+    {
+      "id": "2ag",
+      "group": "Endogenous",
+      "name": "2-AG",
+      "color": "--endo"
+    },
+    {
+      "id": "thc",
+      "group": "Plant compounds",
+      "name": "THC",
+      "color": "--thc"
+    },
+    {
+      "id": "cbd",
+      "group": "Plant compounds",
+      "name": "CBD",
+      "color": "--cbd"
+    },
+    {
+      "id": "zyn",
+      "group": "Medicines",
+      "name": "ZYN002",
+      "color": "--cbd"
+    },
+    {
+      "id": "cbda",
+      "group": "Plant compounds",
+      "name": "CBDA",
+      "color": "--cbda"
+    },
+    {
+      "id": "cbc",
+      "group": "Plant compounds",
+      "name": "CBC",
+      "color": "--cbc"
+    },
+    {
+      "id": "pet",
+      "group": "Plant compounds",
+      "name": "Perrottetinene",
+      "color": "--pet"
+    },
+    {
+      "id": "bcp",
+      "group": "Plant compounds",
+      "name": "β-Caryophyllene",
+      "color": "--cb2"
+    },
+    {
+      "id": "pea",
+      "group": "Supplements",
+      "name": "PEA",
+      "color": "--pea"
+    },
+    {
+      "id": "oea",
+      "group": "Supplements",
+      "name": "OEA",
+      "color": "--oea"
+    },
+    {
+      "id": "inh",
+      "group": "Research & risk",
+      "name": "FAAH inhibitors",
+      "color": "--block"
+    },
+    {
+      "id": "magl",
+      "group": "Research & risk",
+      "name": "MAGL inhibitors",
+      "color": "--block"
+    },
+    {
+      "id": "rim",
+      "group": "Medicines",
+      "name": "Rimonabant",
+      "color": "--block"
+    },
+    {
+      "id": "cbg",
+      "group": "Plant compounds",
+      "name": "CBG",
+      "color": "--cbg"
+    },
+    {
+      "id": "cbn",
+      "group": "Plant compounds",
+      "name": "CBN",
+      "color": "--cbn"
+    },
+    {
+      "id": "thcv",
+      "group": "Plant compounds",
+      "name": "THCV",
+      "color": "--thcv"
+    },
+    {
+      "id": "thcp",
+      "group": "Plant compounds",
+      "name": "THCP",
+      "color": "--thc"
+    },
+    {
+      "id": "cbdv",
+      "group": "Plant compounds",
+      "name": "CBDV",
+      "color": "--cbdv"
+    },
+    {
+      "id": "mtz",
+      "group": "Medicines",
+      "name": "Metamizol",
+      "color": "--mtz"
+    },
+    {
+      "id": "prop",
+      "group": "Medicines",
+      "name": "Propofol",
+      "color": "--enzyme"
+    },
+    {
+      "id": "lena",
+      "group": "Medicines",
+      "name": "Lenabasum",
+      "color": "--cb2"
+    },
+    {
+      "id": "olo",
+      "group": "Medicines",
+      "name": "Olorinab",
+      "color": "--cb2"
+    },
+    {
+      "id": "nab",
+      "group": "Medicines",
+      "name": "Nabilone",
+      "color": "--thc"
+    },
+    {
+      "id": "dro",
+      "group": "Medicines",
+      "name": "Dronabinol",
+      "color": "--thc"
+    },
+    {
+      "id": "nbx",
+      "group": "Medicines",
+      "name": "Nabiximols",
+      "color": "--cbd"
+    },
+    {
+      "id": "ver",
+      "group": "Medicines",
+      "name": "VER-01 (Exilby)",
+      "color": "--thc"
+    },
+    {
+      "id": "flos",
+      "group": "Medicines",
+      "name": "Medical cannabis (flower)",
+      "color": "--thc"
+    },
+    {
+      "id": "nim",
+      "group": "Medicines",
+      "name": "Nimacimab",
+      "color": "--block"
+    },
+    {
+      "id": "mon",
+      "group": "Medicines",
+      "name": "Monlunabant",
+      "color": "--block"
+    },
+    {
+      "id": "aef",
+      "group": "Medicines",
+      "name": "AEF0117",
+      "color": "--block"
+    },
+    {
+      "id": "apap",
+      "group": "Medicines",
+      "name": "Paracetamol",
+      "color": "--apap"
+    },
+    {
+      "id": "syn",
+      "group": "Research & risk",
+      "name": "Synthetic cannabinoids",
+      "color": "--block"
+    }
+  ]
+}
