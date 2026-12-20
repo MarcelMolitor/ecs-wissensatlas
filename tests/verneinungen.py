@@ -974,6 +974,24 @@ NACHGESEHEN = {
          'nur das Rendern zeigt den Unterschied. Der geprueffte Teil liegt '
          'jetzt in seinem eigenen cite().', 0),
     ],
+    '20.12.2026': [
+        ('PubMed nach randomisierten Studien mit Cannabidiol, Nabilon, '
+         'Dronabinol oder THC und Depression im Titel, OHNE Datumsgrenze '
+         '(die Gegenprobe vom 05.12.2026 hatte nur die drei neuesten '
+         'Treffer ab 2025 angesehen). Gefunden: 37920963 (Pinto u. a., '
+         'Can J Psychiatry 2024, elektronisch 03.11.2023, DOI '
+         '10.1177/07067437231209650, NCT03310593) - randomisiert, '
+         'doppelblind, placebokontrolliert, CBD als Zusatz bei akuter '
+         'bipolarer Depression, 35 Teilnehmende, MADRS nach acht Wochen '
+         'ohne Unterschied zu Placebo, Nebenzielwerte ebenso; nur eine '
+         'erkundende Auswertung positiv. Die Bilanzkarte sagte, zur '
+         'Depression existiere KEINE EINZIGE randomisierte Studie mit '
+         'einem Cannabinoid. Die Lancet-Psychiatry-Uebersicht (41856154) '
+         'meint die Depression als eigene Erkrankung und fuehrt die '
+         'bipolare Stoerung getrennt ("insufficient data"). Geprueft und '
+         'gescheitert war hier als nie geprueft gefuehrt. Stempel in der '
+         'Bilanzkarte b-feld.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1086,6 +1104,28 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 20.12.2026: Die Bilanzkarte b-feld (Reiter "Was man daraus lernen
+    # kann") sagte "Zur Depression existiert keine einzige randomisierte
+    # Studie mit einem Cannabinoid", gleichlautend die Medizin-Tabelle
+    # (Zeile "Angst, PTBS und Depression als Ganzes"), die Zeitleiste und
+    # die Rezeptor-Karte r-kern, die den Satz sogar "richtig" nannte. Es
+    # gibt eine: 37920963 (Pinto u. a., Can J Psychiatry 2024, DOI
+    # 10.1177/07067437231209650) - CBD gegen Placebo bei bipolarer
+    # Depression, 35 Teilnehmende, Hauptzielwert verfehlt. Geprueft und
+    # gescheitert, nicht nie geprueft. Die Uebersicht 41856154 meinte die
+    # Depression als eigene Erkrankung. Drei Zeilen, weil die Fundstellen
+    # in drei Reitern liegen und eine Korrektur, die nur eine trifft,
+    # halb waere. Anker jeweils die neue Formulierung an der Stelle selbst.
+    (u'Bis zum 20.12.2026 stand hier, zur Depression existiere',
+     u'Bilanz / "Dasselbe \u00fcber das ganze Feld"', 600, 1600,
+     [u'Zur Depression existiert keine einzige randomisierte Studie',
+      u'keine einzige randomisierte Studie mit einem Cannabinoid. [[41856154]]']),
+    (u'verfehlte CBD in einer kleinen Placebo-Studie den Hauptzielwert',
+     u'Medizin-Tabelle / Angst, PTBS und Depression als Ganzes', 400, 300,
+     [u'fehlen randomisierte Studien mit Cannabinoiden ganz']),
+    (u'Bis zum 20.12.2026 hie\u00df es an dieser Stelle sch\u00e4rfer',
+     u'Rezeptoren / PEA und Depression', 500, 300,
+     [u'keine einzige randomisierte Studie mit einem <i>Cannabinoid</i> \u2013 und das ist richtig']),
     # 05.12.2026: Die Karte c-covid-pea ("Und was ist mit PEA und OEA?",
     # Reiter COVID-19) trug die Ueberschriftzeile "Die Pegel sind nicht
     # gemessen" und sagte im Text, wie sich die PEA- und OEA-Spiegel nach
