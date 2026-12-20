@@ -1003,6 +1003,14 @@ NACHGESEHEN = {
          'Gewebeversuche. Die Stoffkarte rim sagte, zur Begruendung der '
          'neuen spanischen Studien finde sich in PubMed KEINE EINZIGE '
          'Arbeit. Stempel in der Stoffkarte rim.', 1),
+        ('ClinicalTrials.gov NCT06432569 (Butyrat plus PEA bei Reizdarm, '
+         'Padua, Studie zu PubMed 43063611): Status abgeschlossen, '
+         'randomisiert, Ueberkreuz, vierfach verblindet, 50 eingeschlossen. '
+         'Einziger PRIMAERER Zielwert ist die Veraenderung der Darmflora '
+         '(16S, Vielfalt und Haeufigkeit); Durchlaessigkeit, Symptome und '
+         'IBS-SSS sind Nebenzielwerte. Im Register keine Ergebnisse. Laut '
+         'Aufsatz blieb die Darmflora unveraendert. Stempel im Organfeld '
+         'Darm der Stoffkarte pea.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
