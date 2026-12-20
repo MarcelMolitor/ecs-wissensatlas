@@ -991,6 +991,18 @@ NACHGESEHEN = {
          'bipolare Stoerung getrennt ("insufficient data"). Geprueft und '
          'gescheitert war hier als nie geprueft gefuehrt. Stempel in der '
          'Bilanzkarte b-feld.', 1),
+        ('PubMed nach Rimonabant oder SR141716 zusammen mit motorisch '
+         'evozierten Potentialen, transkranieller Magnetstimulation, '
+         'corticospinal oder Erregbarkeit der motorischen Hirnrinde, ohne '
+         'Datumsgrenze: acht Treffer, davon genau eine Messung am Menschen '
+         '- 21571507 (Oliviero u. a., Eur Neuropsychopharmacol 2012, DOI '
+         '10.1016/j.euroneuro.2011.04.004; MeSH Humans, Male, Adult; '
+         'Hospital Nacional de Paraplejicos, Toledo). Eine einzelne Gabe '
+         'Rimonabant erhoehte die Erregbarkeit von motorischer Hirnrinde '
+         'und Rueckenmark. Die uebrigen sieben sind Tier- und '
+         'Gewebeversuche. Die Stoffkarte rim sagte, zur Begruendung der '
+         'neuen spanischen Studien finde sich in PubMed KEINE EINZIGE '
+         'Arbeit. Stempel in der Stoffkarte rim.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1104,6 +1116,18 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 20.12.2026 (Abendlauf): Die Stoffkarte rim sagte zur Begruendung
+    # der vier neuen spanischen Rimonabant-Studien (Erregbarkeit der Bahn
+    # vom Gehirn zum Rueckenmark), dazu finde sich in PubMed keine einzige
+    # Arbeit. Es gibt eine: 21571507 (Oliviero u. a., Eur
+    # Neuropsychopharmacol 2012, DOI 10.1016/j.euroneuro.2011.04.004),
+    # Messung am Menschen aus demselben Zentrum in Toledo. Anker ist die
+    # Zitatstelle in der Karte, nicht die Nummer (die steht auch in der
+    # Quellenliste).
+    (u'erhöht [[21571507]]',
+     u'Stoffkarte Rimonabant / Begründung der neuen Studien', 900, 900,
+     [u'dazu findet sich in PubMed keine einzige Arbeit',
+      u'Rückenmark – dazu findet sich in PubMed']),
     # 20.12.2026: Die Bilanzkarte b-feld (Reiter "Was man daraus lernen
     # kann") sagte "Zur Depression existiert keine einzige randomisierte
     # Studie mit einem Cannabinoid", gleichlautend die Medizin-Tabelle
