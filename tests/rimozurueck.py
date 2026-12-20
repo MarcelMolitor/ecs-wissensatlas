@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """Prueft die Rueckkehr von Rimonabant - und die Dosisentscheidung dazu.
 
+GEAENDERT AM 20.12.2026 (nur dieser Kopftext, keine Pruefung): Hier stand,
+zur Begruendung der neuen Studien finde PubMed keine Arbeit. Das war falsch
+(21571507); geprueft wurde der Satz nie, er stand nur im Kommentar.
+
 WARUM ES DIESEN TEST GIBT: Die Seite nannte Rimonabant an 79 Stellen als
 abgeschlossene Geschichte und trug im Zeitstrahl den Eintrag "Das endgueltige
 Ende von Rimonabant". Seit November 2026 stimmt das nicht mehr: im Register
@@ -28,7 +32,8 @@ entscheidet sie nicht, er haelt nur die neuen Passagen frei.
 
 WAS SONST FESTGEHALTEN WIRD: dass nicht behauptet wird, es wirke. Keine der
 vier Studien hat ein Ergebnis, die Vorlaeuferstudie hat nach drei Jahren keines
-berichtet, und zur angegebenen Begruendung findet PubMed keine Arbeit. Ein
+berichtet, und zur angegebenen Begruendung gibt es nur eine einzelne
+Messung nach einer einzigen Gabe (21571507, 2012) - keinen Nutzennachweis. Ein
 Zeitstrahl-Eintrag "Rimonabant kommt zurueck" ohne diese drei Saetze waere
 eine Werbeaussage.
 """
