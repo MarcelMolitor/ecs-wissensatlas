@@ -1138,6 +1138,17 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 21.12.2026 (Abendlauf): Vierte Geschwisterstelle der COVID-Korrektur
+    # vom 04.12.2026. Die Vergleichstabelle im Fatigue-Reiter sagte zum
+    # akuten COVID-19 "Keine kontrollierte Studie am Menschen" und
+    # "Behandlung offen", waehrend dieselbe Seite 34619044 (CBD, 105
+    # zugeteilt, Hauptzielwert verfehlt) und 36084236 (PEA, 60) fuehrte.
+    # Anker ist der Zeilenkopf, nicht die Offenlegung: So schlaegt die
+    # Regel auch an, wenn die Zeile als Ganzes zurueckgesetzt wird.
+    (u"['Akutes COVID-19','Ja, deutlich",
+     u'Fatigue-Tabelle / akutes COVID-19', 0, 700,
+     [u"'Keine kontrollierte Studie am Menschen'",
+      u'Veränderung belegt, Behandlung offen']),
     # 21.12.2026: Die Maca-Karte (m-maca, Reiter Medizin) nannte den
     # Schlaganfall-Versuch 37865139 von 2023 den ersten Tierversuch mit
     # einem isolierten Macamid und den einzigen. Die Arbeit behauptet das
