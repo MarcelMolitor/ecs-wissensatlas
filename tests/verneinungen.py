@@ -1012,6 +1012,20 @@ NACHGESEHEN = {
          'Aufsatz blieb die Darmflora unveraendert. Stempel im Organfeld '
          'Darm der Stoffkarte pea.', 1),
     ],
+    '21.12.2026': [
+        ('PubMed nach Macamid(en) mit Maus oder Ratte, ohne Datumsgrenze: '
+         '32 Treffer, darunter mehrere Tierversuche mit EINZELNEN Macamiden '
+         'vor 2023, u. a. 26453017 (Pharm Biol 2016, Maus) und 33320645 '
+         '(J Nat Prod 2020, Ratte). Die Karte m-maca nannte 37865139 '
+         '(2023) den ersten - uebernommen aus deren Zusammenfassung. Dazu '
+         'PubMed nach Maca am Menschen: "Lepidium meyenii" mit Plasma, '
+         'Pharmakokinetik, Anandamid, Endocannabinoid oder FAAH und '
+         'Studie/Freiwilligen: ein Treffer (18054420, Vertraeglichkeit, '
+         'nur Blutfette und Sicherheitswerte); die 14 als klinische Studie '
+         'verschlagworteten Maca-Treffer einzeln angesehen: keine '
+         'Zusammenfassung nennt Macamid-Spiegel oder Endocannabinoide. '
+         'Stempel in der Karte m-maca.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1124,6 +1138,20 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 21.12.2026: Die Maca-Karte (m-maca, Reiter Medizin) nannte den
+    # Schlaganfall-Versuch 37865139 von 2023 den ersten Tierversuch mit
+    # einem isolierten Macamid und den einzigen. Die Arbeit behauptet das
+    # selbst; es stimmt nicht (26453017 von 2016, 33320645 von 2020,
+    # 35190953 von 2022). Zwei Zeilen, weil dieselbe Behauptung auch in der
+    # Quellenliste stand. Anker: Offenlegungszeile und Listeneintrag.
+    (u'Bis zum 21.12.2026 stand hier, 2023 sei zum ersten Mal ein einzelnes Macamid',
+     u'Maca-Karte / Tierversuche mit Macamiden', 3600, 900,
+     [u'wurde erstmals ein <b>isoliertes</b> Macamid',
+      u'der eine Versuch, den Stoff isoliert wirken zu lassen',
+      u'Am Menschen gibt es zu diesem Weg gar keine Studie']),
+    (u"['37865139',2023,",
+     u'Quellenliste / Schlaganfall-Versuch mit Macamid', 0, 600,
+     [u'Der erste Tierversuch mit einem']),
     # 20.12.2026 (Abendlauf): Die Stoffkarte rim sagte zur Begruendung
     # der vier neuen spanischen Rimonabant-Studien (Erregbarkeit der Bahn
     # vom Gehirn zum Rueckenmark), dazu finde sich in PubMed keine einzige
