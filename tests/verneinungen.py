@@ -1026,6 +1026,20 @@ NACHGESEHEN = {
          'Zusammenfassung nennt Macamid-Spiegel oder Endocannabinoide. '
          'Stempel in der Karte m-maca.', 1),
     ],
+    '22.12.2026': [
+        ('PubMed nach "nimacimab OR namacizumab OR RYI-018": zwei Treffer, '
+         'beide Uebersichten - 42618986 (schon gefuehrt) und neu 43142565 '
+         '(Barbosa u. a., Curr Obes Rep, Dezember 2026). Diese sagt, '
+         'Nimacimab sei nur durch Firmenmitteilungen dokumentiert, die '
+         'Monotherapie habe den Hauptzielwert verfehlt, die Studie sei 2026 '
+         'eingestellt. Namacizumab und RYI-018 ergeben keinen Treffer. Keine '
+         'Arbeit mit eigenen Ergebnissen. Stempel in der Stoffkarte nim.', 1),
+        ('ClinicalTrials.gov NCT06577090 (CBeyond, Nimacimab): Status weiter '
+         'ACTIVE_NOT_RECRUITING, zuletzt bestaetigt 01/2026, Hauptabschluss '
+         '20.11.2026, Gesamtabschluss 28.02.2027, has_results false, kein '
+         'Abbruchgrund eingetragen. Stempel in der Stoffkarte nim und in der '
+         'CB1-Matrix peri|gewicht.', 2),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1138,6 +1152,20 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 22.12.2026 (Morgenlauf): Die Stoffkarte nim sagte, Nimacimab werde in
+    # der Fachliteratur genau einmal erwaehnt und zur Phase 2 (NCT06577090)
+    # gebe es keine Ergebnisse. Die Uebersicht 43142565 (Dezember 2026)
+    # berichtet nach Firmenmitteilungen, die Monotherapie habe den
+    # Hauptzielwert verfehlt. Aus "gescheitert, laut Firma" war "nie
+    # berichtet" geworden. Anker: Offenlegung in der Karte und der neue Satz
+    # in der CB1-Matrix.
+    (u'Bis zum 22.12.2026 stand hier, der Stoff werde genau einmal erwähnt',
+     u'Stoffkarte Nimacimab / Ergebnis der Phase 2', 1500, 3000,
+     [u'Erwähnt wird er genau einmal',
+      u'Ergebnisse gibt es keine. <b>Die zweite Studie']),
+    (u'dass Nimacimab allein den Hauptzielwert verfehlte und die Studie 2026 eingestellt wurde',
+     u'CB1-Matrix peri|gewicht / Nimacimab', 1500, 600,
+     [u'ob es berichtet wird, bevor die Verlängerung ausläuft']),
     # 21.12.2026 (Abendlauf): Vierte Geschwisterstelle der COVID-Korrektur
     # vom 04.12.2026. Die Vergleichstabelle im Fatigue-Reiter sagte zum
     # akuten COVID-19 "Keine kontrollierte Studie am Menschen" und
