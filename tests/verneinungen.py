@@ -1152,6 +1152,16 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 22.12.2026 (Abendlauf): Die Karte m-haut (Reiter Medizin) sagte,
+    # niemand habe gemessen, wie viel Wirkstoff ueberhaupt in der Haut
+    # ankommt. Laut PubMed ist das an herausgeschnittener menschlicher Haut
+    # in der Diffusionskammer gemessen (15025853 von 2004, 38399256 von
+    # 2024). Ungemessen ist es nur an den Eingecremten der Studien dieser
+    # Karte. Anker: Offenlegungszeile in der Karte.
+    (u'Bis zum 22.12.2026 stand hier, wie viel Wirkstoff überhaupt in der Haut ankommt',
+     u'Haut-Karte / Wirkstoffmenge in der Haut', 2500, 600,
+     [u'Was übrigens niemand gemessen hat',
+      u'wie viel Wirkstoff überhaupt in der Haut ankommt – die Dialyse-Studie']),
     # 22.12.2026 (Morgenlauf): Die Stoffkarte nim sagte, Nimacimab werde in
     # der Fachliteratur genau einmal erwaehnt und zur Phase 2 (NCT06577090)
     # gebe es keine Ergebnisse. Die Uebersicht 43142565 (Dezember 2026)
