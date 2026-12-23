@@ -1012,6 +1012,34 @@ NACHGESEHEN = {
          'Aufsatz blieb die Darmflora unveraendert. Stempel im Organfeld '
          'Darm der Stoffkarte pea.', 1),
     ],
+    '21.12.2026': [
+        ('PubMed nach Macamid(en) mit Maus oder Ratte, ohne Datumsgrenze: '
+         '32 Treffer, darunter mehrere Tierversuche mit EINZELNEN Macamiden '
+         'vor 2023, u. a. 26453017 (Pharm Biol 2016, Maus) und 33320645 '
+         '(J Nat Prod 2020, Ratte). Die Karte m-maca nannte 37865139 '
+         '(2023) den ersten - uebernommen aus deren Zusammenfassung. Dazu '
+         'PubMed nach Maca am Menschen: "Lepidium meyenii" mit Plasma, '
+         'Pharmakokinetik, Anandamid, Endocannabinoid oder FAAH und '
+         'Studie/Freiwilligen: ein Treffer (18054420, Vertraeglichkeit, '
+         'nur Blutfette und Sicherheitswerte); die 14 als klinische Studie '
+         'verschlagworteten Maca-Treffer einzeln angesehen: keine '
+         'Zusammenfassung nennt Macamid-Spiegel oder Endocannabinoide. '
+         'Stempel in der Karte m-maca.', 1),
+    ],
+    '22.12.2026': [
+        ('PubMed nach "nimacimab OR namacizumab OR RYI-018": zwei Treffer, '
+         'beide Uebersichten - 42618986 (schon gefuehrt) und neu 43142565 '
+         '(Barbosa u. a., Curr Obes Rep, Dezember 2026). Diese sagt, '
+         'Nimacimab sei nur durch Firmenmitteilungen dokumentiert, die '
+         'Monotherapie habe den Hauptzielwert verfehlt, die Studie sei 2026 '
+         'eingestellt. Namacizumab und RYI-018 ergeben keinen Treffer. Keine '
+         'Arbeit mit eigenen Ergebnissen. Stempel in der Stoffkarte nim.', 1),
+        ('ClinicalTrials.gov NCT06577090 (CBeyond, Nimacimab): Status weiter '
+         'ACTIVE_NOT_RECRUITING, zuletzt bestaetigt 01/2026, Hauptabschluss '
+         '20.11.2026, Gesamtabschluss 28.02.2027, has_results false, kein '
+         'Abbruchgrund eingetragen. Stempel in der Stoffkarte nim und in der '
+         'CB1-Matrix peri|gewicht.', 2),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1124,6 +1152,55 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 22.12.2026 (Abendlauf): Die Karte m-haut (Reiter Medizin) sagte,
+    # niemand habe gemessen, wie viel Wirkstoff ueberhaupt in der Haut
+    # ankommt. Laut PubMed ist das an herausgeschnittener menschlicher Haut
+    # in der Diffusionskammer gemessen (15025853 von 2004, 38399256 von
+    # 2024). Ungemessen ist es nur an den Eingecremten der Studien dieser
+    # Karte. Anker: Offenlegungszeile in der Karte.
+    (u'Bis zum 22.12.2026 stand hier, wie viel Wirkstoff überhaupt in der Haut ankommt',
+     u'Haut-Karte / Wirkstoffmenge in der Haut', 2500, 600,
+     [u'Was übrigens niemand gemessen hat',
+      u'wie viel Wirkstoff überhaupt in der Haut ankommt – die Dialyse-Studie']),
+    # 22.12.2026 (Morgenlauf): Die Stoffkarte nim sagte, Nimacimab werde in
+    # der Fachliteratur genau einmal erwaehnt und zur Phase 2 (NCT06577090)
+    # gebe es keine Ergebnisse. Die Uebersicht 43142565 (Dezember 2026)
+    # berichtet nach Firmenmitteilungen, die Monotherapie habe den
+    # Hauptzielwert verfehlt. Aus "gescheitert, laut Firma" war "nie
+    # berichtet" geworden. Anker: Offenlegung in der Karte und der neue Satz
+    # in der CB1-Matrix.
+    (u'Bis zum 22.12.2026 stand hier, der Stoff werde genau einmal erwähnt',
+     u'Stoffkarte Nimacimab / Ergebnis der Phase 2', 1500, 3000,
+     [u'Erwähnt wird er genau einmal',
+      u'Ergebnisse gibt es keine. <b>Die zweite Studie']),
+    (u'dass Nimacimab allein den Hauptzielwert verfehlte und die Studie 2026 eingestellt wurde',
+     u'CB1-Matrix peri|gewicht / Nimacimab', 1500, 600,
+     [u'ob es berichtet wird, bevor die Verlängerung ausläuft']),
+    # 21.12.2026 (Abendlauf): Vierte Geschwisterstelle der COVID-Korrektur
+    # vom 04.12.2026. Die Vergleichstabelle im Fatigue-Reiter sagte zum
+    # akuten COVID-19 "Keine kontrollierte Studie am Menschen" und
+    # "Behandlung offen", waehrend dieselbe Seite 34619044 (CBD, 105
+    # zugeteilt, Hauptzielwert verfehlt) und 36084236 (PEA, 60) fuehrte.
+    # Anker ist der Zeilenkopf, nicht die Offenlegung: So schlaegt die
+    # Regel auch an, wenn die Zeile als Ganzes zurueckgesetzt wird.
+    (u"['Akutes COVID-19','Ja, deutlich",
+     u'Fatigue-Tabelle / akutes COVID-19', 0, 700,
+     [u"'Keine kontrollierte Studie am Menschen'",
+      u'Veränderung belegt, Behandlung offen']),
+    # 21.12.2026: Die Maca-Karte (m-maca, Reiter Medizin) nannte den
+    # Schlaganfall-Versuch 37865139 von 2023 den ersten Tierversuch mit
+    # einem isolierten Macamid und den einzigen. Die Arbeit behauptet das
+    # selbst; es stimmt nicht (26453017 von 2016, 33320645 von 2020,
+    # 35190953 von 2022). Zwei Zeilen, weil dieselbe Behauptung auch in der
+    # Quellenliste stand. Anker: Offenlegungszeile und Listeneintrag.
+    (u'Bis zum 21.12.2026 stand hier, 2023 sei zum ersten Mal ein einzelnes Macamid',
+     u'Maca-Karte / Tierversuche mit Macamiden', 3600, 900,
+     [u'wurde erstmals ein <b>isoliertes</b> Macamid',
+      u'der eine Versuch, den Stoff isoliert wirken zu lassen',
+      u'Am Menschen gibt es zu diesem Weg gar keine Studie']),
+    (u"['37865139',2023,",
+     u'Quellenliste / Schlaganfall-Versuch mit Macamid', 0, 600,
+     [u'Der erste Tierversuch mit einem']),
     # 20.12.2026 (Abendlauf): Die Stoffkarte rim sagte zur Begruendung
     # der vier neuen spanischen Rimonabant-Studien (Erregbarkeit der Bahn
     # vom Gehirn zum Rueckenmark), dazu finde sich in PubMed keine einzige
