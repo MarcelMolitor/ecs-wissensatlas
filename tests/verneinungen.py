@@ -1152,6 +1152,17 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 23.12.2026 (Morgenlauf): Das THC-Feld brust der Koerperkarte sagte,
+    # die Folgen fuer das Kind seien nicht gemessen. Laut PubMed hat eine
+    # Beobachtungsstudie von 1990 (2333069, Astley & Little, 136 gestillte
+    # Kinder) genau das gemessen: Exposition ueber die Milch im ersten Monat,
+    # schwaechere Bewegungsentwicklung mit einem Jahr. Anker: Offenlegung im
+    # Feld. Das CBD-Feld brust sagt denselben Satz weiter - fuer CBD gibt es
+    # diese Messung nicht, deshalb ist der verbotene Text an den THC-Beleg
+    # davor gebunden.
+    (u'Bis zum 23.12.2026 stand hier, die Folgen für das Kind seien nicht gemessen',
+     u'Koerperkarte THC / Brust / Folgen fuer das Kind', 1200, 200,
+     [u'der mütterlichen Menge auf [[29630019]]. Die Folgen für das Kind sind nicht gemessen']),
     # 22.12.2026 (Abendlauf): Die Karte m-haut (Reiter Medizin) sagte,
     # niemand habe gemessen, wie viel Wirkstoff ueberhaupt in der Haut
     # ankommt. Laut PubMed ist das an herausgeschnittener menschlicher Haut
