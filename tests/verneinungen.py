@@ -1040,6 +1040,18 @@ NACHGESEHEN = {
          'Abbruchgrund eingetragen. Stempel in der Stoffkarte nim und in der '
          'CB1-Matrix peri|gewicht.', 2),
     ],
+    '23.12.2026': [
+        ('PubMed nach "pepcan OR RVD-hemopressin human": 38 Treffer, die '
+         'ersten 30 einzeln angesehen, dazu Gomes/Devi nach hemopressin. '
+         'Unabhaengige Nachweise des Peptids im Gewebe: 19380512 (Gomes u. '
+         'a. 2009, New York, Massenspektrometrie an Maeusehirn) und 39411061 '
+         '(Yuan u. a. 2024, Xian, UPLC-MS/MS im Hoehlengrau von Maeusen). '
+         'Die Messung im menschlichen Blut (22952224, 33799079), die '
+         'Reglerwirkung und die Nebenniere stammen aus der Gruppe Gertsch; '
+         'der Rest sind Gabe-Versuche an Nagern, Zellversuche, Uebersichten '
+         'oder der gleichnamige HPV-Impfstoff PepCan. Stempel in der Karte '
+         'bo-pepcan.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1152,6 +1164,28 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 23.12.2026 (Abendlauf): Die Karte bo-pepcan (Reiter Botenstoffe) sagte,
+    # praktisch alles zu Pepcan-12 stamme aus einer Arbeitsgruppe mit eigenen
+    # Antikoerpern, eine unabhaengige Wiederholung fehle. Laut PubMed ist das
+    # Peptid unabhaengig per Massenspektrometrie an Maeusen nachgewiesen
+    # (19380512 von 2009, 39411061 von 2024). Anker: Offenlegung in der Karte.
+    # Der verbotene Text ist an "Antikoerpern stammt;" gebunden, weil derselbe
+    # Halbsatz in einer anderen Karte (Zeile mit 'dieselbe Forschungsgruppe
+    # beteiligt') zu Recht steht.
+    (u'Bis zum 23.12.2026 stand hier, eine unabhängige Wiederholung fehle',
+     u'Pepcan-Karte / unabhaengige Wiederholung', 2500, 400,
+     [u'Antikörpern stammt; eine unabhängige Wiederholung fehlt']),
+    # 23.12.2026 (Morgenlauf): Das THC-Feld brust der Koerperkarte sagte,
+    # die Folgen fuer das Kind seien nicht gemessen. Laut PubMed hat eine
+    # Beobachtungsstudie von 1990 (2333069, Astley & Little, 136 gestillte
+    # Kinder) genau das gemessen: Exposition ueber die Milch im ersten Monat,
+    # schwaechere Bewegungsentwicklung mit einem Jahr. Anker: Offenlegung im
+    # Feld. Das CBD-Feld brust sagt denselben Satz weiter - fuer CBD gibt es
+    # diese Messung nicht, deshalb ist der verbotene Text an den THC-Beleg
+    # davor gebunden.
+    (u'Bis zum 23.12.2026 stand hier, die Folgen für das Kind seien nicht gemessen',
+     u'Koerperkarte THC / Brust / Folgen fuer das Kind', 1200, 200,
+     [u'der mütterlichen Menge auf [[29630019]]. Die Folgen für das Kind sind nicht gemessen']),
     # 22.12.2026 (Abendlauf): Die Karte m-haut (Reiter Medizin) sagte,
     # niemand habe gemessen, wie viel Wirkstoff ueberhaupt in der Haut
     # ankommt. Laut PubMed ist das an herausgeschnittener menschlicher Haut
