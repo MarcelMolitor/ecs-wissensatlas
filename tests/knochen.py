@@ -13,9 +13,16 @@ DREI DINGE MUESSEN STEHEN BLEIBEN:
  2. Die Beobachtung in die ungünstige Richtung (weniger Dichte, mehr Brueche).
     Sie ist leicht zu verlieren, weil sie nicht ins Bild "Rezeptor schuetzt
     Knochen" passt.
- 3. Die Luecke: Es gibt KEINE Studie, in der ein Wirkstoff gezielt gegen
-    Knochenschwund geprueft wurde. Ohne diesen Satz liest sich die Tafel wie
-    eine Behandlungsaussicht.
+ 3. Die Luecke: Ob ein Wirkstoff Knochendichte erhaelt oder Brueche
+    verhindert, ist in den vorliegenden Arbeiten nicht geprueft. Ohne diesen
+    Satz liest sich die Tafel wie eine Behandlungsaussicht.
+
+GEAENDERT AM 24.12.2026: Punkt 3 hielt bis dahin den Satz fest, es gebe KEINE
+Studie, in der ein Wirkstoff gezielt gegen Knochenschwund geprueft wurde. Der
+Satz war inhaltlich falsch: 37721991 gab zwei Frauen mit Osteopenie zwoelf
+Wochen CBD und mass den Knochenumbau, 36346322 mass ihn an 83 Gesunden gegen
+Placebo. Die Luecke bleibt Pflicht, aber in der richtigen Fassung - dazu die
+zwei Einschraenkungen, ohne die der neue Befund zu gross klaenge.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -28,16 +35,19 @@ EXE = _CHROME
 SEITE = sys.argv[1] if len(sys.argv) > 1 else 'file://' + HIER + '/page.html'
 QUELLE = SEITE.replace('file://', '')
 
-NEU = ['16204352', '26055357', '41658673']
+NEU = ['16204352', '26055357', '41658673', '36346322', '37721991']
 MUSS = [
     'Varianten des CB2-Gens CNR2 hängen mit Osteoporose',
     'Wiederholung an 3121 Frauen',
     'Varianten des CB1-Gens zeigten diesen Zusammenhang nicht',
     'niedrigerer Knochendichte, mehr Brüchen und schlechterer Bruchheilung',
-    'keine Studie, in der ein Wirkstoff gezielt gegen Knochenschwund geprüft wurde',
+    'Ob ein Wirkstoff Knochendichte erhält oder Brüche verhindert, hat keine dieser drei geprüft',
+    'klinisch bedeutsam nennen ihn auch die Autoren nicht',
+    'beides ohne Placebogruppe',
 ]
 VERBOTEN = [
     'Am Menschen fehlen Daten',      # der aufgeloeste Widerspruch
+    'keine Studie, in der ein Wirkstoff gezielt gegen Knochenschwund geprüft wurde',  # falsch, s. o.
     'schützt die Knochen',
     'hilft gegen Osteoporose',
     'stärkt die Knochen',
