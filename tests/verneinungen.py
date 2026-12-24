@@ -1065,6 +1065,13 @@ NACHGESEHEN = {
          'davon am Menschen mit Wirkstoffgabe 36346322 und 37721991. Dazu '
          '42050177 (Dronabinol, CTx gesunken, ohne Vergleichsgruppe). '
          'Stempel in der Knochen-Tafel der Koerperkarte.', 1),
+        ('NCT03948074 (CAFCARS, Kanada, Hawley, Krebsbeschwerden, drei '
+         'Extrakte gegen Placebo): COMPLETED, 91 Teilnehmende, geplant laut '
+         'Beschreibung mindestens 120, has_results = false im Register. '
+         'Registrierter Hauptzielwert ist der DURCHSCHNITT der PGIC-Werte, '
+         'veroeffentlicht (43237999) wurde der ANTEIL mit mindestens 1,4 '
+         'Punkten Vorsprung unter mindestens einem Extrakt. Stempel in der '
+         'Karte k-symptome.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
