@@ -1164,6 +1164,18 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 24.12.2026 (Morgenlauf): Die Tabelle m-terpene (Reiter Medizin) sagte
+    # bei alpha- und beta-Pinen "Am Menschen nicht untersucht" und nannte die
+    # Limonen-Studie den einzigen Humanbefund des Felds. Laut PubMed ist
+    # alpha-Pinen an 19 gesunden Erwachsenen doppelblind allein und mit THC
+    # geprueft (40734690, Kumar u. a. 2025): allein wie Placebo, die
+    # THC-Gedaechtnisstoerung milderte es nicht. Anker: Offenlegung in der
+    # Pinen-Zeile. Der verbotene Text ist an die Pinen-Zeile gebunden, weil
+    # Myrcen, Linalool und Humulen denselben Satz weiter tragen.
+    (u'Bis zum 24.12.2026 stand hier „Am Menschen nicht untersucht“',
+     u'Terpen-Tabelle / Pinen am Menschen', 1500, 300,
+     [u'ohne Einfluss auf THC [[31559333]][[33376801]]. Am Menschen nicht untersucht',
+      u'der einzige Humanbefund des Felds']),
     # 23.12.2026 (Abendlauf): Die Karte bo-pepcan (Reiter Botenstoffe) sagte,
     # praktisch alles zu Pepcan-12 stamme aus einer Arbeitsgruppe mit eigenen
     # Antikoerpern, eine unabhaengige Wiederholung fehle. Laut PubMed ist das
