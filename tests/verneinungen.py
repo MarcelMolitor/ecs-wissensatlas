@@ -1073,6 +1073,23 @@ NACHGESEHEN = {
          'Punkten Vorsprung unter mindestens einem Extrakt. Stempel in der '
          'Karte k-symptome.', 1),
     ],
+    '25.12.2026': [
+        ('ME/CFS und Endocannabinoid-System, Karte f-mecfs. Register, '
+         'Diagnose selbst ("myalgic encephalomyelitis" OR "chronic fatigue '
+         'syndrome") x Cannabis, CBD, Cannabinoid, Dronabinol, THC, PEA, OEA, '
+         'Nabilon: 0 Studien. PubMed mit Schlagworten: 8 Treffer, keiner misst '
+         'etwas an Betroffenen. ABER: Ueber die Metabolom- und '
+         'Lipidom-Arbeiten zu ME/CFS (85 Treffer, rund 25 Volltexte nach '
+         'Endocannabinoiden durchsucht) finden sich zwei Messungen, die im '
+         'Abstract nicht als solche zu erkennen sind: 27573827 (Naviaux 2016, '
+         '45 gegen 39, Tabelle 3 Frauen, Zeile Endocannabinoids: 2 gemessen, '
+         '1 erniedrigt, 1 Prozent der Gesamtabweichung; in Tabelle 2 Maenner '
+         'fehlt die Zeile; die Korrektur 28439011 betrifft nur eine '
+         'Offenlegung zum Herausgeber) und 34454515 (Nkiliza 2021, 50 gegen '
+         '50, Ethanolamide gezielt; NAE 20:4 = Anandamid ohne berichteten '
+         'Unterschied zu Kontrollen). MERKEN: Eine Schlagwortsuche sieht '
+         'nur Zusammenfassungen.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1185,6 +1202,30 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 25.12.2026 (Morgenlauf): Die Seite sagte an acht Stellen, das System sei
+    # an Menschen mit ME/CFS nie gemessen worden. Laut PubMed gibt es zwei
+    # Messungen im Blut (27573827, 34454515). Die Behandlung ist weiter nie
+    # geprueft - nur diese Verneinung darf stehen. Die Kommentare vom
+    # 28.11. und 04.12. weiter unten, die Verneinung bleibe richtig, sind
+    # damit ueberholt.
+    (u'Bis zum 25.12.2026 stand hier, eine Messung an Betroffenen gebe es',
+     u'ME/CFS / Karte f-mecfs, Messung', 2600, 5600,
+     [u'keine Messung an Betroffenen', u'Nicht wenige, sondern keine',
+      u'für ME/CFS fehlt die Messung', u'an Menschen mit ME/CFS etwas messen',
+      u'hat außerdem nie jemand nachgesehen']),
+    (u'Bis zum 25.12.2026 stand in dieser Zeile, gemessen sei nichts',
+     u'ME/CFS / Vergleichstabelle', 400, 200,
+     [u"['ME/CFS','Nein'", u'Keine Daten']),
+    (u'Bis zum 25.12.2026 stand hier, gemessen habe das niemand',
+     u'ME/CFS / Mangel-Behauptung', 400, 300,
+     [u'wurde das nie gemessen']),
+    (u'Bis zum 25.12.2026 stand hier, bei ME/CFS stehe die Messung noch aus',
+     u'ME/CFS / Bilanzkarte Fatigue', 3600, 400,
+     [u'Bei ME/CFS fehlt die Messung', u'Bei ME/CFS gibt es nichts',
+      u'einmal getan, bei ME/CFS nicht']),
+    (u'Bis zum 25.12.2026 folgte daraus an dieser Stelle',
+     u'ME/CFS / dritte Spalte', 1800, 700,
+     [u'ist zu diesem System nichts gemessen', u'Die Schlussfolgerung stimmt']),
     # 24.12.2026 (Abendlauf): Die Knochen-Tafel der Koerperkarte sagte, es
     # gebe am Menschen keine Studie, in der ein Wirkstoff gezielt gegen
     # Knochenschwund geprueft wurde; das CBD-Feld sagte "nicht geprueft".
@@ -2319,6 +2360,16 @@ kern(u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u20
     (u'nicht erreicht',
      'dass dieser Hauptendpunkt verfehlt wurde - gescheitert, nicht ungeprueft'),
     (u'[[36434514]]', 'der Beleg der Phase 3')], flach=True)
+
+# Seit 25.12.2026: Die zwei ME/CFS-Messungen duerfen nicht ohne ihre Grenze
+# stehen - gemessen ist nicht behandelt, und es ist nur Blut.
+kern(u'Bis zum 25.12.2026 stand hier, eine Messung an Betroffenen gebe es',
+     'ME/CFS / Karte f-mecfs', 2200, 600, [
+    (u'keine Behandlungsstudie', 'dass keine Behandlung geprueft ist'),
+    ('[[27573827]]', 'der Beleg von 2016'),
+    ('[[34454515]]', 'der Beleg von 2021'),
+    (u'keinen Unterschied', 'dass Anandamid nicht abwich'),
+    (u'was Folge', 'die Grenze eines Querschnitts')], flach=True)
 
 # Und die ME/CFS-Stelle muss die Maus als Maus benennen.
 kern('Bis zum 28.11.2026 stand hier als Begründung', 'ME/CFS', 400, 2600, [
