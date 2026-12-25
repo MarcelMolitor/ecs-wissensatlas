@@ -1074,6 +1074,14 @@ NACHGESEHEN = {
          'Karte k-symptome.', 1),
     ],
     '25.12.2026': [
+        ('NCT03984214 (DIsCOvER, AGMT, Oesterreich/Deutschland, Dronabinol '
+         'gegen Placebo bei fortgeschrittenem Bauchspeicheldruesenkrebs): '
+         'COMPLETED, Phase 3, 109 Teilnehmende, has_results = false im '
+         'Register, zuletzt bestaetigt 09/2024. Kooperationspartner laut '
+         'Register: Med. Univ. Graz, Unidata Geodesign, Bionorica SE. '
+         'Registrierter Hauptzielwert (sAUC des QLQ-C30-Summenwerts) stimmt '
+         'mit der Veroeffentlichung 43142169 ueberein. Stempel in der Karte '
+         'k-appetit.', 1),
         ('ME/CFS und Endocannabinoid-System, Karte f-mecfs. Register, '
          'Diagnose selbst ("myalgic encephalomyelitis" OR "chronic fatigue '
          'syndrome") x Cannabis, CBD, Cannabinoid, Dronabinol, THC, PEA, OEA, '
