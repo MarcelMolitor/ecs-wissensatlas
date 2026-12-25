@@ -1089,6 +1089,12 @@ NACHGESEHEN = {
          '50, Ethanolamide gezielt; NAE 20:4 = Anandamid ohne berichteten '
          'Unterschied zu Kontrollen). MERKEN: Eine Schlagwortsuche sieht '
          'nur Zusammenfassungen.', 1),
+        ('Terpene am Menschen, Tabelle m-terpene. PubMed (Humulen x Placebo '
+         'oder randomisiert): 1 Treffer, ein Messverfahren fuer Pflanzen '
+         '(36322895), keine Studie am Menschen. Dieselbe Nachschau fand zu '
+         'Myrcen eine doppelblinde Vorstudie (37287732) und zu Linalool '
+         'mehrere kleine Studien (15976995, 15238993, 26831333, dazu nicht '
+         'zitiert 16983600). Stempel in der Humulen-Zeile.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1202,6 +1208,17 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 25.12.2026 (Abendlauf): Die Tabelle m-terpene sagte auch bei Myrcen und
+    # Linalool "Am Menschen nicht untersucht". Laut PubMed ist Myrcen an zehn
+    # Maennern doppelblind geprueft (37287732), Linalool mehrfach (15976995,
+    # 15238993, 26831333). Anker: die beiden Offenlegungen. Der verbotene
+    # Text ist jeweils die alte Schlusswendung der Zeile.
+    (u'Bis zum 25.12.2026 stand hier „Am Menschen nicht untersucht“',
+     u'Terpen-Tabelle / Myrcen am Menschen', 1100, 200,
+     [u'TRPA1 und TRPV1 [[33376801]]. Am Menschen nicht untersucht']),
+    (u'Bis zum 25.12.2026 stand hier, am Menschen sei Linalool nicht untersucht',
+     u'Terpen-Tabelle / Linalool am Menschen', 1200, 200,
+     [u'2-AG [[31559333]][[33376801]]. Am Menschen nicht untersucht']),
     # 25.12.2026 (Morgenlauf): Die Seite sagte an acht Stellen, das System sei
     # an Menschen mit ME/CFS nie gemessen worden. Laut PubMed gibt es zwei
     # Messungen im Blut (27573827, 34454515). Die Behandlung ist weiter nie
@@ -1246,7 +1263,8 @@ VERSAGT = [
     # geprueft (40734690, Kumar u. a. 2025): allein wie Placebo, die
     # THC-Gedaechtnisstoerung milderte es nicht. Anker: Offenlegung in der
     # Pinen-Zeile. Der verbotene Text ist an die Pinen-Zeile gebunden, weil
-    # Myrcen, Linalool und Humulen denselben Satz weiter tragen.
+    # Myrcen, Linalool und Humulen denselben Satz damals weiter trugen (bei
+    # Myrcen und Linalool am 25.12.2026 ebenfalls als falsch berichtigt).
     (u'Bis zum 24.12.2026 stand hier „Am Menschen nicht untersucht“',
      u'Terpen-Tabelle / Pinen am Menschen', 1500, 300,
      [u'ohne Einfluss auf THC [[31559333]][[33376801]]. Am Menschen nicht untersucht',
