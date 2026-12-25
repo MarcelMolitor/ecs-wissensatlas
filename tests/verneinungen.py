@@ -1052,6 +1052,27 @@ NACHGESEHEN = {
          'oder der gleichnamige HPV-Impfstoff PepCan. Stempel in der Karte '
          'bo-pepcan.', 1),
     ],
+    '24.12.2026': [
+        ('Cannabinoide und Knochen. ClinicalTrials.gov (Osteoporose, '
+         'Osteopenie, Knochenschwund, Bruchheilung x CBD, Cannabinoide, '
+         'Cannabis, CBG, PEA): 2 Treffer, einer davon ein Fehltreffer '
+         '(Joghurt mit Calcium). Der andere ist NCT07783295 (ORION, Sao '
+         'Paulo, Phase 2, Placebo, Ueberkreuz, 80 Frauen mit chronischen '
+         'Schmerzen): NOT_YET_RECRUITING, zuletzt bestaetigt 08/2026, '
+         'Hauptzielwert Schmerz, Knochendichte per DXA und Knochenwerte als '
+         'Nebenzielwerte. PubMed (dieselben Stoffe x Osteoporose, Osteopenie, '
+         'Knochendichte, Knochenumbau x Placebo/randomisiert): 6 Treffer, '
+         'davon am Menschen mit Wirkstoffgabe 36346322 und 37721991. Dazu '
+         '42050177 (Dronabinol, CTx gesunken, ohne Vergleichsgruppe). '
+         'Stempel in der Knochen-Tafel der Koerperkarte.', 1),
+        ('NCT03948074 (CAFCARS, Kanada, Hawley, Krebsbeschwerden, drei '
+         'Extrakte gegen Placebo): COMPLETED, 91 Teilnehmende, geplant laut '
+         'Beschreibung mindestens 120, has_results = false im Register. '
+         'Registrierter Hauptzielwert ist der DURCHSCHNITT der PGIC-Werte, '
+         'veroeffentlicht (43237999) wurde der ANTEIL mit mindestens 1,4 '
+         'Punkten Vorsprung unter mindestens einem Extrakt. Stempel in der '
+         'Karte k-symptome.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1164,6 +1185,31 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 24.12.2026 (Abendlauf): Die Knochen-Tafel der Koerperkarte sagte, es
+    # gebe am Menschen keine Studie, in der ein Wirkstoff gezielt gegen
+    # Knochenschwund geprueft wurde; das CBD-Feld sagte "nicht geprueft".
+    # Laut PubMed gibt es 36346322 (83 Gesunde, Placebo, Blutwerte) und
+    # 37721991 (zwei Frauen mit Osteopenie, CBD, zwoelf Wochen). Anker sind
+    # die beiden Offenlegungen, die Fenster reichen ueber Tafel bzw. Feld.
+    (u'Bis zum 24.12.2026 stand hier, es fehle eine Studie, in der ein Wirkstoff',
+     u'Knochen-Tafel / Wirkstoff gegen Knochenschwund', 3500, 300,
+     [u'keine Studie, in der ein Wirkstoff gezielt gegen Knochenschwund',
+      u'Was fehlt, ist der Schritt dazwischen']),
+    (u'Bis zum 24.12.2026 stand hier, am Menschen sei zum Knochen nichts geprüft',
+     u'CBD-Feld Knochen / am Menschen', 900, 200,
+     [u'Am Menschen ist das nicht geprüft']),
+    # 24.12.2026 (Morgenlauf): Die Tabelle m-terpene (Reiter Medizin) sagte
+    # bei alpha- und beta-Pinen "Am Menschen nicht untersucht" und nannte die
+    # Limonen-Studie den einzigen Humanbefund des Felds. Laut PubMed ist
+    # alpha-Pinen an 19 gesunden Erwachsenen doppelblind allein und mit THC
+    # geprueft (40734690, Kumar u. a. 2025): allein wie Placebo, die
+    # THC-Gedaechtnisstoerung milderte es nicht. Anker: Offenlegung in der
+    # Pinen-Zeile. Der verbotene Text ist an die Pinen-Zeile gebunden, weil
+    # Myrcen, Linalool und Humulen denselben Satz weiter tragen.
+    (u'Bis zum 24.12.2026 stand hier „Am Menschen nicht untersucht“',
+     u'Terpen-Tabelle / Pinen am Menschen', 1500, 300,
+     [u'ohne Einfluss auf THC [[31559333]][[33376801]]. Am Menschen nicht untersucht',
+      u'der einzige Humanbefund des Felds']),
     # 23.12.2026 (Abendlauf): Die Karte bo-pepcan (Reiter Botenstoffe) sagte,
     # praktisch alles zu Pepcan-12 stamme aus einer Arbeitsgruppe mit eigenen
     # Antikoerpern, eine unabhaengige Wiederholung fehle. Laut PubMed ist das
