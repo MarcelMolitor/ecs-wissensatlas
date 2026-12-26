@@ -1216,6 +1216,13 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 26.12.2026: Der Mythen-Check sagte, am Cannabinoid-Rezeptor sei der
+    # Entourage-Effekt geprueft und nicht vorhanden. Laut PubMed fand ein
+    # Zellversuch von 2026 (42349621) das Gegenteil. Anker: Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, dort sei der Entourage-Effekt',
+     u'Mythen-Check / Entourage am Rezeptor', 2600, 600,
+     [u'Am Rezeptor nicht nachweisbar',
+      u'geprüft und <b>nicht</b> vorhanden']),
     # 25.12.2026 (Abendlauf): Die Tabelle m-terpene sagte auch bei Myrcen und
     # Linalool "Am Menschen nicht untersucht". Laut PubMed ist Myrcen an zehn
     # Maennern doppelblind geprueft (37287732), Linalool mehrfach (15976995,
@@ -2386,6 +2393,14 @@ kern(u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u20
     (u'nicht erreicht',
      'dass dieser Hauptendpunkt verfehlt wurde - gescheitert, nicht ungeprueft'),
     (u'[[36434514]]', 'der Beleg der Phase 3')], flach=True)
+
+# Seit 26.12.2026: Beide Seiten des Widerspruchs muessen dastehen.
+kern(u'Bis zum 26.12.2026 stand hier, dort sei der Entourage-Effekt',
+     'Mythen-Check / Entourage am Rezeptor', 2600, 600, [
+    ('[[31559333]]', 'der Negativbefund von 2019'),
+    ('[[42349621]]', 'der Gegenbefund von 2026'),
+    ('Froscheizellen', 'dass es ein Zellversuch ist'),
+    ('Hersteller', 'die Herkunft der Autoren')], flach=True)
 
 # Seit 25.12.2026: Die zwei ME/CFS-Messungen duerfen nicht ohne ihre Grenze
 # stehen - gemessen ist nicht behandelt, und es ist nur Blut.
