@@ -1128,6 +1128,15 @@ NACHGESEHEN = {
          '(Cannabis, abgebrochen, 3 Teilnehmende) - beide nicht auf der '
          'Seite. PubMed: zwei Placebo-Studien mit CBD, 43207504 und '
          '43079676, beide ohne Nutzen.', 1),
+        ('Endocannabinoide bei Jugendlichen vor und nach beginnendem '
+         'Cannabiskonsum (Abendlauf, Karte l-jugend). PubMed, drei Abfragen '
+         'im Titel und in der Zusammenfassung: Endocannabinoide x '
+         'Cannabiskonsum x Jugendliche 9 Treffer, Endocannabinoide x '
+         'Jugendliche x Blut/Haar 14 Treffer, dazu mit "longitudinal" 0 '
+         'Treffer. Keine Messung vor und nach Konsumbeginn. Am naechsten '
+         'kommt 42161038 (ABCD, 432, Querschnitt, Substanzkonsum allgemein). '
+         'Verlaufsmessungen gibt es nur zu anderen Fragen (42693114, '
+         '40413177). Grenze: PubMed durchsucht keine Volltexte.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1241,6 +1250,14 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 26.12.2026 (Abendlauf): Die Karte "Jugend" sagte, es gebe keine Studie,
+    # die zeige, dass sich der Umbau des Gehirns messbar verschiebt. Laut
+    # PubMed gibt es zwei Verlaufsstudien (34132750 an 799, 41233604 an 136
+    # Jugendlichen). Nur die Messung der Endocannabinoide vor und nach
+    # Konsumbeginn darf weiter verneint werden. Anker: die Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, auch zum Umbau selbst gebe es keine',
+     u'l-jugend / Umbau des Gehirns', 3200, 400,
+     [u'keine Studie, die zeigen würde, dass sich der Umbau']),
     # 26.12.2026 (Morgenlauf): Die Zeile zur Auszehrung bei Krebs sagte zu
     # ART27.13 "Am Menschen noch nichts veroeffentlicht". Der Stoff hiess
     # frueher AZD1940 (so 38004445, Methodenteil) und ist unter diesem Namen
