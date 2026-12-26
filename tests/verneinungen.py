@@ -1119,6 +1119,15 @@ NACHGESEHEN = {
          'nicht auf der Seite. MERKEN: Entwicklungsstoffe wechseln beim '
          'Verkauf den Namen - vor jedem "nichts veroeffentlicht" den '
          'frueheren Codenamen suchen.', 1),
+        ('CBD bei rheumatoider Arthritis (Mittagslauf). Register, Krankheit '
+         'x cannabidiol/cannabis/cannabinoid: 8 Treffer. NCT04911127 (UCLA, '
+         '= 43207504): abgeschlossen, Hauptzielwerte DAS28/ESR nach 12 '
+         'Wochen und Vertraeglichkeit (Abbrueche), dort keine Ergebnisse '
+         'hinterlegt. Daneben NCT05942911 (IHL-675A, CBD plus '
+         'Hydroxychloroquin, abgebrochen, 20 Teilnehmende) und NCT04269993 '
+         '(Cannabis, abgebrochen, 3 Teilnehmende) - beide nicht auf der '
+         'Seite. PubMed: zwei Placebo-Studien mit CBD, 43207504 und '
+         '43079676, beide ohne Nutzen.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
