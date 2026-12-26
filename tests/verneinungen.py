@@ -1104,6 +1104,22 @@ NACHGESEHEN = {
          'mehrere kleine Studien (15976995, 15238993, 26831333, dazu nicht '
          'zitiert 16983600). Stempel in der Humulen-Zeile.', 1),
     ],
+    '26.12.2026': [
+        ('ART27.13 (frueher AZD1940; so steht es im Methodenteil von '
+         '38004445). PubMed, "AZD1940 OR ART27.13 OR NEO1940": 6 Treffer. '
+         'Am Menschen: 23324098 (44 gesunde Maenner, Capsaicin) und '
+         '29913883 (151, Weisheitszahn, Naproxen wirksam), beide ohne '
+         'Wirkung auf Schmerz. Dazu Zellversuche 38004445 und 41205725, '
+         'eine PET-Arbeit an Affen 23352602, eine Uebersicht 35305839. '
+         'KEIN Treffer zur Auszehrung bei Krebskranken. Register: 2 '
+         'Eintraege, NCT00659490 (= 29913883) und NCT00689780 (Phase 1, '
+         'Rueckenschmerz, 60 geplant, abgeschlossen 11/2008, has_results '
+         'false). Die britische Studie ISRCTN15607817 steht dort nicht; '
+         'Zwischenergebnisse gibt es nur als Firmenmitteilung und deshalb '
+         'nicht auf der Seite. MERKEN: Entwicklungsstoffe wechseln beim '
+         'Verkauf den Namen - vor jedem "nichts veroeffentlicht" den '
+         'frueheren Codenamen suchen.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1216,6 +1232,15 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 26.12.2026 (Morgenlauf): Die Zeile zur Auszehrung bei Krebs sagte zu
+    # ART27.13 "Am Menschen noch nichts veroeffentlicht". Der Stoff hiess
+    # frueher AZD1940 (so 38004445, Methodenteil) und ist unter diesem Namen
+    # zweimal am Menschen geprueft (23324098, 29913883), ohne Wirkung auf
+    # Schmerz. Anker: die Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, am Menschen sei noch nichts veröffentlicht',
+     u'Tabelle Krankheiten / ART27.13', 1600, 200,
+     [u'Am Menschen noch nichts veröffentlicht',
+      u'wirkt nur außerhalb des Gehirns)']),
     # 26.12.2026: Der Mythen-Check sagte, am Cannabinoid-Rezeptor sei der
     # Entourage-Effekt geprueft und nicht vorhanden. Laut PubMed fand ein
     # Zellversuch von 2026 (42349621) das Gegenteil. Anker: Offenlegung.
@@ -2401,6 +2426,15 @@ kern(u'Bis zum 26.12.2026 stand hier, dort sei der Entourage-Effekt',
     ('[[42349621]]', 'der Gegenbefund von 2026'),
     ('Froscheizellen', 'dass es ein Zellversuch ist'),
     ('Hersteller', 'die Herkunft der Autoren')], flach=True)
+
+# Seit 26.12.2026: Das Scheitern von AZD1940/ART27.13 muss mit Vergleichsmittel
+# und Kopfwirkung dastehen.
+kern(u'Bis zum 26.12.2026 stand hier, am Menschen sei noch nichts veröffentlicht',
+     'Tabelle Krankheiten / ART27.13', 1200, 200, [
+    ('[[23324098]]', 'die Studie an Gesunden'),
+    ('[[29913883]]', 'die Weisheitszahn-Studie'),
+    ('Naproxen', 'dass das Vergleichsmittel wirkte'),
+    ('AstraZeneca', 'die Herkunft der Studien')], flach=True)
 
 # Seit 25.12.2026: Die zwei ME/CFS-Messungen duerfen nicht ohne ihre Grenze
 # stehen - gemessen ist nicht behandelt, und es ist nur Blut.
