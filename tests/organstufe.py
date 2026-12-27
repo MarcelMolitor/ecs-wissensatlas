@@ -33,7 +33,9 @@ PFLICHT = [('mon', 'liver',    'Nicht untersucht.'),
            # ausdruecken, und mon.niere stand deshalb auf "Deutliche Wirkung"
            # ueber einem Ergebnis ohne Unterschied zu Placebo. Ein Organfeld
            # darf jetzt ein drittes Element 'ohne' tragen.
-           ('mon', 'niere',    'Geprüft, keine Wirkung.')]
+           ('mon', 'niere',    'Geprüft, keine Wirkung.'),
+           # 26.12.2026: CBD am Gelenk, drei Placebo-Studien ohne Nutzen.
+           ('cbd', 'gelenk',   'Geprüft, keine Wirkung.')]
 # Ein Organ, fuer das der Stoff gar keinen Eintrag hat: muss die alte Wendung zeigen.
 OHNE_EINTRAG = ('rim', 'auge', 'Keine nennenswerte Wirkung.')
 

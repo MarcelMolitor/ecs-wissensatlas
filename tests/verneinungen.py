@@ -1104,6 +1104,40 @@ NACHGESEHEN = {
          'mehrere kleine Studien (15976995, 15238993, 26831333, dazu nicht '
          'zitiert 16983600). Stempel in der Humulen-Zeile.', 1),
     ],
+    '26.12.2026': [
+        ('ART27.13 (frueher AZD1940; so steht es im Methodenteil von '
+         '38004445). PubMed, "AZD1940 OR ART27.13 OR NEO1940": 6 Treffer. '
+         'Am Menschen: 23324098 (44 gesunde Maenner, Capsaicin) und '
+         '29913883 (151, Weisheitszahn, Naproxen wirksam), beide ohne '
+         'Wirkung auf Schmerz. Dazu Zellversuche 38004445 und 41205725, '
+         'eine PET-Arbeit an Affen 23352602, eine Uebersicht 35305839. '
+         'KEIN Treffer zur Auszehrung bei Krebskranken. Register: 2 '
+         'Eintraege, NCT00659490 (= 29913883) und NCT00689780 (Phase 1, '
+         'Rueckenschmerz, 60 geplant, abgeschlossen 11/2008, has_results '
+         'false). Die britische Studie ISRCTN15607817 steht dort nicht; '
+         'Zwischenergebnisse gibt es nur als Firmenmitteilung und deshalb '
+         'nicht auf der Seite. MERKEN: Entwicklungsstoffe wechseln beim '
+         'Verkauf den Namen - vor jedem "nichts veroeffentlicht" den '
+         'frueheren Codenamen suchen.', 1),
+        ('CBD bei rheumatoider Arthritis (Mittagslauf). Register, Krankheit '
+         'x cannabidiol/cannabis/cannabinoid: 8 Treffer. NCT04911127 (UCLA, '
+         '= 43207504): abgeschlossen, Hauptzielwerte DAS28/ESR nach 12 '
+         'Wochen und Vertraeglichkeit (Abbrueche), dort keine Ergebnisse '
+         'hinterlegt. Daneben NCT05942911 (IHL-675A, CBD plus '
+         'Hydroxychloroquin, abgebrochen, 20 Teilnehmende) und NCT04269993 '
+         '(Cannabis, abgebrochen, 3 Teilnehmende) - beide nicht auf der '
+         'Seite. PubMed: zwei Placebo-Studien mit CBD, 43207504 und '
+         '43079676, beide ohne Nutzen.', 1),
+        ('Endocannabinoide bei Jugendlichen vor und nach beginnendem '
+         'Cannabiskonsum (Abendlauf, Karte l-jugend). PubMed, drei Abfragen '
+         'im Titel und in der Zusammenfassung: Endocannabinoide x '
+         'Cannabiskonsum x Jugendliche 9 Treffer, Endocannabinoide x '
+         'Jugendliche x Blut/Haar 14 Treffer, dazu mit "longitudinal" 0 '
+         'Treffer. Keine Messung vor und nach Konsumbeginn. Am naechsten '
+         'kommt 42161038 (ABCD, 432, Querschnitt, Substanzkonsum allgemein). '
+         'Verlaufsmessungen gibt es nur zu anderen Fragen (42693114, '
+         '40413177). Grenze: PubMed durchsucht keine Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1216,6 +1250,30 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 26.12.2026 (Abendlauf): Die Karte "Jugend" sagte, es gebe keine Studie,
+    # die zeige, dass sich der Umbau des Gehirns messbar verschiebt. Laut
+    # PubMed gibt es zwei Verlaufsstudien (34132750 an 799, 41233604 an 136
+    # Jugendlichen). Nur die Messung der Endocannabinoide vor und nach
+    # Konsumbeginn darf weiter verneint werden. Anker: die Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, auch zum Umbau selbst gebe es keine',
+     u'l-jugend / Umbau des Gehirns', 3200, 400,
+     [u'keine Studie, die zeigen würde, dass sich der Umbau']),
+    # 26.12.2026 (Morgenlauf): Die Zeile zur Auszehrung bei Krebs sagte zu
+    # ART27.13 "Am Menschen noch nichts veroeffentlicht". Der Stoff hiess
+    # frueher AZD1940 (so 38004445, Methodenteil) und ist unter diesem Namen
+    # zweimal am Menschen geprueft (23324098, 29913883), ohne Wirkung auf
+    # Schmerz. Anker: die Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, am Menschen sei noch nichts veröffentlicht',
+     u'Tabelle Krankheiten / ART27.13', 1600, 200,
+     [u'Am Menschen noch nichts veröffentlicht',
+      u'wirkt nur außerhalb des Gehirns)']),
+    # 26.12.2026: Der Mythen-Check sagte, am Cannabinoid-Rezeptor sei der
+    # Entourage-Effekt geprueft und nicht vorhanden. Laut PubMed fand ein
+    # Zellversuch von 2026 (42349621) das Gegenteil. Anker: Offenlegung.
+    (u'Bis zum 26.12.2026 stand hier, dort sei der Entourage-Effekt',
+     u'Mythen-Check / Entourage am Rezeptor', 2600, 600,
+     [u'Am Rezeptor nicht nachweisbar',
+      u'geprüft und <b>nicht</b> vorhanden']),
     # 25.12.2026 (Abendlauf): Die Tabelle m-terpene sagte auch bei Myrcen und
     # Linalool "Am Menschen nicht untersucht". Laut PubMed ist Myrcen an zehn
     # Maennern doppelblind geprueft (37287732), Linalool mehrfach (15976995,
@@ -2386,6 +2444,23 @@ kern(u'Bis zum 04.12.2026 stand hier, \u201eder eine Anlauf als Arzneimittel\u20
     (u'nicht erreicht',
      'dass dieser Hauptendpunkt verfehlt wurde - gescheitert, nicht ungeprueft'),
     (u'[[36434514]]', 'der Beleg der Phase 3')], flach=True)
+
+# Seit 26.12.2026: Beide Seiten des Widerspruchs muessen dastehen.
+kern(u'Bis zum 26.12.2026 stand hier, dort sei der Entourage-Effekt',
+     'Mythen-Check / Entourage am Rezeptor', 2600, 600, [
+    ('[[31559333]]', 'der Negativbefund von 2019'),
+    ('[[42349621]]', 'der Gegenbefund von 2026'),
+    ('Froscheizellen', 'dass es ein Zellversuch ist'),
+    ('Hersteller', 'die Herkunft der Autoren')], flach=True)
+
+# Seit 26.12.2026: Das Scheitern von AZD1940/ART27.13 muss mit Vergleichsmittel
+# und Kopfwirkung dastehen.
+kern(u'Bis zum 26.12.2026 stand hier, am Menschen sei noch nichts veröffentlicht',
+     'Tabelle Krankheiten / ART27.13', 1200, 200, [
+    ('[[23324098]]', 'die Studie an Gesunden'),
+    ('[[29913883]]', 'die Weisheitszahn-Studie'),
+    ('Naproxen', 'dass das Vergleichsmittel wirkte'),
+    ('AstraZeneca', 'die Herkunft der Studien')], flach=True)
 
 # Seit 25.12.2026: Die zwei ME/CFS-Messungen duerfen nicht ohne ihre Grenze
 # stehen - gemessen ist nicht behandelt, und es ist nur Blut.
