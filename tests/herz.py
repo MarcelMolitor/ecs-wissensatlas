@@ -13,7 +13,10 @@ Gepruefte Zusagen:
    Konsumgruppen vergleicht und nicht gegen Nichtkonsum.
 4. Keine Ueberhoehung: Die Tafel behauptet nicht, der Zusammenhang sei
    belegt - und die Belegstufe steht nicht auf "gut".
-5. Alle vier Belege sind im Verzeichnis und am Herzen verlinkt."""
+5. Alle vier Belege sind im Verzeichnis und am Herzen verlinkt.
+6. (27.12.2026) Herzrhythmus: Der Zufallsversuch mit weniger Extraschlaegen
+   steht nie ohne die gegenlaeufige Meta-Analyse, die Langzeitstudie ohne
+   Unterschied und den Vorbehalt des Entzugs am Vergleichstag."""
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
 _c = _os.environ.get('CHROME_PATH') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
@@ -41,6 +44,12 @@ if 'Kokain' in H:
 e=re.search(r"\['41638249',.*?\],\n",T,re.S)
 if e and 'nicht Konsum mit Nichtkonsum' not in e.group(0) and 'nicht Cannabis mit Nichtkonsum' not in e.group(0):
     F.append('Verzeichniseintrag 41638249 ohne Hinweis auf die fehlende Nichtkonsum-Gruppe')
+# 6 Herzrhythmus: beide Richtungen und der Vorbehalt
+for pm in ['42584385','40472951','38142832']:
+    if "['%s',"%pm not in T: F.append('Beleg %s fehlt im Verzeichnis'%pm)
+    if '[[%s]]'%pm not in H: F.append('Beleg %s nicht an der Herz-Tafel'%pm)
+if 'Extraschläge' in H and not ('Entzugstag' in H and 'Eine Entwarnung ist auch das nicht' in H):
+    F.append('Weniger Extraschlaege ohne den Vorbehalt des Entzugs')
 # 4 keine Ueberhoehung
 if re.search(r"heart:\{[^}]*?ev:'g'",H): F.append("Belegstufe steht auf 'gut', obwohl die Kernfrage umstritten ist")
 for b in ['Cannabis verursacht Herzinfarkt','erhöht das Herzinfarktrisiko','führt zu Herzinfarkten','ist belegt, dass Cannabis']:
