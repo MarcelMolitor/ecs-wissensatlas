@@ -1138,6 +1138,18 @@ NACHGESEHEN = {
          'Verlaufsmessungen gibt es nur zu anderen Fragen (42693114, '
          '40413177). Grenze: PubMed durchsucht keine Volltexte.', 1),
     ],
+    '27.12.2026': [
+        ('Schwitzen unter Cannabis am Menschen (Morgenlauf, Haut-Tafel). '
+         'PubMed: Cannabis/THC x Schwitzen/Schweissrate/Thermoregulation x '
+         'Mensch 22 Treffer; Schlagworte Cannabis/THC/CBD x Schwitzen/'
+         'Schweissmenge/Waermehaushalt x Mensch 14 Treffer: keine Messung '
+         'der Schweissmenge. Schwitzen steht dort als Entzugszeichen oder '
+         'Nebenwirkung, einmal als vier Fallberichte zu Nabilon bei '
+         'Nachtschweiss (18715188). Der Hautleitwert dagegen ist am '
+         'Menschen gemessen (42 Treffer), u. a. 42632818, 19124693, '
+         '1096172, 6277355. Die Maeusestudie 42287607 benutzt dasselbe '
+         'Verfahren. Grenze: PubMed durchsucht keine Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1250,6 +1262,18 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 27.12.2026 (Morgenlauf): Haut-Tafel und THC-Feld sagten, das Schwitzen
+    # unter Cannabis sei am Menschen nicht gemessen. Der Hautleitwert - das
+    # Verfahren der Maeusestudie selbst - ist es, u. a. in 42632818, das die
+    # Seite schon fuehrte. Nur die SchweissMENGE darf weiter verneint werden.
+    # Anker: die Offenlegungen in Tafel und Feld.
+    (u'Bis zum 27.12.2026 stand hier, das Schwitzen unter Cannabis',
+     u'Haut-Tafel / Schwitzen am Menschen', 3200, 400,
+     [u'Am Menschen ist das Schwitzen unter Cannabis nicht gemessen',
+      u'Vergleichbare Messungen am Menschen fehlen']),
+    (u'Bis zum 27.12.2026 stand in diesem Feld, am Menschen sei das nicht',
+     u'THC-Feld Haut / Schwitzen am Menschen', 700, 400,
+     [u'Am Menschen ist das nicht gemessen']),
     # 26.12.2026 (Abendlauf): Die Karte "Jugend" sagte, es gebe keine Studie,
     # die zeige, dass sich der Umbau des Gehirns messbar verschiebt. Laut
     # PubMed gibt es zwei Verlaufsstudien (34132750 an 799, 41233604 an 136
