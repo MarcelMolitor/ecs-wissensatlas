@@ -36,6 +36,12 @@ VIER FEHLER BEIM BAU, alle beim Lesen des gerenderten Texts gefunden:
     steht eine Messung am Menschen' - und direkt danach 'Bei Hanfsamenoel ist
     am Menschen gemessen worden'.
 
+27.12.2026 GEAENDERT, WEIL DER TEST EINEN FALSCHEN SATZ FESTHIELT: MUSS
+verlangte 'Keine Studie am Menschen' in der Echinacea-Zeile. Es gibt sie
+(28610718, dazu 31876052 und 34217960), und die Echinacea-Karte fuehrte die
+erste schon seit dem 27.11.2026. Der Satz ist jetzt verboten; verlangt wird
+stattdessen, dass die Zeile die Studien nennt UND den fehlenden Weg ueber CB2.
+
 KEINE MENGEN- UND DOSISANGABEN: Lebensmittel sind erhaeltlich, und dieser
 Reiter beschreibt Messungen, keine Ernaehrungsplaene. Der Test prueft das.
 """
@@ -66,7 +72,8 @@ MUSS = [
     'Kopfschmerzpatienten, keine Gesunden',
     'Es diente in einer Studie als Placebo',
     'nicht über CB2',                  # der Echinacea-Gegenbefund
-    'Keine Studie am Menschen',
+    'eine Creme bei Neurodermitis, mit Nutzen',   # Echinacea am Menschen
+    'der Weg über CB2 ist in keiner dieser Studien gezeigt',
     'Rund 16 % weniger verfügbare CB1-Rezeptoren',
     'Was messbar wirkt, wird nicht dafür verkauft',
 ]
@@ -74,6 +81,7 @@ VERBOTEN = [
     'Verschiebung im Blut belegt',     # stimmte fuer zwei Zeilen nicht
     'In keiner dieser sieben Zeilen steht eine Messung am Menschen, die eine Wirkung über dieses System zeigt. Bei Hanfsamenöl ist',
     'Menschen, gut belegt',            # die unbelegte Alkohol-Zelle
+    'Keine Studie am Menschen',        # Echinacea, falsch bis 27.12.2026
     # Keine Empfehlungen:
     'sollten Sie essen', 'empfehlenswert', 'täglich einnehmen',
 ]

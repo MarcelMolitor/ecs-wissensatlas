@@ -1149,6 +1149,14 @@ NACHGESEHEN = {
          'Menschen gemessen (42 Treffer), u. a. 42632818, 19124693, '
          '1096172, 6277355. Die Maeusestudie 42287607 benutzt dasselbe '
          'Verfahren. Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Echinacea und CB1/CB2 am Menschen (Abendlauf, Echinacea-Karte). '
+         'PubMed: Echinacea x Cannabinoid/Endocannabinoid/Anandamid/CB2 27 '
+         'Treffer, Echinacea x Angst x randomisiert/Placebo 7 Treffer. Am '
+         'Menschen geprueft: Creme bei Neurodermitis (28610718), '
+         'Wurzelextrakt gegen Angst (31876052, 34217960, 40006076). Keine '
+         'davon misst den Rezeptor; die EFSA sieht keinen Nachweis fuer den '
+         'Wirkweg im Menschen (41788604). Grenze: PubMed durchsucht keine '
+         'Volltexte.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1262,6 +1270,13 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 27.12.2026 (Abendlauf): Die Tabelle e-verkauft sagte zu Echinacea "Keine
+    # Studie am Menschen" - einen Monat nachdem derselbe Satz in der Karte
+    # berichtigt war. Anker: die Offenlegung unter der Tabelle; das Fenster
+    # reicht bis zur Echinacea-Zeile zurueck.
+    (u'Bis zum 27.12.2026 stand hier in der Echinacea-Zeile',
+     u'Tabelle e-verkauft / Echinacea', 3000, 300,
+     [u'Keine Studie am Menschen']),
     # 27.12.2026 (Morgenlauf): Haut-Tafel und THC-Feld sagten, das Schwitzen
     # unter Cannabis sei am Menschen nicht gemessen. Der Hautleitwert - das
     # Verfahren der Maeusestudie selbst - ist es, u. a. in 42632818, das die
@@ -1686,7 +1701,9 @@ VERSAGT = [
     # Nutzen von Echinacea über das Endocannabinoid-System zeigt." Laut PubMed
     # gibt es sie: 28610718, randomisiert und doppelblind, Hautscore bedeutsam
     # gesenkt, auch gegenüber dem Vergleichspräparat.
-    ('[[28610718]]', 'Echinacea', 1200, 900,
+    # 27.12.2026: Der Beleg steht jetzt auch in der Tabelle e-verkauft; darum
+    # der laengere, wieder eindeutige Anker an DERSELBEN Stelle der Karte.
+    ('Herstellerfirma. [[28610718]]', 'Echinacea', 1200, 900,
      ['keine Studie am Menschen', 'gibt keine Studie', 'nie am Menschen geprüft']),
     # 27.11.2026: Hier stand "28 Jahre nach der Zellmessung [...] keine Studie,
     # die den Anspruch am Menschen geprueft haette. Nicht eine." Es gibt eine
@@ -2713,7 +2730,7 @@ else:
             pr.append('CB2-Bilanz: die %d aus %s fehlen im Übersichtssatz'
                       % (_zahl, _key))
 
-kern('[[28610718]]', 'Echinacea', 1500, 1500, [
+kern('Herstellerfirma. [[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
     ('nicht der Rezeptor', 'der Hinweis, dass Haut gemessen wurde'),
     ('Herstellerfirma', 'der Interessenkonflikt der Autoren'),
