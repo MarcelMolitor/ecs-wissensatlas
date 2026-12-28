@@ -1203,6 +1203,21 @@ NACHGESEHEN = {
          'Fehltreffer (Ortsname). ClinicalTrials.gov: zwei Eintraege, die '
          'Mundspray-Studie NCT01502046 und eine abgebrochene '
          'Sammelbeobachtung (NCT03886753).', 1),
+        ('Cannabinoide und PEA bei bipolarer Stoerung (Nachtlauf 23:24, neue '
+         'Karte m-bipolar). PubMed: PEA x Manie/bipolar 7 Treffer, darunter '
+         'eine einzige Placebo-Studie bei Manie (35737597, 63 Teilnehmende, '
+         'positiv); keine Wiederholung. Bipolar/Manie x CBD/THC/Nabilon/'
+         'Nabiximols/Rimonabant x Placebo/randomisiert 20 Treffer: CBD bei '
+         'bipolarer Depression 37920963 (35, Hauptzielwert verfehlt), THC '
+         'einmalig 42481733 (Zeitgefuehl, keine Behandlung; nur die '
+         'Zusammenfassung lesbar). Blutmessungen in der Manie: 42735776 und '
+         '43007332. ClinicalTrials.gov, zwei Abfragen (15 und 10 Eintraege): '
+         'NCT05867849 (CBD, 360 geplant, nimmt auf), NCT06229977 (PEA bei '
+         'bipolarer Depression, 34, abgeschlossen 07/2025, has_results TRUE, '
+         'Wirksamkeitszahlen gibt das Werkzeug nicht aus, kein Fachartikel '
+         'in PubMed), NCT05457465 (CBD ohne Placebo, 25, nimmt auf), '
+         'NCT04231643 (THC/CBD einmalig, 19, aus Geldmangel beendet), '
+         'NCT03206463 (THC, 2, abgebrochen), NCT00397605 (nie begonnen).', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
