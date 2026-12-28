@@ -24,6 +24,15 @@ Die Karte behauptete zuerst, die dichtesten Regionen seien "nicht die fuer
 Gedaechtnis zustaendigen, sondern die fuer Bewegung". Falsch - Basalganglien,
 Hippocampus UND Kleinhirn teilen sich die hoechste Dichtestufe. Der Test
 rechnet das jetzt aus dem BRAIN-Objekt nach, statt es zu glauben.
+
+GEAENDERT AM 28.12.2026: Der Test verlangte im Fazit "bricht es" und "nicht
+einmal die zaehlbare Einzelgroesse". Das ist inhaltlich falsch: Nabiximols ist
+gegen Spastik bei MS zugelassen (21362108), und dieselbe Seite fuehrt das. Er
+hielt damit einen Widerspruch fest. Verlangt werden jetzt die Spastik samt
+ihrer Einschraenkung und die Einordnung "nur halb"; die alten Saetze sind
+verboten. Neu Pflicht sind ausserdem die beiden uebersehenen
+Huntington-Studien (1839644 CBD 1991, 19845035 Nabilon 2009). Punkt 1 oben gilt
+unveraendert: kein "Scheitern", der Vorbehalt "zu klein" bleibt Pflicht.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -38,7 +47,8 @@ QUELLE = HIER + '/page.html'   # 15.11.: war die Arbeitsdatei, nicht der Pruefli
 
 MUSS = ['Huntington', 'als Erstes', 'nahezu vollständig verschwunden',
         'denselben drei Autoren', 'weniger als 20 Prozent', '24 schlossen ab',
-        'nicht dasselbe wie Scheitern', 'zu klein', 'Parkinson', 'elf randomisierte']
+        'nicht dasselbe wie Scheitern', 'zu klein',
+        'drei kleinen Placebo-Studien', '1991 an 15', 'Nabilon', 'Nebenzielwert', 'Parkinson', 'elf randomisierte']
 VERBOTEN = [
     # Die Huntington-Studie als Fehlschlag auszugeben, waere falsch.
     'bei Huntington gescheitert', 'Huntington gescheitert', 'wirkungslos bei Huntington',
@@ -116,11 +126,14 @@ async def main():
         fz = await pg.inner_text('#g-fazit')
         if 'Bewegung' not in fz:
             probleme.append('Fazit-Tabelle ohne Zeile Bewegung')
-        for muss in ('bricht es', 'nicht einmal die zählbare Einzelgröße'):
+        for alt in ('nicht einmal die zählbare Einzelgröße', 'bricht es'):
+            if alt in fz:
+                probleme.append('Fazit verneint wieder die Spastik: %s' % alt)
+        for muss in ('nur halb ins Muster', 'Spastik', 'bescheiden', 'Selbsteinschätzung'):
             if muss not in fz:
                 probleme.append('Fazit ohne die Einordnung als Ausnahme: %s' % muss)
-        if 'bricht es' in fz:
-            print('  ok  Fazit fuehrt die vierte Zeile als Ausnahme')
+        if 'nur halb ins Muster' in fz:
+            print('  ok  Fazit fuehrt die vierte Zeile als halbe Ausnahme')
         # Der Querverweis aus der Hirnkarte
         await pg.click('#viewSeg button[data-v="brain"]')
         await pg.wait_for_timeout(700)

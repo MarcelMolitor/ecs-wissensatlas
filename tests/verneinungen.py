@@ -1192,6 +1192,17 @@ NACHGESEHEN = {
          '(NCT02645461, 50, veroeffentlicht als 26929355), eine '
          'CB2-Bildgebung und eine Sammelstudie. Nicht dazugezaehlt: '
          '16988792 (Nabilon bei Spastikschmerz, nicht ALS).', 1),
+        ('Cannabinoide bei der Huntington-Krankheit (Abendlauf, Karte '
+         'g-bewegung). PubMed: Huntington/Chorea x Cannabinoide, '
+         'beschraenkt auf klinische und randomisierte Studien, 6 Treffer: '
+         'drei Placebo-Studien - 1839644 (CBD, 15, kein Unterschied), '
+         '19845035 (Nabilon, 44, Hauptzielwert ohne gesicherten Unterschied, '
+         'Chorea als Nebenzielwert gebessert), 27159993 (Mundspray, 26) -, '
+         'dazu 1666917 (Blutspiegel aus der CBD-Studie), 10584686 '
+         '(Einzelfall, Nabilon verstaerkte die Chorea) und ein '
+         'Fehltreffer (Ortsname). ClinicalTrials.gov: zwei Eintraege, die '
+         'Mundspray-Studie NCT01502046 und eine abgebrochene '
+         'Sammelbeobachtung (NCT03886753).', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1305,6 +1316,19 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 28.12.2026 (Abendlauf): g-bewegung nannte die Mundspray-Studie die
+    # einzige bei Huntington; es gibt drei (1839644, 19845035, 27159993). Und
+    # g-fazit sagte, bei der Bewegung sei nichts gelungen - gegen die
+    # Zulassung von Nabiximols bei MS-Spastik auf derselben Seite.
+    (u'die Behandlung passe in eine einzige Studie; die Arbeiten',
+     u'g-bewegung / Huntington', 3000, 300,
+     [u'passt in eine einzige Studie', u'am wenigsten geprüft worden']),
+    (u'stand hier, bei der Bewegung sei nichts gelungen',
+     u'g-fazit / Zeile Bewegung', 3500, 200,
+     [u'<td><b>Bewegung</b></td><td>nichts</td>',
+      u'nicht einmal die zählbare Einzelgröße']),
+    (u"['27159993',2016,", u'Quellenliste / Huntington', 10, 500,
+     [u'Einzige kontrollierte Studie']),
     # 28.12.2026 (Morgenlauf): Die Seite sagte an drei Stellen, die groessere
     # Studie zu PF-04457845 (NCT03386487, 228) sei unveroeffentlicht. Im
     # Register stehen Ergebnisse, 42209468 druckt sie ab. Verneint werden
