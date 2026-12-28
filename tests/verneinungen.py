@@ -1180,6 +1180,18 @@ NACHGESEHEN = {
          'Cannabisabhaengigkeit/-entzug 2023-2026 10 Treffer, D\'Souza x '
          'FAAH seit 2022 null: kein eigener Fachartikel. AEF0117 '
          '(NCT05322941) steht im Register weiter als abgeschlossen.', 1),
+        ('Cannabinoide bei ALS (Mittagslauf, neue Karte m-als). PubMed: ALS '
+         'x Cannabinoide x Studie/Placebo 30 Treffer, mit offenen und '
+         'Vorstudien 11 weitere Abfragetreffer: drei Placebo-Studien - '
+         '30554828 (Spastik, 59, Hauptzielwert erreicht), 20498181 '
+         '(Kraempfe, 22 vollstaendig, kein Unterschied), 43022354 (Verlauf, '
+         '17 von 38 geplanten, 8 bis zum Ende, kein Unterschied). '
+         'ClinicalTrials.gov: sieben Eintraege, davon dieselben drei '
+         '(NCT01776970, NCT00812851, NCT03690791), eine offene Verlaengerung '
+         '(NCT04997954), PEA plus Riluzol gegen Riluzol allein '
+         '(NCT02645461, 50, veroeffentlicht als 26929355), eine '
+         'CB2-Bildgebung und eine Sammelstudie. Nicht dazugezaehlt: '
+         '16988792 (Nabilon bei Spastikschmerz, nicht ALS).', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
