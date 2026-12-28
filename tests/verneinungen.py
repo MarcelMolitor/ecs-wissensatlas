@@ -55,6 +55,14 @@ Offenlegungszeile der Karte; die verbotenen Saetze sind unveraendert, und
 das Fenster deckt jetzt mehr ab als vorher. MERKEN: Eine Nummer ist als
 Anker nur so lange eindeutig, wie die Seite sie nur einmal zitiert - und
 eine gute Seite zitiert eine gute Arbeit mehrfach.
+
+GEAENDERT AM 28.12.2026: Die Regel "FAAH-Bilanz" verlangte das Wort
+"unveroeffentlicht" fuer die Phase-2b-Studie zu PF-04457845 (NCT03386487,
+228 Teilnehmende). Das ist inhaltlich falsch: Im Register sind Ergebnisse
+hinterlegt, und 42209468 (Tabelle 1) gibt sie wieder. Der Test hielt damit
+eine falsche Verneinung fest. Er verlangt jetzt den Befund (Konsum sank in
+beiden Gruppen etwa gleich stark) - strenger als vorher, nicht schwaecher.
+Drei neue Zeilen in VERSAGT halten die alte Formulierung fern.
 """
 import io
 import os
@@ -1158,6 +1166,21 @@ NACHGESEHEN = {
          'Wirkweg im Menschen (41788604). Grenze: PubMed durchsucht keine '
          'Volltexte.', 1),
     ],
+    '28.12.2026': [
+        ('Phase 2b zum FAAH-Hemmer PF-04457845 bei Cannabisabhaengigkeit '
+         '(Morgenlauf, Karte e-faahmensch). Register NCT03386487: COMPLETED '
+         '07/2022, 228 Teilnehmende, vier Orte, has_results TRUE (116 '
+         'Wirkstoff, 112 Placebo laut Nebenwirkungstabelle). Die '
+         'Wirksamkeitszahlen gibt das Abfragewerkzeug nicht aus; sie stehen '
+         'in 42209468, Tabelle 1 (Volltext PMC13219800): Konsum je Tag '
+         '1,921 auf 1,113 (Wirkstoff), 1,768 auf 0,936 (Placebo); THC-COOH '
+         '5,959 auf 3,222 gegen 5,571 auf 3,952. Die Uebersicht vertauscht '
+         'dort die Gruppengroessen und nennt die Studie im Fliesstext noch '
+         'laufend; statistische Ergebnisse gebe es nicht. PubMed: FAAH x '
+         'Cannabisabhaengigkeit/-entzug 2023-2026 10 Treffer, D\'Souza x '
+         'FAAH seit 2022 null: kein eigener Fachartikel. AEF0117 '
+         '(NCT05322941) steht im Register weiter als abgeschlossen.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1270,6 +1293,19 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 28.12.2026 (Morgenlauf): Die Seite sagte an drei Stellen, die groessere
+    # Studie zu PF-04457845 (NCT03386487, 228) sei unveroeffentlicht. Im
+    # Register stehen Ergebnisse, 42209468 druckt sie ab. Verneint werden
+    # duerfen nur Fachartikel und statistische Auswertung.
+    (u'Bis zum 28.12.2026 stand hier, diese Wiederholung sei nicht',
+     u'e-faahmensch / Phase 2b mit 228', 1400, 300,
+     [u'ist bis heute unveröffentlicht', u'ist unveröffentlicht']),
+    (u'Bis zum 28.12.2026 stand hier, auch diese Studie sei ganz',
+     u'b-quellen / Phase 2b mit 228', 900, 100,
+     [u'steht es genauso', u'ebenfalls unveröffentlicht']),
+    (u'hat das nach den Zahlen im Studienregister nicht getan',
+     u'LAB_DAMIT cud / Phase 2b mit 228', 300, 400,
+     [u'Wirksamkeitsergebnis ist nicht veröffentlicht']),
     # 27.12.2026 (Abendlauf): Die Tabelle e-verkauft sagte zu Echinacea "Keine
     # Studie am Menschen" - einen Monat nachdem derselbe Satz in der Karte
     # berichtigt war. Anker: die Offenlegung unter der Tabelle; das Fenster
@@ -2468,7 +2504,10 @@ def kern(anker, wer, vor_, nach_, muss, flach=False):
 # aus der Korrektur ein Erfolgsversprechen.
 kern('sie braucht eine Ausnahme', 'FAAH-Bilanz', 400, 2000, [
     ('nur Männer', 'dass nur Männer geprüft wurden'),
-    ('unveröffentlicht', 'dass die größere Wiederholung unveröffentlicht ist'),
+    # 28.12.2026: Hier war "unveroeffentlicht" Pflicht - das ist falsch
+    # geworden (siehe Dateikopf). Pflicht ist jetzt der Befund selbst.
+    ('sank in beiden Gruppen etwa gleich stark',
+     'dass die größere Wiederholung den Erfolg beim Konsum nicht bestätigt'),
     ('schärfer', 'die Einordnung, dass das Muster dadurch härter wird'),
     ('[[30528676]]', 'der Beleg der Ausnahme')])
 
