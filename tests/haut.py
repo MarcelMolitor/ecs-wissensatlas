@@ -19,6 +19,13 @@ wie ein Wirksamkeitsnachweis.
 CBN: Das Feld behauptete frueher Zellstudien, die sich nicht belegen liessen.
 Es steht jetzt auf 0 mit der Uebersicht, die die Belege minimal nennt. Taucht
 die Behauptung ohne Beleg wieder auf, meldet der Test das.
+
+27.12.2026: Der Test verlangte 'Am Menschen ist das Schwitzen unter Cannabis
+nicht gemessen' und im THC-Feld 'Am Menschen ist das nicht gemessen'. Beides
+war inhaltlich FALSCH: Der Hautleitwert, das Verfahren der Maeusestudie, ist am
+Menschen gemessen (42632818, 19124693, 1096172), mit uneinheitlichem Ergebnis.
+Verlangt werden jetzt diese Befunde UND die Grenze, dass daraus nichts ueber
+die Schweissmenge folgt. Die Kurzform bleibt verboten, die alten Saetze auch.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -31,23 +38,27 @@ EXE = _CHROME
 SEITE = sys.argv[1] if len(sys.argv) > 1 else 'file://' + HIER + '/page.html'
 QUELLE = SEITE.replace('file://', '')
 
-NEU = ['42287607', '36769042', '35056807']
+NEU = ['42287607', '36769042', '35056807', '42632818', '19124693', '1096172']
 TAFEL_MUSS = [
     'An Mäusen senkt ein CB1-Aktivator die Schweißabgabe',
     'CBD nicht',
     'nicht auf den Drüsenzellen, sondern auf den Nervenfasern',
-    'Am Menschen ist das Schwitzen unter Cannabis nicht gemessen',
+    'Ein einheitliches Bild ergeben sie nicht',
+    'ob Cannabis die Schweißmenge senkt, beantwortet er nicht',
     'eine Dichtezahl für die menschliche Haut trägt diese Seite nicht',
 ]
 TAFEL_VERBOTEN = [
     'THC lässt dich weniger schwitzen',
     'THC senkt das Schwitzen beim Menschen',
     'hilft gegen übermäßiges Schwitzen',
+    'Am Menschen ist das Schwitzen unter Cannabis nicht gemessen',
+    'Vergleichbare Messungen am Menschen fehlen',
 ]
 STUFEN = {'thc': 'Schwache Wirkung', 'aea': 'Schwache Wirkung',
           'cbg': 'Schwache Wirkung', 'cbn': 'Nicht untersucht'}
 FELD_MUSS = {
-    'thc': ['bei Tieren ohne CB1 bleibt der Effekt aus', 'Am Menschen ist das nicht gemessen'],
+    'thc': ['bei Tieren ohne CB1 bleibt der Effekt aus', 'Am Menschen ist nur der Hautleitwert gemessen',
+            'das Ergebnis ist uneinheitlich'],
     'aea': ['örtlicher Kreis aus CB1 und Anandamid', 'ist damit nicht gemessen'],
     'cbg': ['20 Personen mit künstlich gereizter Haut', 'Reizmodell statt einer Hautkrankheit',
             'Forschungsabteilungen der Hersteller'],
@@ -61,6 +72,7 @@ FELD_MUSS = {
 # Saetze, die in einem Feld NICHT stehen duerfen - der Rueckfallschutz.
 FELD_VERBOTEN = {
     'cbn': ['keine Studie', 'nie geprueft', 'nie geprüft'],
+    'thc': ['Am Menschen ist das nicht gemessen'],
 }
 
 
