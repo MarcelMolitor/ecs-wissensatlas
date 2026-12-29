@@ -1331,6 +1331,12 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 29.12.2026 (Mittagslauf): ef-sport sagte, Anandamid lasse sich
+    # hoechstens durch stundenlange Belastung heben. 30 Minuten mittelschweres
+    # Radeln hoben es im Mittel (41812552), ebenso die Uebersicht 34870469.
+    (u'Bis zum 29.12.2026 stand hier, der Spiegel lasse sich',
+     u'ef-sport / stundenlange Belastung', 1500, 300,
+     [u'höchstens durch stundenlange Belastung, und']),
     # 29.12.2026 (Morgenlauf): Medizin-Tabelle, Startseite, "Das Muster",
     # b-tier und g-fazit fuehrten Angst schlicht als gescheitert. Es gibt
     # positive Placebo-Studien mit CBD an Betroffenen (38797087, 178
