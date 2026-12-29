@@ -1219,6 +1219,17 @@ NACHGESEHEN = {
          'NCT04231643 (THC/CBD einmalig, 19, aus Geldmangel beendet), '
          'NCT03206463 (THC, 2, abgebrochen), NCT00397605 (nie begonnen).', 1),
     ],
+    '29.12.2026': [
+        ('Propofol und FAAH/Anandamid am Menschen (Abendlauf 19:24, '
+         'Stoffkarte prop). PubMed: Propofol x Anandamid/Endocannabinoid/'
+         'FAAH 25 Treffer, davon zwei Messungen am Menschen, beide im Blut: '
+         '16436846 (24 Operierte, unter Propofol unveraendert) und 22242687 '
+         '(56 Operierte, unter Propofol gesunken wie unter Thiopental/'
+         'Sevofluran; FAAH ex vivo und als menschliches Enzym nicht '
+         'gehemmt). Propofol x FAAH/Anandamid/CB1 x PET/Liquor/Mikrodialyse/'
+         'menschliches Gehirn: null Treffer. Grenze: PubMed durchsucht keine '
+         'Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1331,6 +1342,18 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 29.12.2026 (Abendlauf): Die Stoffkarte Propofol sagte, am Menschen sei
+    # der Anteil dieses Systems nicht gemessen. Gemessen ist er zweimal im
+    # Blut (16436846, 22242687), beide Male ohne Anstieg von Anandamid. Die
+    # verbotenen Saetze sind laenger als das Zitat in der Offenlegung.
+    (u'Am Menschen ist das zweimal nachgemessen worden',
+     u'Stoffkarte Propofol / Messung am Menschen', 2300, 1500,
+     [u'Am Menschen ist dieser Anteil nicht gemessen',
+      u'Teil der schlafmachenden Wirkung läuft offenbar',
+      u"'Dort hemmt es FAAH, das Abbau-Enzym"]),
+    (u'Am Menschen hat sich das bisher nicht bestätigt:</b> In zwei',
+     u'm-mit / Propofol', 700, 500,
+     [u'Der Rezeptor trägt also zur Narkosetiefe bei']),
     # 29.12.2026 (Mittagslauf): ef-sport sagte, Anandamid lasse sich
     # hoechstens durch stundenlange Belastung heben. 30 Minuten mittelschweres
     # Radeln hoben es im Mittel (41812552), ebenso die Uebersicht 34870469.
