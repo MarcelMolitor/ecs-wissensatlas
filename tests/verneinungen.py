@@ -1342,6 +1342,25 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 29.12.2026 (Nachtrunde 23:24): beta-Caryophyllen. Drei Saetze waren
+    # ueberholt. (1) Karte "Ergaenzungsmittel im Check": wie viel als Kapsel
+    # im Koerper ankommt, sei offen - 35566210 hat es an 24 Gesunden im Blut
+    # gemessen (offen bleibt der Anteil der geschluckten Menge). (2)
+    # Stoffkarte: die Kombination mit CBD sei am Menschen nicht geprueft -
+    # als reine Zweierkombination richtig, in Mischungen mit weiteren Stoffen
+    # gibt es zwei Placebo-Studien (37947792, 39167421). (3) Belegbasis
+    # derselben Karte: zu den uebrigen Wirkungen fehlten Studien am Menschen;
+    # es gibt 43241472 und 35809704. Sie liegt weit hinter der Offenlegung
+    # und hat darum einen eigenen Anker.
+    (u'Bis zum 29.12.2026 stand hier, das sei offen. Offen ist weiter',
+     u'beta-Caryophyllen / Kapsel im Koerper', 3200, 300,
+     [u'als Kapsel im Körper ankommt, ist offen']),
+    (u'Bis zum 29.12.2026 fehlten diese beiden Studien hier',
+     u'beta-Caryophyllen / Mischungen mit CBD', 900, 300,
+     [u'Am Menschen ist die Kombination nicht geprüft']),
+    (u'Placebo-Studien zum Luftanhalten und zu suchtartigem Essen',
+     u'beta-Caryophyllen / Belegbasis', 600, 300,
+     [u'zu den übrigen Wirkungen fehlen Studien am Menschen']),
     # 29.12.2026 (Abendlauf): Die Stoffkarte Propofol sagte, am Menschen sei
     # der Anteil dieses Systems nicht gemessen. Gemessen ist er zweimal im
     # Blut (16436846, 22242687), beide Male ohne Anstieg von Anandamid. Die
@@ -1719,7 +1738,9 @@ VERSAGT = [
     # sich selbst an; beides ist durch Sabotage nachgeprueft - einmal mit
     # wieder eingebauter alter Fassung, einmal mit entferntem Anker.
     (u'Bis zum 05.12.2026 stand hier, dazu fehlten Studien an Patienten',
-     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 900,
+     # Fenster nach hinten am 29.12.2026 von 900 auf 2800 erweitert: Zwei neue
+     # Absaetze liegen seither zwischen Offenlegung und Kartenende.
+     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 2800,
      [u'ist eine andere Frage \u2013 dazu fehlen Studien an Patienten',
       u'dazu fehlen Studien an Patienten']),
     # 04.12.2026: Der Bilanzsatz der Karte r-allo ("Der Platz neben dem
