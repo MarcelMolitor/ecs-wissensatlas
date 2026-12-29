@@ -1331,6 +1331,28 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 29.12.2026 (Morgenlauf): Medizin-Tabelle, Startseite, "Das Muster",
+    # b-tier und g-fazit fuehrten Angst schlicht als gescheitert. Es gibt
+    # positive Placebo-Studien mit CBD an Betroffenen (38797087, 178
+    # Teilnehmende, vom Hersteller; 31787910, 37 Teilnehmende) und eine
+    # Auswertung (42617303) mit etwas weniger Angst; dagegen stehen 41856154
+    # und 39680411. Widerspruechlich, nicht gescheitert - und nicht belegt.
+    (u'Bis zum 29.12.2026 stand hier, bei Patienten gebe es keinen Nutzen',
+     u'Medizin-Tabelle / Angst', 1500, 300,
+     [u"['Angst, PTBS und Depression als Ganzes'"]),
+    (u'oder einem einzelnen Migräneanfall gelingen sie',
+     u'Startseite / Kernaussage zu Angst', 100, 200,
+     [u'Bei Angst, Depression']),
+    (u'stand Angst hier ohne Einschränkung unter',
+     u'Das Muster / Angst', 3500, 100,
+     [u'<td>Angst</td>']),
+    (u'Bis zum 29.12.2026 stand hier nur die erste Auswertung, und die',
+     u'b-tier / Angst bei Patienten', 1900, 300,
+     [u'die Patientenstudien sagen nein</h3>',
+      u'fanden bei Angst keinen Effekt']),
+    (u'PTBS als Erkrankung, Depression; bei Angst',
+     u'g-fazit / Zeile Vergessen', 200, 200,
+     [u'PTBS als Erkrankung, Angst, Depression']),
     # 28.12.2026 (Abendlauf): g-bewegung nannte die Mundspray-Studie die
     # einzige bei Huntington; es gibt drei (1839644, 19845035, 27159993). Und
     # g-fazit sagte, bei der Bewegung sei nichts gelungen - gegen die
