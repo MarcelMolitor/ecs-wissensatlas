@@ -55,6 +55,14 @@ Offenlegungszeile der Karte; die verbotenen Saetze sind unveraendert, und
 das Fenster deckt jetzt mehr ab als vorher. MERKEN: Eine Nummer ist als
 Anker nur so lange eindeutig, wie die Seite sie nur einmal zitiert - und
 eine gute Seite zitiert eine gute Arbeit mehrfach.
+
+GEAENDERT AM 28.12.2026: Die Regel "FAAH-Bilanz" verlangte das Wort
+"unveroeffentlicht" fuer die Phase-2b-Studie zu PF-04457845 (NCT03386487,
+228 Teilnehmende). Das ist inhaltlich falsch: Im Register sind Ergebnisse
+hinterlegt, und 42209468 (Tabelle 1) gibt sie wieder. Der Test hielt damit
+eine falsche Verneinung fest. Er verlangt jetzt den Befund (Konsum sank in
+beiden Gruppen etwa gleich stark) - strenger als vorher, nicht schwaecher.
+Drei neue Zeilen in VERSAGT halten die alte Formulierung fern.
 """
 import io
 import os
@@ -1158,6 +1166,59 @@ NACHGESEHEN = {
          'Wirkweg im Menschen (41788604). Grenze: PubMed durchsucht keine '
          'Volltexte.', 1),
     ],
+    '28.12.2026': [
+        ('Phase 2b zum FAAH-Hemmer PF-04457845 bei Cannabisabhaengigkeit '
+         '(Morgenlauf, Karte e-faahmensch). Register NCT03386487: COMPLETED '
+         '07/2022, 228 Teilnehmende, vier Orte, has_results TRUE (116 '
+         'Wirkstoff, 112 Placebo laut Nebenwirkungstabelle). Die '
+         'Wirksamkeitszahlen gibt das Abfragewerkzeug nicht aus; sie stehen '
+         'in 42209468, Tabelle 1 (Volltext PMC13219800): Konsum je Tag '
+         '1,921 auf 1,113 (Wirkstoff), 1,768 auf 0,936 (Placebo); THC-COOH '
+         '5,959 auf 3,222 gegen 5,571 auf 3,952. Die Uebersicht vertauscht '
+         'dort die Gruppengroessen und nennt die Studie im Fliesstext noch '
+         'laufend; statistische Ergebnisse gebe es nicht. PubMed: FAAH x '
+         'Cannabisabhaengigkeit/-entzug 2023-2026 10 Treffer, D\'Souza x '
+         'FAAH seit 2022 null: kein eigener Fachartikel. AEF0117 '
+         '(NCT05322941) steht im Register weiter als abgeschlossen.', 1),
+        ('Cannabinoide bei ALS (Mittagslauf, neue Karte m-als). PubMed: ALS '
+         'x Cannabinoide x Studie/Placebo 30 Treffer, mit offenen und '
+         'Vorstudien 11 weitere Abfragetreffer: drei Placebo-Studien - '
+         '30554828 (Spastik, 59, Hauptzielwert erreicht), 20498181 '
+         '(Kraempfe, 22 vollstaendig, kein Unterschied), 43022354 (Verlauf, '
+         '17 von 38 geplanten, 8 bis zum Ende, kein Unterschied). '
+         'ClinicalTrials.gov: sieben Eintraege, davon dieselben drei '
+         '(NCT01776970, NCT00812851, NCT03690791), eine offene Verlaengerung '
+         '(NCT04997954), PEA plus Riluzol gegen Riluzol allein '
+         '(NCT02645461, 50, veroeffentlicht als 26929355), eine '
+         'CB2-Bildgebung und eine Sammelstudie. Nicht dazugezaehlt: '
+         '16988792 (Nabilon bei Spastikschmerz, nicht ALS).', 1),
+        ('Cannabinoide bei der Huntington-Krankheit (Abendlauf, Karte '
+         'g-bewegung). PubMed: Huntington/Chorea x Cannabinoide, '
+         'beschraenkt auf klinische und randomisierte Studien, 6 Treffer: '
+         'drei Placebo-Studien - 1839644 (CBD, 15, kein Unterschied), '
+         '19845035 (Nabilon, 44, Hauptzielwert ohne gesicherten Unterschied, '
+         'Chorea als Nebenzielwert gebessert), 27159993 (Mundspray, 26) -, '
+         'dazu 1666917 (Blutspiegel aus der CBD-Studie), 10584686 '
+         '(Einzelfall, Nabilon verstaerkte die Chorea) und ein '
+         'Fehltreffer (Ortsname). ClinicalTrials.gov: zwei Eintraege, die '
+         'Mundspray-Studie NCT01502046 und eine abgebrochene '
+         'Sammelbeobachtung (NCT03886753).', 1),
+        ('Cannabinoide und PEA bei bipolarer Stoerung (Nachtlauf 23:24, neue '
+         'Karte m-bipolar). PubMed: PEA x Manie/bipolar 7 Treffer, darunter '
+         'eine einzige Placebo-Studie bei Manie (35737597, 63 Teilnehmende, '
+         'positiv); keine Wiederholung. Bipolar/Manie x CBD/THC/Nabilon/'
+         'Nabiximols/Rimonabant x Placebo/randomisiert 20 Treffer: CBD bei '
+         'bipolarer Depression 37920963 (35, Hauptzielwert verfehlt), THC '
+         'einmalig 42481733 (Zeitgefuehl, keine Behandlung; nur die '
+         'Zusammenfassung lesbar). Blutmessungen in der Manie: 42735776 und '
+         '43007332. ClinicalTrials.gov, zwei Abfragen (15 und 10 Eintraege): '
+         'NCT05867849 (CBD, 360 geplant, nimmt auf), NCT06229977 (PEA bei '
+         'bipolarer Depression, 34, abgeschlossen 07/2025, has_results TRUE, '
+         'Wirksamkeitszahlen gibt das Werkzeug nicht aus, kein Fachartikel '
+         'in PubMed), NCT05457465 (CBD ohne Placebo, 25, nimmt auf), '
+         'NCT04231643 (THC/CBD einmalig, 19, aus Geldmangel beendet), '
+         'NCT03206463 (THC, 2, abgebrochen), NCT00397605 (nie begonnen).', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1270,6 +1331,32 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 28.12.2026 (Abendlauf): g-bewegung nannte die Mundspray-Studie die
+    # einzige bei Huntington; es gibt drei (1839644, 19845035, 27159993). Und
+    # g-fazit sagte, bei der Bewegung sei nichts gelungen - gegen die
+    # Zulassung von Nabiximols bei MS-Spastik auf derselben Seite.
+    (u'die Behandlung passe in eine einzige Studie; die Arbeiten',
+     u'g-bewegung / Huntington', 3000, 300,
+     [u'passt in eine einzige Studie', u'am wenigsten geprüft worden']),
+    (u'stand hier, bei der Bewegung sei nichts gelungen',
+     u'g-fazit / Zeile Bewegung', 3500, 200,
+     [u'<td><b>Bewegung</b></td><td>nichts</td>',
+      u'nicht einmal die zählbare Einzelgröße']),
+    (u"['27159993',2016,", u'Quellenliste / Huntington', 10, 500,
+     [u'Einzige kontrollierte Studie']),
+    # 28.12.2026 (Morgenlauf): Die Seite sagte an drei Stellen, die groessere
+    # Studie zu PF-04457845 (NCT03386487, 228) sei unveroeffentlicht. Im
+    # Register stehen Ergebnisse, 42209468 druckt sie ab. Verneint werden
+    # duerfen nur Fachartikel und statistische Auswertung.
+    (u'Bis zum 28.12.2026 stand hier, diese Wiederholung sei nicht',
+     u'e-faahmensch / Phase 2b mit 228', 1400, 300,
+     [u'ist bis heute unveröffentlicht', u'ist unveröffentlicht']),
+    (u'Bis zum 28.12.2026 stand hier, auch diese Studie sei ganz',
+     u'b-quellen / Phase 2b mit 228', 900, 100,
+     [u'steht es genauso', u'ebenfalls unveröffentlicht']),
+    (u'hat das nach den Zahlen im Studienregister nicht getan',
+     u'LAB_DAMIT cud / Phase 2b mit 228', 300, 400,
+     [u'Wirksamkeitsergebnis ist nicht veröffentlicht']),
     # 27.12.2026 (Abendlauf): Die Tabelle e-verkauft sagte zu Echinacea "Keine
     # Studie am Menschen" - einen Monat nachdem derselbe Satz in der Karte
     # berichtigt war. Anker: die Offenlegung unter der Tabelle; das Fenster
@@ -2468,7 +2555,10 @@ def kern(anker, wer, vor_, nach_, muss, flach=False):
 # aus der Korrektur ein Erfolgsversprechen.
 kern('sie braucht eine Ausnahme', 'FAAH-Bilanz', 400, 2000, [
     ('nur Männer', 'dass nur Männer geprüft wurden'),
-    ('unveröffentlicht', 'dass die größere Wiederholung unveröffentlicht ist'),
+    # 28.12.2026: Hier war "unveroeffentlicht" Pflicht - das ist falsch
+    # geworden (siehe Dateikopf). Pflicht ist jetzt der Befund selbst.
+    ('sank in beiden Gruppen etwa gleich stark',
+     'dass die größere Wiederholung den Erfolg beim Konsum nicht bestätigt'),
     ('schärfer', 'die Einordnung, dass das Muster dadurch härter wird'),
     ('[[30528676]]', 'der Beleg der Ausnahme')])
 
