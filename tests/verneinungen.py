@@ -1342,6 +1342,19 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 30.12.2026 (Morgenlauf): "Das Muster", b-feld und g-fazit fuehrten den
+    # Cannabisentzug ohne Einschraenkung als gelungen. 41856154 fand unter
+    # THC+CBD mildere Beschwerden, 42617303 keine Wirkung auf Verlangen oder
+    # Entzug. Widerspruechlich, nicht gewirkt - und nicht gescheitert.
+    (u'Bis zum 30.12.2026 stand der Entzug hier ohne',
+     u'Das Muster / Cannabisentzug', 3500, 100,
+     [u'<td>Cannabisentzug</td>', u'Ein Eintrag links ist umstritten']),
+    (u'bei den Tics und beim Cannabisentzug widerspricht ihr',
+     u'b-feld / Fazit-Satz zum Cannabisentzug', 300, 200,
+     [u'bei den Tics widerspricht ihr die zweite']),
+    (u'Kokainabhängigkeit (Verlangen nahm zu)',
+     u'g-fazit / Zeile Belohnung', 200, 50,
+     [u'<td>Cannabisentzug</td>']),
     # 29.12.2026 (Nachtrunde 23:24): beta-Caryophyllen. Drei Saetze waren
     # ueberholt. (1) Karte "Ergaenzungsmittel im Check": wie viel als Kapsel
     # im Koerper ankommt, sei offen - 35566210 hat es an 24 Gesunden im Blut
