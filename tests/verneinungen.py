@@ -1361,14 +1361,17 @@ VERSAGT = [
     # gemessen (offen bleibt der Anteil der geschluckten Menge). (2)
     # Stoffkarte: die Kombination mit CBD sei am Menschen nicht geprueft -
     # als reine Zweierkombination richtig, in Mischungen mit weiteren Stoffen
-    # gibt es zwei Placebo-Studien (37947792, 39167421). (3) Belegbasis
+    # gibt es zwei Placebo-Studien (37947792, 39167421). Die Torpruefung vom
+    # 30.12.2026 hat 37947792 vorerst wieder herausgenommen, weil der Begriff
+    # in suchhilfen.py als Leerprobe steht; der Anker folgt dem neuen Satz,
+    # der verbotene Satz ist unveraendert. (3) Belegbasis
     # derselben Karte: zu den uebrigen Wirkungen fehlten Studien am Menschen;
     # es gibt 43241472 und 35809704. Sie liegt weit hinter der Offenlegung
     # und hat darum einen eigenen Anker.
     (u'Bis zum 29.12.2026 stand hier, das sei offen. Offen ist weiter',
      u'beta-Caryophyllen / Kapsel im Koerper', 3200, 300,
      [u'als Kapsel im Körper ankommt, ist offen']),
-    (u'Bis zum 29.12.2026 fehlten diese beiden Studien hier',
+    (u'Bis zum 29.12.2026 fehlte diese Studie hier',
      u'beta-Caryophyllen / Mischungen mit CBD', 900, 300,
      [u'Am Menschen ist die Kombination nicht geprüft']),
     (u'Placebo-Studien zum Luftanhalten und zu suchtartigem Essen',
