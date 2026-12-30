@@ -1219,6 +1219,17 @@ NACHGESEHEN = {
          'NCT04231643 (THC/CBD einmalig, 19, aus Geldmangel beendet), '
          'NCT03206463 (THC, 2, abgebrochen), NCT00397605 (nie begonnen).', 1),
     ],
+    '29.12.2026': [
+        ('Propofol und FAAH/Anandamid am Menschen (Abendlauf 19:24, '
+         'Stoffkarte prop). PubMed: Propofol x Anandamid/Endocannabinoid/'
+         'FAAH 25 Treffer, davon zwei Messungen am Menschen, beide im Blut: '
+         '16436846 (24 Operierte, unter Propofol unveraendert) und 22242687 '
+         '(56 Operierte, unter Propofol gesunken wie unter Thiopental/'
+         'Sevofluran; FAAH ex vivo und als menschliches Enzym nicht '
+         'gehemmt). Propofol x FAAH/Anandamid/CB1 x PET/Liquor/Mikrodialyse/'
+         'menschliches Gehirn: null Treffer. Grenze: PubMed durchsucht keine '
+         'Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1331,6 +1342,68 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 29.12.2026 (Nachtrunde 23:24): beta-Caryophyllen. Drei Saetze waren
+    # ueberholt. (1) Karte "Ergaenzungsmittel im Check": wie viel als Kapsel
+    # im Koerper ankommt, sei offen - 35566210 hat es an 24 Gesunden im Blut
+    # gemessen (offen bleibt der Anteil der geschluckten Menge). (2)
+    # Stoffkarte: die Kombination mit CBD sei am Menschen nicht geprueft -
+    # als reine Zweierkombination richtig, in Mischungen mit weiteren Stoffen
+    # gibt es zwei Placebo-Studien (37947792, 39167421). Die Torpruefung vom
+    # 30.12.2026 hat 37947792 vorerst wieder herausgenommen, weil der Begriff
+    # in suchhilfen.py als Leerprobe steht; der Anker folgt dem neuen Satz,
+    # der verbotene Satz ist unveraendert. (3) Belegbasis
+    # derselben Karte: zu den uebrigen Wirkungen fehlten Studien am Menschen;
+    # es gibt 43241472 und 35809704. Sie liegt weit hinter der Offenlegung
+    # und hat darum einen eigenen Anker.
+    (u'Bis zum 29.12.2026 stand hier, das sei offen. Offen ist weiter',
+     u'beta-Caryophyllen / Kapsel im Koerper', 3200, 300,
+     [u'als Kapsel im Körper ankommt, ist offen']),
+    (u'Bis zum 29.12.2026 fehlte diese Studie hier',
+     u'beta-Caryophyllen / Mischungen mit CBD', 900, 300,
+     [u'Am Menschen ist die Kombination nicht geprüft']),
+    (u'Placebo-Studien zum Luftanhalten und zu suchtartigem Essen',
+     u'beta-Caryophyllen / Belegbasis', 600, 300,
+     [u'zu den übrigen Wirkungen fehlen Studien am Menschen']),
+    # 29.12.2026 (Abendlauf): Die Stoffkarte Propofol sagte, am Menschen sei
+    # der Anteil dieses Systems nicht gemessen. Gemessen ist er zweimal im
+    # Blut (16436846, 22242687), beide Male ohne Anstieg von Anandamid. Die
+    # verbotenen Saetze sind laenger als das Zitat in der Offenlegung.
+    (u'Am Menschen ist das zweimal nachgemessen worden',
+     u'Stoffkarte Propofol / Messung am Menschen', 2300, 1500,
+     [u'Am Menschen ist dieser Anteil nicht gemessen',
+      u'Teil der schlafmachenden Wirkung läuft offenbar',
+      u"'Dort hemmt es FAAH, das Abbau-Enzym"]),
+    (u'Am Menschen hat sich das bisher nicht bestätigt:</b> In zwei',
+     u'm-mit / Propofol', 700, 500,
+     [u'Der Rezeptor trägt also zur Narkosetiefe bei']),
+    # 29.12.2026 (Mittagslauf): ef-sport sagte, Anandamid lasse sich
+    # hoechstens durch stundenlange Belastung heben. 30 Minuten mittelschweres
+    # Radeln hoben es im Mittel (41812552), ebenso die Uebersicht 34870469.
+    (u'Bis zum 29.12.2026 stand hier, der Spiegel lasse sich',
+     u'ef-sport / stundenlange Belastung', 1500, 300,
+     [u'höchstens durch stundenlange Belastung, und']),
+    # 29.12.2026 (Morgenlauf): Medizin-Tabelle, Startseite, "Das Muster",
+    # b-tier und g-fazit fuehrten Angst schlicht als gescheitert. Es gibt
+    # positive Placebo-Studien mit CBD an Betroffenen (38797087, 178
+    # Teilnehmende, vom Hersteller; 31787910, 37 Teilnehmende) und eine
+    # Auswertung (42617303) mit etwas weniger Angst; dagegen stehen 41856154
+    # und 39680411. Widerspruechlich, nicht gescheitert - und nicht belegt.
+    (u'Bis zum 29.12.2026 stand hier, bei Patienten gebe es keinen Nutzen',
+     u'Medizin-Tabelle / Angst', 1500, 300,
+     [u"['Angst, PTBS und Depression als Ganzes'"]),
+    (u'oder einem einzelnen Migräneanfall gelingen sie',
+     u'Startseite / Kernaussage zu Angst', 100, 200,
+     [u'Bei Angst, Depression']),
+    (u'stand Angst hier ohne Einschränkung unter',
+     u'Das Muster / Angst', 3500, 100,
+     [u'<td>Angst</td>']),
+    (u'Bis zum 29.12.2026 stand hier nur die erste Auswertung, und die',
+     u'b-tier / Angst bei Patienten', 1900, 300,
+     [u'die Patientenstudien sagen nein</h3>',
+      u'fanden bei Angst keinen Effekt']),
+    (u'PTBS als Erkrankung, Depression; bei Angst',
+     u'g-fazit / Zeile Vergessen', 200, 200,
+     [u'PTBS als Erkrankung, Angst, Depression']),
     # 28.12.2026 (Abendlauf): g-bewegung nannte die Mundspray-Studie die
     # einzige bei Huntington; es gibt drei (1839644, 19845035, 27159993). Und
     # g-fazit sagte, bei der Bewegung sei nichts gelungen - gegen die
@@ -1668,7 +1741,9 @@ VERSAGT = [
     # sich selbst an; beides ist durch Sabotage nachgeprueft - einmal mit
     # wieder eingebauter alter Fassung, einmal mit entferntem Anker.
     (u'Bis zum 05.12.2026 stand hier, dazu fehlten Studien an Patienten',
-     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 900,
+     # Fenster nach hinten am 29.12.2026 von 900 auf 2800 erweitert: Zwei neue
+     # Absaetze liegen seither zwischen Offenlegung und Kartenende.
+     u'beta-Caryophyllen / Karte "Ergaenzungsmittel im Check"', 900, 2800,
      [u'ist eine andere Frage \u2013 dazu fehlen Studien an Patienten',
       u'dazu fehlen Studien an Patienten']),
     # 04.12.2026: Der Bilanzsatz der Karte r-allo ("Der Platz neben dem
