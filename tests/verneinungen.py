@@ -1241,6 +1241,14 @@ NACHGESEHEN = {
          'das Kuerzel SBI-100 selbst kann das Suchwerkzeug nicht suchen, '
          'gesucht wurde ueber Cannabinoid x Augentropfen/ophthalmic '
          'emulsion x Studie (6 Treffer, keiner davon).', 1),
+        ('Schlafapnoe (Nachtlauf 23:24, neue Karte g-apnoe). Register, '
+         'Schlafapnoe x Cannabinoide: 9 Studien. NCT06146101 (IHL-42X = '
+         'Dronabinol + Acetazolamid, 121, abgeschlossen 07/2025, has_results '
+         'FALSE); suchen Teilnehmende: NCT07635563 (Kombination, Placebo) '
+         'und NCT06477952 (Dronabinol, offen). PubMed, IHL-42X bzw. '
+         'Dronabinol x Acetazolamid: 7 Treffer, darunter 39589391 (kleine '
+         'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
+         '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
