@@ -1362,6 +1362,15 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 31.12.2026 (Morgenlauf): Augentafel und Nabilon-Feld schrieben die
+    # Drucksenkung pauschal "Cannabinoiden" zu. CBD senkte den Druck am
+    # Menschen nicht (16988594, 6 Teilnehmende), die hoehere Stufe hob ihn.
+    (u'Bis zum 31.12.2026 stand hier, die Drucksenkung sei für',
+     u'Augentafel / CBD', 4000, 300,
+     [u'dass Cannabinoide den Augeninnendruck senken']),
+    (u'Für Nabilon selbst trägt diese Seite keine Augenstudie',
+     u'Nabilon / Auge', 50, 400,
+     [u'Allgemein senken Cannabinoide']),
     # 30.12.2026 (Abendlauf 19:24): Die Augentafel sagte nur, eine brauchbare
     # Zubereitung fuer das Auge fehle. THC-Tropfen sind aber dreimal am
     # Menschen verblindet geprueft und wirkungslos geblieben (6271841,
@@ -2945,6 +2954,16 @@ kern('Bis zum 30.12.2026 stand hier nur, dass eine brauchbare Zubereitung',
     ('6301412', 'die Studie von 1983'),
     ('11168547', 'der Gegenbefund mit WIN 55212-2'),
     ('weder gelungen noch gescheitert', 'der offene Ausgang von SBI-100')])
+
+# 31.12.2026: CBD senkt den Augeninnendruck am Menschen nicht. Befund und
+# Anstieg muessen in der Tafel stehen bleiben, die Tierbefunde beide.
+kern('Bis zum 31.12.2026 stand hier, die Drucksenkung sei für',
+     'CBD und Augeninnendruck', 1500, 200, [
+    ('16988594', 'die Studie am Menschen'),
+    ('Unter CBD sank er zu keinem Zeitpunkt', 'das Ergebnis für CBD'),
+    ('vorübergehend an', 'der Anstieg nach der höheren Stufe'),
+    ('30550613', 'der Mäusebefund mit Anstieg'),
+    ('43009040', 'der Mäusebefund mit Senkung')])
 
 kern('Herstellerfirma. [[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
