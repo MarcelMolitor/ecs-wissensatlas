@@ -1373,6 +1373,13 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 31.12.2026 (Abendlauf 19:24): r-natrium sagte, die Verbindung zwischen
+    # CBD und Nav1.1 habe niemand gemessen. 30219789 hat 2018 Nav1.1 bis
+    # Nav1.7 gemessen, alle aehnlich stark gehemmt.
+    (u'Bis zum 31.12.2026 stand hier, die Belege beträfen',
+     u'Natriumkanal / Nav1.1', 2600, 300,
+     [u'Drei verschiedene Kanäle in drei Arbeiten',
+      u'Gemessen hat sie niemand']),
     # 31.12.2026 (Morgenlauf): Augentafel und Nabilon-Feld schrieben die
     # Drucksenkung pauschal "Cannabinoiden" zu. CBD senkte den Druck am
     # Menschen nicht (16988594, 6 Teilnehmende), die hoehere Stufe hob ihn.

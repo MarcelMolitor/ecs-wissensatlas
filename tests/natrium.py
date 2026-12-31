@@ -5,6 +5,12 @@ Der Kern dieser Pruefung ist, dass die Karte ihre eigene Geschichte NICHT
 schliesst: Sie nennt zwei Mechanismuskandidaten fuer denselben zugelassenen
 Nutzen und sagt, dass keiner am Menschen gezeigt ist. Die Verbotsliste unten
 sind Formulierungen, die daraus eine fertige Erklaerung machen wuerden.
+
+GEAENDERT AM 31.12.2026: Zwei Pflichtsaetze hielten eine falsche Verneinung
+fest ('Drei verschiedene Kanäle in drei Arbeiten', 'Gemessen hat sie niemand').
+CBD ist seit 2018 an Nav1.1 gemessen (30219789, Nav1.1 bis Nav1.7). Beide
+Saetze stehen jetzt in VERBOTEN; Pflicht sind dafuer die Messung, der
+Widerspruch (Dravet = Funktionsverlust) und der offene Schluss.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -18,9 +24,11 @@ SEITE = sys.argv[1] if len(sys.argv) > 1 else 'file://' + HIER + '/page.html'
 
 MUSS = ['Ein Natriumkanal ist kein Rezeptor', 'bakteriellen Kanal', 'fehlerhaften Ströme',
         'Lamotrigin und Lacosamid', 'Zwei Mechanismen, ein zugelassenes Medikament',
-        'GPR55', 'Tierversuch mit Gegenprobe', 'Drei verschiedene Kanäle in drei Arbeiten',
-        '182 Menschen', 'Alter beim ersten Anfall', 'Gemessen hat sie niemand', 'nicht untersucht']
-VERBOTEN = ['CBD wirkt über den Natriumkanal', 'damit ist geklärt', 'erklärt die Wirkung',
+        'GPR55', 'Tierversuch mit Gegenprobe', 'Nav1.1 bis Nav1.7',
+        'nicht zu stark, sondern zu schwach', 'halten es für unwahrscheinlich',
+        '182 Menschen', 'Alter beim ersten Anfall', 'ist damit offen', 'nicht untersucht']
+VERBOTEN = ['Drei verschiedene Kanäle in drei Arbeiten', 'Gemessen hat sie niemand',
+            'CBD wirkt über den Natriumkanal', 'damit ist geklärt', 'erklärt die Wirkung',
             'der Mechanismus ist', 'weil es Natriumkanäle blockiert, hilft']
 
 
