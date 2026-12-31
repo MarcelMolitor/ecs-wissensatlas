@@ -1250,6 +1250,17 @@ NACHGESEHEN = {
          'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
+    '31.12.2026': [
+        ('PCOS (Mittagslauf 12:24, neue Karte l-pcos). Register: PCOS x '
+         'Cannabidiol/Cannabis/Cannabinoid/Rimonabant/OEA/PEA/Dronabinol: 0 '
+         'Studien (Gegenprobe PCOS x Metformin: 227); freie Volltextsuche: 1 '
+         'Treffer, NCT05632601, eine Herz-Kohorte ohne Cannabinoid. PubMed: '
+         'PCOS x Endocannabinoid/Anandamid/Cannabinoid/CBD/PEA 27 Treffer, '
+         'PCOS/Anovulation x Cannabis/THC/CBD x Mensch 7. Behandlung am '
+         'Menschen nur Rimonabant (18410553 samt Nachauswertungen) und OEA '
+         '(38778429); CBD (40635171, Maeuse) und THC (38911246, Ratten) nur '
+         'im Tier. Grenze: PubMed durchsucht keine Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
