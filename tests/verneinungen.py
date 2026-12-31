@@ -1260,6 +1260,17 @@ NACHGESEHEN = {
          'Menschen nur Rimonabant (18410553 samt Nachauswertungen) und OEA '
          '(38778429); CBD (40635171, Maeuse) und THC (38911246, Ratten) nur '
          'im Tier. Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Unruhige Beine (Nachtlauf 23:24, neue Karte g-beine). Register, '
+         'Restless Legs x Cannabis/CBD/THC/Dronabinol/Cannabinoid: 3 '
+         'Treffer, davon 2 einschlaegig: NCT06863740 (Toronto, CBD:THC-Oel, '
+         '30 geplant, RECRUITING, has_results FALSE) und NCT07224932 '
+         '(Colorado, CBD-Extrakt, 60 geplant, NOT_YET_RECRUITING, '
+         'has_results FALSE); der dritte (NCT05618002) ist eine '
+         'Beobachtung zu Schlafmitteln. Restless Legs x Nabiximols/Nabilon/'
+         'PEA/CBN: dieselben 2. PubMed, Restless Legs/periodische '
+         'Beinbewegungen x Cannabis/THC/CBD/Anandamid/CB1: 30 Treffer, mit '
+         'Placebo nur die Nachauswertung 35749710. Grenze: PubMed '
+         'durchsucht keine Volltexte.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
