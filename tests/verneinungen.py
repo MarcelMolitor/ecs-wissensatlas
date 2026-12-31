@@ -1230,6 +1230,26 @@ NACHGESEHEN = {
          'menschliches Gehirn: null Treffer. Grenze: PubMed durchsucht keine '
          'Volltexte.', 1),
     ],
+    '30.12.2026': [
+        ('Cannabinoid-Augentropfen am Menschen (Abendlauf 19:24, Augentafel). '
+         'PubMed: THC-Tropfen verblindet in 6271841 (6 mit Glaukom), 6279061 '
+         '(Gesunde, Einzeltropfen) und 6301412 (28 Freiwillige, eine Woche), '
+         'alle ohne Drucksenkung; WIN 55212-2 in 11168547 (8, Druck sank, '
+         'Placebo nicht genannt). Register: NCT06144918 (SBI-100, 56, '
+         'abgeschlossen 02/2024, has_results TRUE, Druckwerte gibt das '
+         'Werkzeug nicht aus). Fachartikel dazu in PubMed: keiner gefunden; '
+         'das Kuerzel SBI-100 selbst kann das Suchwerkzeug nicht suchen, '
+         'gesucht wurde ueber Cannabinoid x Augentropfen/ophthalmic '
+         'emulsion x Studie (6 Treffer, keiner davon).', 1),
+        ('Schlafapnoe (Nachtlauf 23:24, neue Karte g-apnoe). Register, '
+         'Schlafapnoe x Cannabinoide: 9 Studien. NCT06146101 (IHL-42X = '
+         'Dronabinol + Acetazolamid, 121, abgeschlossen 07/2025, has_results '
+         'FALSE); suchen Teilnehmende: NCT07635563 (Kombination, Placebo) '
+         'und NCT06477952 (Dronabinol, offen). PubMed, IHL-42X bzw. '
+         'Dronabinol x Acetazolamid: 7 Treffer, darunter 39589391 (kleine '
+         'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
+         '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1342,6 +1362,27 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 30.12.2026 (Abendlauf 19:24): Die Augentafel sagte nur, eine brauchbare
+    # Zubereitung fuer das Auge fehle. THC-Tropfen sind aber dreimal am
+    # Menschen verblindet geprueft und wirkungslos geblieben (6271841,
+    # 6279061, 6301412): geprueft und gescheitert, nicht nie versucht.
+    (u'Bis zum 30.12.2026 stand hier nur, dass eine brauchbare Zubereitung',
+     u'Augentafel / Augentropfen', 2200, 300,
+     [u'eine brauchbare Zubereitung für das Auge fehlt, und es kommt',
+      u'Augentropfen sind nie', u'Augentropfen wurden nie']),
+    # 30.12.2026 (Morgenlauf): "Das Muster", b-feld und g-fazit fuehrten den
+    # Cannabisentzug ohne Einschraenkung als gelungen. 41856154 fand unter
+    # THC+CBD mildere Beschwerden, 42617303 keine Wirkung auf Verlangen oder
+    # Entzug. Widerspruechlich, nicht gewirkt - und nicht gescheitert.
+    (u'Bis zum 30.12.2026 stand der Entzug hier ohne',
+     u'Das Muster / Cannabisentzug', 3500, 100,
+     [u'<td>Cannabisentzug</td>', u'Ein Eintrag links ist umstritten']),
+    (u'bei den Tics und beim Cannabisentzug widerspricht ihr',
+     u'b-feld / Fazit-Satz zum Cannabisentzug', 300, 200,
+     [u'bei den Tics widerspricht ihr die zweite']),
+    (u'Kokainabhängigkeit (Verlangen nahm zu)',
+     u'g-fazit / Zeile Belohnung', 200, 50,
+     [u'<td>Cannabisentzug</td>']),
     # 29.12.2026 (Nachtrunde 23:24): beta-Caryophyllen. Drei Saetze waren
     # ueberholt. (1) Karte "Ergaenzungsmittel im Check": wie viel als Kapsel
     # im Koerper ankommt, sei offen - 35566210 hat es an 24 Gesunden im Blut
@@ -2894,6 +2935,16 @@ else:
         elif str(_zahl) not in _bilanz:
             pr.append('CB2-Bilanz: die %d aus %s fehlen im Übersichtssatz'
                       % (_zahl, _key))
+
+# 30.12.2026: Die drei wirkungslosen THC-Studien UND der Gegenbefund mit
+# WIN 55212-2 muessen zusammen stehen bleiben, sonst wird das Bild schief.
+kern('Bis zum 30.12.2026 stand hier nur, dass eine brauchbare Zubereitung',
+     'Augentropfen', 2200, 300, [
+    ('senkten den Druck nicht', 'das Ergebnis der THC-Tropfen'),
+    ('6271841', 'die Studie von 1981'), ('6279061', 'die Studie von 1982'),
+    ('6301412', 'die Studie von 1983'),
+    ('11168547', 'der Gegenbefund mit WIN 55212-2'),
+    ('weder gelungen noch gescheitert', 'der offene Ausgang von SBI-100')])
 
 kern('Herstellerfirma. [[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
