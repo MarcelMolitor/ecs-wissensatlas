@@ -1250,6 +1250,19 @@ NACHGESEHEN = {
          'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
+    '01.01.2027': [
+        ('Darmflora-Eingriff und Endocannabinoide am Menschen (Morgenlauf '
+         '8:24, Karte n-mikrobiom). PubMed, drei Abfragen: '
+         'Endocannabinoid/Anandamid x Probiotikum/Praebiotikum/Akkermansia/'
+         'Stuhluebertragung x randomisiert/Placebo 11 Treffer; '
+         'Stuhluebertragung/Lactobacillus/Oligofruktose x Endocannabinoid/'
+         'Anandamid/OEA/PEA x Mensch 23; Endocannabinoid x Mikrobiom x '
+         'Intervention 55. Eingriffe am Menschen mit Messung am System: '
+         '24853043, 33477821, 33763720, 38370067, 40572172 (dieselbe '
+         'Studie wie 38891799). Stuhluebertragung AM Menschen mit dieser '
+         'Messung: keine; 40187430, 42051335 und 42320473 uebertrugen auf '
+         'Maeuse. Grenze: PubMed durchsucht keine Volltexte.', 1),
+    ],
     '31.12.2026': [
         ('PCOS (Mittagslauf 12:24, neue Karte l-pcos). Register: PCOS x '
          'Cannabidiol/Cannabis/Cannabinoid/Rimonabant/OEA/PEA/Dronabinol: 0 '
@@ -1384,6 +1397,14 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 01.01.2027 (Morgenlauf): n-mikrobiom sagte, am Menschen gebe es zur
+    # Darmflora nur Zusammenhaenge und keine Eingriffe. Es gibt mindestens
+    # fuenf Eingriffe mit Messung am System (24853043, 33477821, 33763720,
+    # 38370067, 40572172), Ergebnis uneinheitlich.
+    (u'Bis zum 01.01.2027 stand hier, am Menschen gebe es nur',
+     u'Darmbakterien / Eingriffe am Menschen', 7000, 4500,
+     [u'gibt es hier Zusammenhänge, keine Eingriffe',
+      u'wenn auch nur als Zusammenhang']),
     # 31.12.2026 (Abendlauf 19:24): r-natrium sagte, die Verbindung zwischen
     # CBD und Nav1.1 habe niemand gemessen. 30219789 hat 2018 Nav1.1 bis
     # Nav1.7 gemessen, alle aehnlich stark gehemmt.
