@@ -1251,6 +1251,19 @@ NACHGESEHEN = {
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
     '01.01.2027': [
+        ('Cannabinoide gegen Tumoren am Menschen (Abendlauf 19:24, Karte '
+         'k-tumor). Register, Krebs/Glioblastom x CBD/Nabiximols/Dronabinol/'
+         'Dexanabinol/THC mit Hauptziel Ueberleben/Progression/Tumor/'
+         'Ansprechen: 18 Treffer, einschlaegig NCT05629702 (ARISTOCRAT, 122, '
+         'Placebo, ACTIVE_NOT_RECRUITING, Hauptziel Gesamtueberleben, '
+         'Auswertung 10/2027, has_results FALSE), NCT06518434 (Cannabisoel '
+         'bei Leberkrebs, 20 geplant, ohne Vergleich, RECRUITING), '
+         'NCT06148038 (CBD vor Brustkrebs-OP, 84 geplant, RECRUITING), '
+         'NCT02255292 und NCT03607643 (Stand UNKNOWN). PubMed, vier Abfragen '
+         '(12, 41, 104 und 17 Treffer, nicht alle einzeln gelesen): '
+         'Pruefungen am Menschen 16804518, 33623076, 33615223, 34094937, '
+         '35037561, 37173971; Rueckschau ohne Vergleich 30275207. Grenze: '
+         'PubMed durchsucht keine Volltexte.', 1),
         ('Darmflora-Eingriff und Endocannabinoide am Menschen (Morgenlauf '
          '8:24, Karte n-mikrobiom). PubMed, drei Abfragen: '
          'Endocannabinoid/Anandamid x Probiotikum/Praebiotikum/Akkermansia/'
@@ -1409,6 +1422,17 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 01.01.2027 (Abendlauf 19:24): Der Mythen-Check zu "Cannabis heilt Krebs"
+    # nannte am Menschen "bis heute" nur 16804518 und 33623076. Es sind
+    # mindestens sechs Studien: dazu 34094937, 33615223, 37173971 und
+    # 35037561, die letzte stand schon auf der Seite. Die Karte k-tumor
+    # zaehlte in ihrem Schlusssatz ebenso.
+    (u'Bis zum 01.01.2027 nannte dieser Eintrag nur zwei',
+     u'Mythen-Check / Cannabis heilt Krebs', 1800, 300,
+     [u'bis heute eine Pilotstudie mit neun Patienten']),
+    (u'Bis zum 01.01.2027 führte diese Karte am Menschen nur',
+     u'k-tumor / Studien am Menschen', 300, 5500,
+     [u'eine Verträglichkeitsstudie an neun Menschen und eine']),
     # 01.01.2027 (Morgenlauf): n-mikrobiom sagte, am Menschen gebe es zur
     # Darmflora nur Zusammenhaenge und keine Eingriffe. Es gibt mindestens
     # fuenf Eingriffe mit Messung am System (24853043, 33477821, 33763720,
@@ -1829,7 +1853,7 @@ VERSAGT = [
     # Sabotage nachgeprueft - einmal mit wieder eingebauter alter Fassung,
     # einmal mit entferntem Anker.
     (u'Bis zum 05.12.2026 stand hier, es liege keine kontrollierte Studie vor',
-     u'k-tumor / Bilanz zum Tumorwachstum', 900, 900,
+     u'k-tumor / Bilanz zum Tumorwachstum', 900, 6000,
      [u'keine kontrollierte Studie vor</b>, die zeigt',
       u'Zellkulturen, M\u00e4use und eine Vertr\u00e4glichkeitsstudie an neun '
       u'Menschen']),
