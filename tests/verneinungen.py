@@ -1250,6 +1250,28 @@ NACHGESEHEN = {
          'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
+    '31.12.2026': [
+        ('PCOS (Mittagslauf 12:24, neue Karte l-pcos). Register: PCOS x '
+         'Cannabidiol/Cannabis/Cannabinoid/Rimonabant/OEA/PEA/Dronabinol: 0 '
+         'Studien (Gegenprobe PCOS x Metformin: 227); freie Volltextsuche: 1 '
+         'Treffer, NCT05632601, eine Herz-Kohorte ohne Cannabinoid. PubMed: '
+         'PCOS x Endocannabinoid/Anandamid/Cannabinoid/CBD/PEA 27 Treffer, '
+         'PCOS/Anovulation x Cannabis/THC/CBD x Mensch 7. Behandlung am '
+         'Menschen nur Rimonabant (18410553 samt Nachauswertungen) und OEA '
+         '(38778429); CBD (40635171, Maeuse) und THC (38911246, Ratten) nur '
+         'im Tier. Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Unruhige Beine (Nachtlauf 23:24, neue Karte g-beine). Register, '
+         'Restless Legs x Cannabis/CBD/THC/Dronabinol/Cannabinoid: 3 '
+         'Treffer, davon 2 einschlaegig: NCT06863740 (Toronto, CBD:THC-Oel, '
+         '30 geplant, RECRUITING, has_results FALSE) und NCT07224932 '
+         '(Colorado, CBD-Extrakt, 60 geplant, NOT_YET_RECRUITING, '
+         'has_results FALSE); der dritte (NCT05618002) ist eine '
+         'Beobachtung zu Schlafmitteln. Restless Legs x Nabiximols/Nabilon/'
+         'PEA/CBN: dieselben 2. PubMed, Restless Legs/periodische '
+         'Beinbewegungen x Cannabis/THC/CBD/Anandamid/CB1: 30 Treffer, mit '
+         'Placebo nur die Nachauswertung 35749710. Grenze: PubMed '
+         'durchsucht keine Volltexte.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1362,6 +1384,22 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 31.12.2026 (Abendlauf 19:24): r-natrium sagte, die Verbindung zwischen
+    # CBD und Nav1.1 habe niemand gemessen. 30219789 hat 2018 Nav1.1 bis
+    # Nav1.7 gemessen, alle aehnlich stark gehemmt.
+    (u'Bis zum 31.12.2026 stand hier, die Belege beträfen',
+     u'Natriumkanal / Nav1.1', 2600, 300,
+     [u'Drei verschiedene Kanäle in drei Arbeiten',
+      u'Gemessen hat sie niemand']),
+    # 31.12.2026 (Morgenlauf): Augentafel und Nabilon-Feld schrieben die
+    # Drucksenkung pauschal "Cannabinoiden" zu. CBD senkte den Druck am
+    # Menschen nicht (16988594, 6 Teilnehmende), die hoehere Stufe hob ihn.
+    (u'Bis zum 31.12.2026 stand hier, die Drucksenkung sei für',
+     u'Augentafel / CBD', 4000, 300,
+     [u'dass Cannabinoide den Augeninnendruck senken']),
+    (u'Für Nabilon selbst trägt diese Seite keine Augenstudie',
+     u'Nabilon / Auge', 50, 400,
+     [u'Allgemein senken Cannabinoide']),
     # 30.12.2026 (Abendlauf 19:24): Die Augentafel sagte nur, eine brauchbare
     # Zubereitung fuer das Auge fehle. THC-Tropfen sind aber dreimal am
     # Menschen verblindet geprueft und wirkungslos geblieben (6271841,
@@ -2945,6 +2983,16 @@ kern('Bis zum 30.12.2026 stand hier nur, dass eine brauchbare Zubereitung',
     ('6301412', 'die Studie von 1983'),
     ('11168547', 'der Gegenbefund mit WIN 55212-2'),
     ('weder gelungen noch gescheitert', 'der offene Ausgang von SBI-100')])
+
+# 31.12.2026: CBD senkt den Augeninnendruck am Menschen nicht. Befund und
+# Anstieg muessen in der Tafel stehen bleiben, die Tierbefunde beide.
+kern('Bis zum 31.12.2026 stand hier, die Drucksenkung sei für',
+     'CBD und Augeninnendruck', 1500, 200, [
+    ('16988594', 'die Studie am Menschen'),
+    ('Unter CBD sank er zu keinem Zeitpunkt', 'das Ergebnis für CBD'),
+    ('vorübergehend an', 'der Anstieg nach der höheren Stufe'),
+    ('30550613', 'der Mäusebefund mit Anstieg'),
+    ('43009040', 'der Mäusebefund mit Senkung')])
 
 kern('Herstellerfirma. [[28610718]]', 'Echinacea', 1500, 1500, [
     ('nicht der Weg', 'der Unterschied zwischen Nutzen und Weg'),
