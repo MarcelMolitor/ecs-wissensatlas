@@ -1262,6 +1262,18 @@ NACHGESEHEN = {
          'Studie wie 38891799). Stuhluebertragung AM Menschen mit dieser '
          'Messung: keine; 40187430, 42051335 und 42320473 uebertrugen auf '
          'Maeuse. Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Sichelzellkrankheit (Mittagslauf 12:24, neue Karte s-sichel). '
+         'Register, Sichelzellkrankheit x Cannabis/Cannabinoid/CBD/'
+         'Dronabinol/THC/PEA: 12 Treffer, davon 5 einschlaegig: NCT01771731 '
+         '(beendet, = 32678452), NCT03978156 (abgebrochen, 6 Teilnehmende, '
+         '= 41225660), NCT05519111 (Dronabinol, 60 geplant, '
+         'ACTIVE_NOT_RECRUITING, has_results FALSE), NCT06930703 (CBD, 52 '
+         'geplant, RECRUITING, Hauptziel TNF-alpha, has_results FALSE), '
+         'NCT07997665 (Dronabinol, 130 geplant, NOT_YET_RECRUITING). '
+         'PubMed, sickle cell x Cannabis/Cannabinoid/CBD/Dronabinol/'
+         'Endocannabinoid/Anandamid/PEA: 66 Treffer, mit Placebo am '
+         'Menschen nur 32678452 und 41225660; zu NCT05519111 nur das '
+         'Protokoll 41604381. Grenze: PubMed durchsucht keine Volltexte.', 1),
     ],
     '31.12.2026': [
         ('PCOS (Mittagslauf 12:24, neue Karte l-pcos). Register: PCOS x '
