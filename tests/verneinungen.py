@@ -648,7 +648,9 @@ NACHGESEHEN = {
          '(Guertelrose), NCT00444769 (Schmerz nach Weisheitszahn-OP). '
          'Ohne Krankheitsbezug und darum nicht in der Liste: NCT00511524 '
          '(PET an sechs Gesunden) sowie NCT00554762 und NCT00536497 (beide '
-         'WITHDRAWN, null Teilnehmende).', 2),
+         'WITHDRAWN, null Teilnehmende). NACHTRAG 01.01.2027: Der '
+         'Alzheimer-Stempel ist auf den 01.01.2027 gewechselt, hier '
+         'bleibt nur die Kniearthrose.', 1),
         'Arterienverkalkung und Cannabinoide im Register '
         '(ClinicalTrials.gov, Condition "atherosclerosis", Intervention '
         'cannabinoid/cannabidiol/dronabinol/THC/cannabis): EIN Eintrag, und '
@@ -1251,6 +1253,16 @@ NACHGESEHEN = {
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
     '01.01.2027': [
+        ('NTRX-07/MDA7 (Nachtrunde 23:24, CB2_USE.alzheimer). Register, '
+         'Intervention "NTRX-07": DREI Studien, nicht zwei - NCT04375436 '
+         '(Phase 1, Gesunde, im Register unter Nervenschmerz, darum am '
+         '04.12.2026 uebersehen; 48 gemeldet, laut Arbeit 40), NCT06194552 '
+         '(Phase 1, 32, Gesunde und fruehe Alzheimer-Krankheit, '
+         'has_results FALSE) und NCT07058688 (Phase 2, 48, Hauptziel '
+         'Nebenwirkungen, 28 Tage, Ende 03.03.2026, has_results FALSE). '
+         'PubMed, "NTRX-07" oder MDA7 x CB2 x Alzheimer: 4 Treffer, am '
+         'Menschen nur 43255771 (= NCT04375436, Volltext PMC13917696 '
+         'gelesen). Grenze: PubMed durchsucht keine Volltexte.', 1),
         ('Cannabinoide gegen Tumoren am Menschen (Abendlauf 19:24, Karte '
          'k-tumor). Register, Krebs/Glioblastom x CBD/Nabiximols/Dronabinol/'
          'Dexanabinol/THC mit Hauptziel Ueberleben/Progression/Tumor/'
@@ -1422,6 +1434,14 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 01.01.2027 (Nachtrunde 23:24): CB2_USE.alzheimer sagte, NTRX-07 sei
+    # zweimal geprueft und berichtet sei nichts. Es sind drei Pruefungen, und
+    # die erste (NCT04375436) ist seit Ende 2026 veroeffentlicht (43255771).
+    (u'Bis zum 01.01.2027 stand hier „zweimal geprüft“',
+     u'CB2_USE.alzheimer / NTRX-07', 1700, 900,
+     [u'am Menschen zweimal geprüft worden',
+      u'Berichtet ist davon nichts',
+      u'sein eigenes Ergebnis kennt niemand']),
     # 01.01.2027 (Abendlauf 19:24): Der Mythen-Check zu "Cannabis heilt Krebs"
     # nannte am Menschen "bis heute" nur 16804518 und 33623076. Es sind
     # mindestens sechs Studien: dazu 34094937, 33615223, 37173971 und
