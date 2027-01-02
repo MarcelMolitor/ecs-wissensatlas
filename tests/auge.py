@@ -21,6 +21,12 @@ DIE ZWEI FELDER sagten vorher beide "Wie THC". Das ist kein Beleg fuer einen
 anderen Stoff - dieselbe Fehlerklasse wie am 13.11. bei Nabiximols und dem
 Immunsystem. Jetzt steht dort, dass fuer den Stoff SELBST keine Augenstudie
 vorliegt.
+
+02.01.2027: Der Test verlangte den Satzteil "Nie geprueft" zu Schirmer-Test und
+Aufreisszeit. Das war inhaltlich falsch: 29045169 (2017) hat beide am Menschen
+gemessen, unter PEA-Augentropfen. Verlangt werden jetzt diese Studie, ihr
+Vorbehalt (kein Scheinmittel, sagt nichts ueber Cannabis) und die datierte
+Grenze der Suche; die alte Formulierung ist verboten.
 """
 import os as _os
 HIER = _os.path.dirname(_os.path.abspath(__file__))
@@ -38,6 +44,7 @@ NEU = ['39474241', '40838892', '39630463',
        '32852544',   # THC senkt den Traenenfluss bei MAENNLICHEN Maeusen
        '20805210',   # trockene Augen als gemeldete Nebenwirkung, randomisiert
        '42524865',   # OSDI gemessen, kein Unterschied (gegen ein Opioid)
+       '29045169',   # Schirmer-Test und Aufreisszeit unter PEA-Tropfen, 02.01.2027
        '885679']     # der einzige objektive Traenenmesswert: eher MEHR Traenen
 TAFEL_MUSS = [
     'Seit den 1970er Jahren ist gemessen',
@@ -55,12 +62,15 @@ TAFEL_MUSS = [
     'Am Menschen ist die Lage dreigeteilt',
     'Gemeldet, aber nicht gemessen',
     'Gemessen und berichtet',
-    'Nie geprüft',
+    'In PubMed nicht gefunden',
+    'Ein Scheinmittel gab es nicht',
+    'über Cannabis, THC oder CBD sagt die Studie nichts',
     'in die andere Richtung',
     'Schirmer-Test',
-    'abgefragt am 27.11.2026',
+    'abgefragt am 02.01.2027',
 ]
 TAFEL_VERBOTEN = [
+    'Nie geprüft sind dagegen genau die Messungen',   # falsch seit 2017
     'hilft gegen den Grünen Star',
     'wirksam gegen Glaukom',
     'macht die Augen trocken',          # Alltagsbeobachtung als Befund

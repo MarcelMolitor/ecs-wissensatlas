@@ -262,14 +262,16 @@ NACHGESEHEN = {
         'positiv allosterische CB1-Modulatoren (auch ZCZ011, GAT211, '
         'GAT229, ABD1085) ergeben im Register 0 Treffer – die '
         'Verstaerker-Richtung ist am Menschen wirklich nie geprueft',
-        'Trockenes Auge und Cannabinoide: im Register 0 Studien zu '
+        # Zaehlt 0 Stempel: am 02.01.2027 ersetzt, siehe dort.
+        ('Trockenes Auge und Cannabinoide: im Register 0 Studien zu '
         'trockenem Auge, Keratoconjunctivitis sicca oder Sjoegren; von 30 '
         'augenbezogenen Cannabinoid-Studien misst keine ein Traenenmass. '
         'In PubMed kein Schirmer-Test, keine Traenenfilm-Aufreisszeit und '
         'keine Traenenosmolaritaet am Menschen – wohl aber vier Berichte '
         'ueber trockene Augen und eine OSDI-Messung (42524865), deshalb '
         'steht in der Augentafel jetzt die Dreiteilung statt „nicht '
-        'belegt“',
+        'belegt“. NACHTRAG 02.01.2027: „kein Schirmer-Test am Menschen“ '
+        'war falsch, 29045169 (PEA-Augentropfen) hat ihn.', 0),
         'NCT06577090 (Nimacimab, CBeyond): eine Woche nach dem genannten '
         'Abschluss des Hauptteils unveraendert – Termin steht, nimmt niemanden '
         'mehr auf, has_results weiter false. Neu gefunden: Verlaengerung seit '
@@ -1322,6 +1324,21 @@ NACHGESEHEN = {
          'Placebo nur die Nachauswertung 35749710. Grenze: PubMed '
          'durchsucht keine Volltexte.', 1),
     ],
+    '02.01.2027': [
+        ('Trockenes Auge (Morgenlauf 8:24, Augentafel). PubMed, Cannabis/'
+         'Cannabinoid/CBD/THC/PEA x trockenes Auge/Schirmer/Traenenfilm/'
+         'Aufreisszeit/Augenoberflaeche: 44 Treffer, mit Schirmer-Test und '
+         'Aufreisszeit am Menschen nur 29045169 (PEA-Augentropfen, 15 gegen '
+         '15, ohne Scheinmittel); mit Osmolaritaet/Hornhautempfindlichkeit '
+         '6 Treffer, keiner an Cannabis-Konsumierenden. Register, trockenes '
+         'Auge/Sjoegren/Keratitis x Cannabinoid/PEA: 2 Treffer, NCT06842316 '
+         '(Blutprobe) und NCT07976813 (Mundspuelungen), keiner zum Auge. '
+         'Ausserhalb von PubMed gibt es eine Arbeit, die hier NICHT belegt '
+         'werden kann und darum nicht auf der Seite steht: DOI '
+         '10.5455/annalsmedres.2021.07.484 (2022, Schirmer-Test und '
+         'Aufreisszeit, 51 Maenner mit Cannabisabhaengigkeit gegen 51 '
+         'Gesunde). Deshalb darf die Tafel nicht „nie geprüft“ sagen.', 1),
+    ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
 # Das stimmt nicht, wenn DIESELBE Nachschau an zwei Stellen zitiert wird - die
@@ -1434,6 +1451,15 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 02.01.2027 (Morgenlauf): Die Augentafel sagte, Schirmer-Test und
+    # Aufreisszeit seien am Menschen nie geprueft. 29045169 hat 2017 beide
+    # unter PEA-Augentropfen gemessen; damit ist auch 885679 nicht mehr der
+    # einzige objektive Traenenmesswert am Menschen.
+    (u'Bis zum 02.01.2027 stand hier, Schirmer-Test und',
+     u'Augentafel / trockenes Auge', 7500, 300,
+     [u'<i>Nie geprüft</i> sind dagegen genau die Messungen',
+      u'Osmolarität sind am Menschen nicht geprüft',
+      u'einzige objektive Tränenmesswert']),
     # 01.01.2027 (Nachtrunde 23:24): CB2_USE.alzheimer sagte, NTRX-07 sei
     # zweimal geprueft und berichtet sei nichts. Es sind drei Pruefungen, und
     # die erste (NCT04375436) ist seit Ende 2026 veroeffentlicht (43255771).
