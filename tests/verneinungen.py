@@ -1338,6 +1338,17 @@ NACHGESEHEN = {
          '10.5455/annalsmedres.2021.07.484 (2022, Schirmer-Test und '
          'Aufreisszeit, 51 Maenner mit Cannabisabhaengigkeit gegen 51 '
          'Gesunde). Deshalb darf die Tafel nicht „nie geprüft“ sagen.', 1),
+        ('Schmerz nach Operationen (Mittagslauf 12:24, neue Karte s-op). '
+         'Register, postoperativer Schmerz x CBD/Cannabis/Dronabinol/'
+         'Cannabinoid/Nabilon/THC/PEA: 31 Treffer. NCT06234631 (CORK, CBD, '
+         '380 geplant, RECRUITING, Hauptziel Opioide ueber 28 Tage, '
+         'Abschluss 01/2029, has_results FALSE). PubMed, dieselben Stoffe im '
+         'Titel x postoperativ/Arthroplastik/Operation x randomisiert: 37 '
+         'Treffer, die einschlaegigen stehen in der Karte. 41838938 (THC, '
+         'Knie) ohne Zusammenfassung und ohne abrufbaren Volltext, Ergebnis '
+         'darum NICHT wiedergegeben. Die Herzstudie von 2024 steht nur in '
+         'der Uebersicht 42864800; Dronabinol x Herzchirurgie x Opioid '
+         'liefert in PubMed allein diese Uebersicht.', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
