@@ -648,7 +648,9 @@ NACHGESEHEN = {
          '(Guertelrose), NCT00444769 (Schmerz nach Weisheitszahn-OP). '
          'Ohne Krankheitsbezug und darum nicht in der Liste: NCT00511524 '
          '(PET an sechs Gesunden) sowie NCT00554762 und NCT00536497 (beide '
-         'WITHDRAWN, null Teilnehmende).', 2),
+         'WITHDRAWN, null Teilnehmende). NACHTRAG 01.01.2027: Der '
+         'Alzheimer-Stempel ist auf den 01.01.2027 gewechselt, hier '
+         'bleibt nur die Kniearthrose.', 1),
         'Arterienverkalkung und Cannabinoide im Register '
         '(ClinicalTrials.gov, Condition "atherosclerosis", Intervention '
         'cannabinoid/cannabidiol/dronabinol/THC/cannabis): EIN Eintrag, und '
@@ -1250,6 +1252,54 @@ NACHGESEHEN = {
          'Kreuzstudie), 40328187 (Nachauswertung derselben) und 42730864 '
          '(Bioverfuegbarkeit bei Gesunden), keiner zu NCT06146101.', 1),
     ],
+    '01.01.2027': [
+        ('NTRX-07/MDA7 (Nachtrunde 23:24, CB2_USE.alzheimer). Register, '
+         'Intervention "NTRX-07": DREI Studien, nicht zwei - NCT04375436 '
+         '(Phase 1, Gesunde, im Register unter Nervenschmerz, darum am '
+         '04.12.2026 uebersehen; 48 gemeldet, laut Arbeit 40), NCT06194552 '
+         '(Phase 1, 32, Gesunde und fruehe Alzheimer-Krankheit, '
+         'has_results FALSE) und NCT07058688 (Phase 2, 48, Hauptziel '
+         'Nebenwirkungen, 28 Tage, Ende 03.03.2026, has_results FALSE). '
+         'PubMed, "NTRX-07" oder MDA7 x CB2 x Alzheimer: 4 Treffer, am '
+         'Menschen nur 43255771 (= NCT04375436, Volltext PMC13917696 '
+         'gelesen). Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Cannabinoide gegen Tumoren am Menschen (Abendlauf 19:24, Karte '
+         'k-tumor). Register, Krebs/Glioblastom x CBD/Nabiximols/Dronabinol/'
+         'Dexanabinol/THC mit Hauptziel Ueberleben/Progression/Tumor/'
+         'Ansprechen: 18 Treffer, einschlaegig NCT05629702 (ARISTOCRAT, 122, '
+         'Placebo, ACTIVE_NOT_RECRUITING, Hauptziel Gesamtueberleben, '
+         'Auswertung 10/2027, has_results FALSE), NCT06518434 (Cannabisoel '
+         'bei Leberkrebs, 20 geplant, ohne Vergleich, RECRUITING), '
+         'NCT06148038 (CBD vor Brustkrebs-OP, 84 geplant, RECRUITING), '
+         'NCT02255292 und NCT03607643 (Stand UNKNOWN). PubMed, vier Abfragen '
+         '(12, 41, 104 und 17 Treffer, nicht alle einzeln gelesen): '
+         'Pruefungen am Menschen 16804518, 33623076, 33615223, 34094937, '
+         '35037561, 37173971; Rueckschau ohne Vergleich 30275207. Grenze: '
+         'PubMed durchsucht keine Volltexte.', 1),
+        ('Darmflora-Eingriff und Endocannabinoide am Menschen (Morgenlauf '
+         '8:24, Karte n-mikrobiom). PubMed, drei Abfragen: '
+         'Endocannabinoid/Anandamid x Probiotikum/Praebiotikum/Akkermansia/'
+         'Stuhluebertragung x randomisiert/Placebo 11 Treffer; '
+         'Stuhluebertragung/Lactobacillus/Oligofruktose x Endocannabinoid/'
+         'Anandamid/OEA/PEA x Mensch 23; Endocannabinoid x Mikrobiom x '
+         'Intervention 55. Eingriffe am Menschen mit Messung am System: '
+         '24853043, 33477821, 33763720, 38370067, 40572172 (dieselbe '
+         'Studie wie 38891799). Stuhluebertragung AM Menschen mit dieser '
+         'Messung: keine; 40187430, 42051335 und 42320473 uebertrugen auf '
+         'Maeuse. Grenze: PubMed durchsucht keine Volltexte.', 1),
+        ('Sichelzellkrankheit (Mittagslauf 12:24, neue Karte s-sichel). '
+         'Register, Sichelzellkrankheit x Cannabis/Cannabinoid/CBD/'
+         'Dronabinol/THC/PEA: 12 Treffer, davon 5 einschlaegig: NCT01771731 '
+         '(beendet, = 32678452), NCT03978156 (abgebrochen, 6 Teilnehmende, '
+         '= 41225660), NCT05519111 (Dronabinol, 60 geplant, '
+         'ACTIVE_NOT_RECRUITING, has_results FALSE), NCT06930703 (CBD, 52 '
+         'geplant, RECRUITING, Hauptziel TNF-alpha, has_results FALSE), '
+         'NCT07997665 (Dronabinol, 130 geplant, NOT_YET_RECRUITING). '
+         'PubMed, sickle cell x Cannabis/Cannabinoid/CBD/Dronabinol/'
+         'Endocannabinoid/Anandamid/PEA: 66 Treffer, mit Placebo am '
+         'Menschen nur 32678452 und 41225660; zu NCT05519111 nur das '
+         'Protokoll 41604381. Grenze: PubMed durchsucht keine Volltexte.', 1),
+    ],
     '31.12.2026': [
         ('PCOS (Mittagslauf 12:24, neue Karte l-pcos). Register: PCOS x '
          'Cannabidiol/Cannabis/Cannabinoid/Rimonabant/OEA/PEA/Dronabinol: 0 '
@@ -1384,6 +1434,33 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 01.01.2027 (Nachtrunde 23:24): CB2_USE.alzheimer sagte, NTRX-07 sei
+    # zweimal geprueft und berichtet sei nichts. Es sind drei Pruefungen, und
+    # die erste (NCT04375436) ist seit Ende 2026 veroeffentlicht (43255771).
+    (u'Bis zum 01.01.2027 stand hier „zweimal geprüft“',
+     u'CB2_USE.alzheimer / NTRX-07', 1700, 900,
+     [u'am Menschen zweimal geprüft worden',
+      u'Berichtet ist davon nichts',
+      u'sein eigenes Ergebnis kennt niemand']),
+    # 01.01.2027 (Abendlauf 19:24): Der Mythen-Check zu "Cannabis heilt Krebs"
+    # nannte am Menschen "bis heute" nur 16804518 und 33623076. Es sind
+    # mindestens sechs Studien: dazu 34094937, 33615223, 37173971 und
+    # 35037561, die letzte stand schon auf der Seite. Die Karte k-tumor
+    # zaehlte in ihrem Schlusssatz ebenso.
+    (u'Bis zum 01.01.2027 nannte dieser Eintrag nur zwei',
+     u'Mythen-Check / Cannabis heilt Krebs', 1800, 300,
+     [u'bis heute eine Pilotstudie mit neun Patienten']),
+    (u'Bis zum 01.01.2027 führte diese Karte am Menschen nur',
+     u'k-tumor / Studien am Menschen', 300, 5500,
+     [u'eine Verträglichkeitsstudie an neun Menschen und eine']),
+    # 01.01.2027 (Morgenlauf): n-mikrobiom sagte, am Menschen gebe es zur
+    # Darmflora nur Zusammenhaenge und keine Eingriffe. Es gibt mindestens
+    # fuenf Eingriffe mit Messung am System (24853043, 33477821, 33763720,
+    # 38370067, 40572172), Ergebnis uneinheitlich.
+    (u'Bis zum 01.01.2027 stand hier, am Menschen gebe es nur',
+     u'Darmbakterien / Eingriffe am Menschen', 7000, 4500,
+     [u'gibt es hier Zusammenhänge, keine Eingriffe',
+      u'wenn auch nur als Zusammenhang']),
     # 31.12.2026 (Abendlauf 19:24): r-natrium sagte, die Verbindung zwischen
     # CBD und Nav1.1 habe niemand gemessen. 30219789 hat 2018 Nav1.1 bis
     # Nav1.7 gemessen, alle aehnlich stark gehemmt.
@@ -1796,7 +1873,7 @@ VERSAGT = [
     # Sabotage nachgeprueft - einmal mit wieder eingebauter alter Fassung,
     # einmal mit entferntem Anker.
     (u'Bis zum 05.12.2026 stand hier, es liege keine kontrollierte Studie vor',
-     u'k-tumor / Bilanz zum Tumorwachstum', 900, 900,
+     u'k-tumor / Bilanz zum Tumorwachstum', 900, 6000,
      [u'keine kontrollierte Studie vor</b>, die zeigt',
       u'Zellkulturen, M\u00e4use und eine Vertr\u00e4glichkeitsstudie an neun '
       u'Menschen']),
