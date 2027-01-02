@@ -1349,6 +1349,17 @@ NACHGESEHEN = {
          'darum NICHT wiedergegeben. Die Herzstudie von 2024 steht nur in '
          'der Uebersicht 42864800; Dronabinol x Herzchirurgie x Opioid '
          'liefert in PubMed allein diese Uebersicht.', 1),
+        ('CBG am Menschen (Abendlauf 19:24, Stoffkarte CBG). Register, '
+         'Cannabigerol/CBG/CBDA: erste 40 Treffer durchgesehen. NCT05324982 '
+         '(12 Gesunde, veroeffentlicht als 42575778): Puls und Blutdruck '
+         'sind Hauptzielwerte. NCT06638996 (100 Gesunde, Placebo, '
+         'Blutdruck und Puls als Hauptzielwerte, COMPLETED 02/2026, '
+         'has_results FALSE). PubMed, Cannabigerol im Titel oder CBG x '
+         'Teilnehmende/Placebo/Crossover: 22 Treffer, mit CBG als '
+         'geprueftem Stoff am Menschen 39003387, 41574318, 42575778, '
+         '35056807 und 38574248; Mischungen (37947792, 42140793) nicht '
+         'mitgezaehlt. Zu NCT06638996 keine Veroeffentlichung gefunden '
+         '(Cannabigerol x Cuttler ab 2025: 5 Treffer, keiner davon).', 1),
     ],
 }
 # 27.11.2026 nachgeschaerft: Die Regel nahm an, ein Stempel sei eine Nachschau.
@@ -1462,6 +1473,16 @@ for name, key, nct, pflicht in [
 # Regel war zahnlos - aufgefallen ist das erst, als ich die Verneinung
 # versuchsweise wieder einbaute und nichts anschlug.
 VERSAGT = [
+    # 02.01.2027 (Abendlauf): Die CBG-Karte sagte im Herzfeld, Blutdruck und
+    # Puls seien am Menschen nicht geprueft - in 42575778, die sie selbst
+    # anfuehrt, waren sie Hauptzielwerte (NCT05324982). In der Belegbasis
+    # standen "nur drei" Studien, das Hautfeld daneben nannte eine vierte.
+    (u'Bis zum 02.01.2027 stand hier, am Menschen sei das nicht geprüft',
+     u'Koerperkarte CBG / Herz', 1300, 100,
+     [u'Tier- und Laborbefund, am Menschen nicht geprüft']),
+    (u'Bis zum 02.01.2027 standen hier „nur drei“',
+     u'CBG / Belegbasis', 700, 200,
+     [u'nur drei kleine Studien']),
     # 02.01.2027 (Morgenlauf): Die Augentafel sagte, Schirmer-Test und
     # Aufreisszeit seien am Menschen nie geprueft. 29045169 hat 2017 beide
     # unter PEA-Augentropfen gemessen; damit ist auch 885679 nicht mehr der
